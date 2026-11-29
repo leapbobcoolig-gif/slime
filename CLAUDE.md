@@ -1,6 +1,6 @@
 # Mossjar Terrarium
 
-A single-file pixel pet game: everything lives in `index.html`. The player uses a phone in portrait.
+A single-file pixel pet game: everything lives in `index.html`, apart from the baked music in `music/`. The player uses a phone in portrait.
 
 ## General rules
 - Don't change existing music or visuals without asking first.
@@ -9,6 +9,11 @@ A single-file pixel pet game: everything lives in `index.html`. The player uses 
 - A critter may have more than one Mythic skin when the user asks for it (the snake has two).
 - Every sprite and accessory is procedural: built from `fb.cap` / `fb.box` shapes and lit by `composite`. No hand-placed pixel sprites.
 - Glows should look like real light, not a flat tint.
+
+## Music
+- Songs are composed in code (`TRACKS`, played by `makeTrack`), but the game plays **baked recordings**: every song × mix (content, thriving, night, sad, and the menu, settings, critters, gacha, goals menus) is rendered offline into `music/<song>-<mix>.mp3` by `tools/bake-music.js` (`NPM_G=$(npm root -g) node tools/bake-music.js [song[:mix] ...]`, needs ffmpeg).
+- `makeBaked` plays them as sample-accurate loops on one clock and crossfades between mixes; when a song finishes it plays the baked ring-out.
+- **After changing a song or adding one, re-bake it.** If a file can't be fetched or decoded (e.g. the page opened straight from disk) the game falls back to the live engine.
 
 ## Critter skins (swatches)
 Skins are bought from the swatch row in the Critters menu. Each critter gets one at a time, in this order:
@@ -62,4 +67,4 @@ Skins are bought from the swatch row in the Critters menu. Each critter gets one
 Smoke tests live outside the repo in the session scratchpad. Run them with `NPM_G=$(npm root -g) node X.js`:
 - `roster.js`, `live.js`, `mythlive.js` for the critters and skins;
 - `sndtest.js` for the sounds;
-- `tanks.js` for the tanks (every fitting critter in every themed tank, reef taps, bayou pads, the Tanks page), `muscheck.js` for the songs.
+- `tanks.js` for the tanks (every fitting critter in every themed tank, reef taps, bayou pads, the Tanks page), `muscheck.js` for the songs (live engine), `baked.js` for the baked music (served over http).

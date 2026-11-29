@@ -1672,6 +1672,37 @@ function makeTrack(C,out,nbuf,T){
     // stop everything this engine runs on its own and cut it off, so a song nobody is hearing costs nothing
     dispose(){endK=0;for(const x of KEEP)try{x.stop();}catch(e){}try{lp.disconnect();}catch(e){}},
     get step(){return k;}};}
+// Baked songs: every mood and menu of every song is rendered offline from makeTrack (tools/bake-music.js) into
+// music/<song>-<mix>.mp3, laid out as [last 0.5 s of the loop][the loop][first 0.5 s][4 s ring-out]. Playing a recording
+// costs almost nothing and can't stutter when a frame runs long. Same interface as makeTrack, so the playlist doesn't care.
+// Each mix plays as a sample-accurate loop, all in step with one clock, and a mood or menu change crossfades between them.
+const BAKE={dir:'music/',pad:0.5,keep:3};
+const bakeLen=T=>(T.spb||16)*(T.bars||16)*60/T.bpm/(T.sub||4);
+const BAKED=new Map();// url -> decoded AudioBuffer (a promise), the few most recent kept
+let BAKE_DEC;// decoding at 32 kHz keeps a song's mixes to about a third of the memory
+function bakedBuf(C,url){if(BAKED.has(url)){const v=BAKED.get(url);BAKED.delete(url);BAKED.set(url,v);return v;}
+  if(BAKE_DEC===undefined)try{BAKE_DEC=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,32000);}catch(e){BAKE_DEC=null;}
+  const D=BAKE_DEC||C,pr=fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();})
+    .then(ab=>new Promise((res,rej)=>{const q=D.decodeAudioData(ab,res,rej);if(q&&q.then)q.then(res,rej);}));
+  BAKED.set(url,pr);pr.catch(()=>BAKED.delete(url));while(BAKED.size>BAKE.keep)BAKED.delete(BAKED.keys().next().value);return pr;}
+function makeBaked(C,out,k,onFail){
+  const T=TRACKS[k],L=bakeLen(T),P=BAKE.pad,live={};let t0=null,cur=null,endAt=null,dead=false;
+  const fadeOthers=(keep,now)=>{for(const[c,v]of Object.entries(live))if(c!==keep&&v.fade===null){v.fade=now;v.g.gain.setTargetAtTime(0,now,0.4);}};
+  const play=(c,buf)=>{const now=C.currentTime,first=t0===null;if(first)t0=now+0.03;const at=Math.max(now,t0),g=C.createGain(),src=C.createBufferSource();
+    src.buffer=buf;src.loop=true;src.loopStart=P;src.loopEnd=P+L;src.connect(g);g.connect(out);g.gain.value=0;g.gain.setTargetAtTime(1,at,first?0.03:0.4);
+    src.start(at,P+(((at-t0)%L)+L)%L);live[c]={src,g,buf,fade:null};fadeOthers(c,at);};
+  return{bpm:T.bpm,bars:T.bars||16,baked:true,
+    setContext(cx){const base=contextName(cx),now=C.currentTime;if(base===cur||endAt!==null)return;cur=base;
+      const v=live[base];if(v&&v.fade!==null){v.fade=null;v.g.gain.cancelScheduledValues(now);v.g.gain.setTargetAtTime(1,now,0.4);fadeOthers(base,now);return;}
+      bakedBuf(C,BAKE.dir+k+'-'+base+'.mp3').then(buf=>{if(!dead&&cur===base&&!live[base]&&endAt===null)play(base,buf);},()=>{if(!dead&&onFail)onFail();});},
+    tick(now){for(const[c,v]of Object.entries(live))if(v.fade!==null&&now-v.fade>3){try{v.src.stop();}catch(e){}v.g.disconnect();delete live[c];}},
+    restart(now){for(const c of Object.keys(live)){try{live[c].src.stop();}catch(e){}live[c].g.disconnect();delete live[c];}t0=null;cur=null;endAt=null;},
+    // play to the end of the current pass of the loop, then let the baked ring-out play
+    finish(){const now=C.currentTime;if(t0===null){endAt=now;return;}endAt=t0+Math.ceil((now-t0)/L-1e-6)*L;if(endAt<now+0.05)endAt+=L;
+      for(const[c,v]of Object.entries(live)){v.src.stop(endAt);if(c===cur){const r=C.createBufferSource();r.buffer=v.buf;r.connect(v.g);r.start(endAt,P+L+P);v.ring=r;}}},
+    done(now){return endAt!==null&&now>=endAt;},
+    dispose(){dead=true;for(const v of Object.values(live)){for(const x of[v.src,v.ring])try{x&&x.stop();}catch(e){}v.g.disconnect();}},
+    get step(){return t0===null?0:Math.floor((C.currentTime-t0)/(60/T.bpm/(T.sub||4)));}};}
 // =====================================================================
 const SFX=(()=>{
   let ac=null,master=null,musicBus=null,bus={},busVol={crit:1,world:1,ui:1},cur=null,nbuf=null,muted=false,vol=0.8,musicOn=true,mist=null,buzz=null,bee=null,fire=null,slit=null,eng=null;const last={};
@@ -1948,8 +1979,12 @@ const SFX=(()=>{
   // the playlist: a song plays about 5 minutes (time spent in menus doesn't count), then plays to the end of its loop,
   // its last notes ring out and fade, a short pause, and a different song starts from bar 1
   let musK=null,plLen=300,onTrack=null;const engs={},tgain={},pl={phase:'play',t:0,last:0};
+  // the baked recordings; a song whose file can't be fetched or decoded falls back to the live engine
+  const unbaked=new Set();
+  const newEngine=k=>unbaked.has(k)?makeTrack(ac,tgain[k],nbuf,TRACKS[k]):makeBaked(ac,tgain[k],k,()=>{if(unbaked.has(k))return;unbaked.add(k);
+    if(engs[k]){engs[k].dispose();engs[k]=makeTrack(ac,tgain[k],nbuf,TRACKS[k]);if(musK===k){mus=engs[k];mus.restart(ac.currentTime);}}});
   const pickOther=()=>{const ks=Object.keys(TRACKS).filter(k=>k!==musK&&songOn(k));return ks.length?ks[Math.floor(Math.random()*ks.length)]:musK||Object.keys(TRACKS).find(songOn)||'chill';};
-  function startTrack(k){const now=ac.currentTime;for(const j of Object.keys(engs))if(j!==k&&j!==musK){engs[j].dispose();tgain[j].disconnect();delete engs[j];delete tgain[j];}musK=k;if(!engs[k]){tgain[k]=ac.createGain();tgain[k].connect(duckG);engs[k]=makeTrack(ac,tgain[k],nbuf,TRACKS[k]);}
+  function startTrack(k){const now=ac.currentTime;for(const j of Object.keys(engs))if(j!==k&&j!==musK){engs[j].dispose();tgain[j].disconnect();delete engs[j];delete tgain[j];}musK=k;if(!engs[k]){tgain[k]=ac.createGain();tgain[k].connect(duckG);engs[k]=newEngine(k);}
     mus=engs[k];mus.restart(now);const g=tgain[k].gain;g.cancelScheduledValues(now);g.setValueAtTime(0.0001,now);g.setTargetAtTime(1,now,0.2);pl.phase='play';pl.t=0;if(onTrack)onTrack(k);}
   // the music player's next button: a quick fade, then the next song in order from bar 1
   function next(){if(!ac||!duckG)return;const now=ac.currentTime;if(musK)tgain[musK].gain.setTargetAtTime(0,now,0.15);const ks=Object.keys(TRACKS).filter(k=>songOn(k)||k===musK);startTrack(ks[(ks.indexOf(musK)+1)%ks.length]);}
@@ -1964,7 +1999,7 @@ const SFX=(()=>{
   function setMuted(m){muted=m;if(m){mistOn(false);}}
   function setVolume(v){vol=v;if(master)master.gain.setTargetAtTime(v*0.6,ac.currentTime,0.03);}
   function setMusic(on){musicOn=on;if(musicBus)musicBus.gain.setTargetAtTime(on?MUSIC_LVL*mvol:0,ac.currentTime,0.3);}
-  return{init,play,mistOn,buzzLevel,beeBuzz,fireBed,slither,engine,music,setMuted,setVolume,setMusic,setMusicVol,setBus,menuQuiet,get buses(){return bus;},get mus(){return mus;},get track(){return musK;},get trackName(){return musK?TRACKS[musK].name:'';},set onTrack(f){onTrack=f;},next,playlist:{get state(){return pl;},set len(v){plLen=v;}},get muted(){return muted;},get ready(){return!!ac;}};
+  return{init,play,mistOn,buzzLevel,beeBuzz,fireBed,slither,engine,music,setMuted,setVolume,setMusic,setMusicVol,setBus,menuQuiet,get buses(){return bus;},get mus(){return mus;},get track(){return musK;},get trackName(){return musK?TRACKS[musK].name:'';},get baked(){return!!musK&&!unbaked.has(musK);},set onTrack(f){onTrack=f;},next,playlist:{get state(){return pl;},set len(v){plLen=v;}},get muted(){return muted;},get ready(){return!!ac;}};
 })();
 window.addEventListener('pointerdown',()=>SFX.init(),true);
 window.addEventListener('keydown',()=>SFX.init(),true);
