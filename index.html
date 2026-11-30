@@ -1831,6 +1831,13 @@ const SFX=(()=>{
     fireStep:()=>{noise(0.16,{filter:'highpass',freq:4200,gain:0.04,attack:0.01});noise(0.03,{freq:1800,q:2,gain:0.04});},
     fireDouse:()=>{noise(1.1,{filter:'highpass',freq:2600,to:6500,gain:0.12,attack:0.03});tone(160,0.25,{to:70,gain:0.1});},
     fireRelight:()=>{noise(0.55,{filter:'lowpass',freq:220,to:2400,q:1.2,gain:0.18,attack:0.12});tone(80,0.5,{to:140,gain:0.12,attack:0.1});},
+    // pufferfish frost: a crackle as it freezes, a tinkling shatter as it thaws; submarine: sonar ping, a hiss into ballast, a bubbling vent, a metal clank
+    frostCrackle:()=>{noise(0.35,{filter:'highpass',freq:5000,gain:0.05});tone(2600,0.04,{gain:0.02,delay:0.05});tone(3200,0.04,{gain:0.02,delay:0.12});tone(2900,0.04,{gain:0.018,delay:0.2});},
+    iceShatter:()=>{noise(0.25,{filter:'highpass',freq:3500,gain:0.08});tone(2400,0.15,{gain:0.03});tone(3100,0.18,{gain:0.025,delay:0.04});tone(3800,0.2,{gain:0.02,delay:0.08});},
+    subPing:()=>{tone(1250,0.6,{to:1180,gain:0.05});tone(2500,0.3,{gain:0.012,delay:0.01});tone(1250,0.5,{to:1180,gain:0.018,delay:0.38});},
+    subHiss:()=>{noise(0.5,{filter:'highpass',freq:2200,to:5200,gain:0.07,attack:0.03});tone(180,0.3,{type:'square',to:120,gain:0.02});},
+    subVent:()=>{noise(0.8,{freq:600,to:1800,q:1.2,gain:0.06});tone(500,0.05,{to:900,gain:0.03,delay:0.1});tone(620,0.05,{to:1100,gain:0.03,delay:0.25});tone(540,0.05,{to:980,gain:0.03,delay:0.4});},
+    subClank:()=>{tone(320,0.12,{type:'square',to:200,gain:0.03});noise(0.05,{freq:3000,gain:0.04});tone(640,0.2,{type:'triangle',gain:0.02,delay:0.02});},
     // gargoyle lizard: gritty stone steps, a slow grind as it sets to stone, a crack and a shower of grit as it breaks free
     stoneStep:()=>{noise(0.07,{freq:900,q:1.2,gain:0.035});tone(120,0.05,{to:80,type:'triangle',gain:0.02});},
     stoneGrind:()=>{noise(0.9,{freq:520,to:240,q:2,gain:0.06,attack:0.12});tone(72,0.8,{to:55,type:'sawtooth',gain:0.014,attack:0.2});},
@@ -1919,7 +1926,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -3976,6 +3983,54 @@ const SWATCHES={
   {id:'golden',name:'Golden',price:40,dot:['#e8c030','#3a2a0a'],outline:'#1a1204',pal:{puffer:{body:ramp('#6a4a06','#b08410','#e8c030','#fff07a'),spot:ramp('#1e1404','#30220a','#463210','#5a4418'),fin:ramp('#8a7a3a','#c4b064','#ecdc98','#fff8d0')}}},
   {id:'pea',name:'Pea puffer',price:40,dot:['#c8d04a','#5a5a1a'],pal:{puffer:{body:ramp('#5a6014','#94a02a','#c8d04a','#f0f494'),spot:ramp('#2a2a0a','#46440e','#646014','#82801e'),belly:ramp('#9a9a6a','#d0d0a0','#f0f0cc','#fffff0')}}},
   {id:'twilight',name:'Twilight',price:40,dot:['#2a8a9a','#0a1a20'],outline:'#04121a',pal:{puffer:{body:ramp('#0a3a4a','#146272','#2a8a9a','#62c4cc'),spot:ramp('#020a0e','#061418','#0c1e24','#14282e'),fin:ramp('#3a5a62','#6a8e96','#9ec0c6','#d4eef0')}}},
+  // ---- vivids: each one becomes its theme when it balloons into a ball ----
+  {id:'tomato',name:'Tomato pincushion',tier:'vivid',dot:['#e8402a','#4aa832'],outline:'#3a0806',
+   T:ramp('#6a0a0a','#b01e18','#e8402a','#ff8a6a'),Fe:ramp('#1a4a14','#2e7a20','#4aa832','#8ad860'),
+   PIN:[ramp('#7a1a6a','#c03aa8','#ff6ad8','#ffc0f0'),ramp('#0a3a7a','#1a6ad0','#4aa8ff','#c0e4ff'),ramp('#7a5a00','#c8a000','#ffe040','#fff6a8'),ramp('#a8a8b0','#d8d8e0','#f4f4f8','#ffffff')],
+   paint(m,q,u,v,R,x,y,f){if(m===M.BODY){const d=Math.hypot(u,v),a=Math.atan2(v,u),side=Math.abs(v)/R;
+       if(d<R*0.42*(0.55+0.45*Math.cos(a*5)))return this.Fe[q];// the green felt top
+       if(f.spotAt(u,v)>0.86)return this.PIN[Math.floor(hash(Math.floor(u*0.7+20),Math.floor(v*0.7+20))*4)][Math.max(1,q)];// pins stuck in where the spots were
+       if(Math.abs(Math.sin(a*3))<0.13&&d>R*0.4)return this.T[Math.max(0,q-1)];// the stitched segments
+       return this.T[side>0.74?Math.min(3,q+1):q];}
+     if(m===M.LIMB)return this.Fe[q];},
+   pfin:[hex('#8ad860'),hex('#2e7a20')],spine(k){return[hex('#c0c8d0'),this.PIN[k%4][2]];}},
+  {id:'ornament',name:'Holiday ornament',tier:'vivid',dot:['#e8304a','#e8c040'],outline:'#3a0410',
+   O:ramp('#4a0410','#8a0a22','#c81a36','#f05a6a'),Gd:ramp('#6a4a06','#b08418','#e8c040','#fff2a0'),Wt:ramp('#b8c4d4','#dce6f2','#f6faff','#ffffff'),
+   paint(m,q,u,v,R,x,y,f){if(m===M.BODY){if(Math.abs(u)<0.75)return this.Gd[hash(x*3,y*7)>0.82?3:q];// the gold band
+       if(f.spotAt(u,v)>0.86)return this.Wt[q];// snowflake dots
+       return q===3&&u>0.4&&v<-0.6?mixc(this.O[3],0xffffffff,0.6):this.O[q];}// one glossy highlight
+     if(m===M.LIMB||m===M.CLAW)return this.Gd[q];},
+   pfin:[hex('#fff2a0'),hex('#b08418')],spine(){return[hex('#b08418'),hex('#fff2a0')];}},
+  {id:'bubblegum',name:'Bubblegum',tier:'vivid',dot:['#ff96c4','#ffffff'],outline:'#4a0a2a',
+   Pk:ramp('#a0306a','#e0609e','#ff96c4','#ffd2e8'),Mg:ramp('#7a1a50','#b83a80','#e060a8','#ff9ad0'),Wt:ramp('#c8b4c0','#ecdce6','#fff6fa','#ffffff'),
+   paint(m,q,u,v,R,x,y,f){if(m===M.BODY){const d=Math.hypot(u,v),a=Math.atan2(v,u),side=Math.abs(v)/R;if(side>0.74)return this.Wt[q];
+       if(f.spotAt(u,v)>0.86)return this.Wt[Math.max(2,q)];// sugar specks
+       return Math.sin(a*2+d*1.4)>0.55?this.Mg[q]:this.Pk[q];}// swirls
+     if(m===M.LIMB)return this.Pk[q];},
+   pfin:[hex('#ffd2e8'),hex('#e060a8')],spine(){return[hex('#e060a8'),hex('#ffffff')];},blush:hex('#ff4a90')},
+  {id:'moon',name:'Full moon',tier:'vivid',dot:['#c4c8d2','#5e6270'],outline:'#1a1c24',
+   Mo:ramp('#4a4e5a','#7e8392','#b8bcc8','#eceef4'),Ma:ramp('#3a3e4a','#5e6270','#8a8e9c','#b4b8c4'),
+   paint(m,q,u,v,R,x,y,f){if(m===M.BODY){const side=Math.abs(v)/R,R2=vnoise(u*0.35+5,v*0.35+2)>0.6?this.Ma:this.Mo,sp=f.spotAt(u,v);
+       if(sp>0.86)return this.Ma[Math.max(0,q-1)];if(sp>0.79)return this.Mo[3];// dark craters with bright rims
+       return R2[side>0.74?Math.min(3,q+1):q];}
+     if(m===M.LIMB)return this.Mo[q];},
+   pfin:[hex('#eceef4'),hex('#8e93a0')],spine(){return[hex('#8e93a0'),hex('#ffffff')];}},
+  // ---- special: frost ----
+  {id:'frost',name:'Frost',tier:'special',fx:'frost',dot:['#9ad4f4','#ffffff'],outline:'#0a1e34',snd:{puff:'frostCrackle',deflate:'iceShatter'},
+   Ic:ramp('#2a5a8a','#5a9ad0','#9ad4f4','#e4f8ff'),Fw:ramp('#8ab8d8','#c4e4f6','#eef8ff','#ffffff'),EY:ramp('#1a3a6a','#3a6aa8','#7ab0e8','#d8f0ff'),
+   paint(m,q,u,v,R,x,y,f){const pf=ease(f.pf);if(m===M.BODY){const side=Math.abs(v)/R;
+       if(pf>0.05&&Math.abs(vnoise(u*1.6+3,v*1.6)-0.5)<0.04+0.07*pf)return this.Fw[3];// frost crystals spread over it as it freezes
+       const c=side>0.74||f.spotAt(u,v)>0.86?this.Fw[q]:this.Ic[q];return pf>0.05?mixc(c,this.Fw[Math.min(3,q+1)],0.4*pf):c;}
+     if(m===M.LIMB)return this.Ic[q];if(m===M.EYE)return this.EY[q];},
+   pfin:[hex('#e4f8ff'),hex('#5a9ad0')],spine(){return[hex('#9ad4f4'),hex('#ffffff')];}},
+  // ---- mythic: submarine ----
+  {id:'sub',name:'Submarine',tier:'mythic',fx:'sub',dot:['#f4c424','#2a9aa8'],outline:'#3a2404',snd:{puff:'subHiss',deflate:'subVent',crunch:'subClank',bloop:'subPing'},
+   B:ramp('#7a4a06','#c88a10','#f4c424','#fff07a'),Bz:ramp('#3a2a14','#5e4626','#8a6a3e','#b8986a'),St:ramp('#2a3a44','#4a6270','#7a96a4','#b8d0dc'),Gl:ramp('#0a2a3a','#145a6a','#2a9aa8','#bff4ff'),
+   Cu:ramp('#5a2a10','#9a4a20','#d07038','#f4a878'),Tw:ramp('#8a5a08','#d09a14','#ffd23a','#fff4a0'),
+   paint(m,q,u,v,R,x,y,f){if(m===M.BODY){const pf=ease(f.pf),side=Math.abs(v)/R,seam=Math.abs(((u+10)/3.2)%1-0.5)>0.45;
+       if(seam&&hash(x*5,y*3)>0.5)return this.B[3];// a ring of bright rivets where the hull plates meet
+       return this.B[side>0.8?Math.max(0,q-1):q];}
+     if(m===M.LIMB)return this.St[q];if(m===M.EYE)return this.Gl[q];if(m===M.CLAW)return this.Cu[q];if(m===M.CLAW2)return this.Bz[q];if(m===M.TOE)return this.Tw[q];if(m===M.TONGUE)return this.Cu[q];}},
   {id:'albino',name:'Albino',price:60,dot:['#f2e6c8','#e04050'],outline:'#3a2a1a',pal:{puffer:{body:ramp('#a89670','#d4c49c','#f2e6c8','#fffbf0'),spot:ramp('#b89a6a','#d4b88a','#e8d0a4','#f6e4c0'),fin:ramp('#b8a88a','#dcceb2','#f2e8d6','#ffffff'),eye:ramp('#6a0a14','#b01a28','#ea4050','#ff9aa4')}}}],
  shark:[
   {id:'whitetip',name:'Whitetip',price:40,dot:['#6a7a84','#ffffff'],pal:{shark:{body:ramp('#2e3a42','#48585e','#6a7a84','#94a4ac'),tip:ramp('#a8b4ba','#d4dce0','#f2f6f8','#ffffff')}}},
@@ -7038,6 +7093,7 @@ class Bee extends Pet{
 //  always following whatever it's curious about. Startle it and it balloons into a spiky ball and
 //  bobs up to the surface, then lets the water out in a stream of bubbles. Crunches snails and shrimp.
 // =====================================================================
+const PUF_SPINE=[hex('#1e2a10'),hex('#e8e4c0')],PUF_BLUSH=hex('#ff8aa8');
 class Puffer extends Pet{
   constructor(world,x,y){
     super();this.initCommon(world,'puffer');
@@ -7071,19 +7127,19 @@ class Puffer extends Pet{
   updateStrike(dt){const T=this.tg;if(!T)return 'miss';const p=T.p;T.t+=dt;
     if(p.dead||p.caught){this.tg=null;return 'miss';}
     this.faceToward(p.x,p.y,dt*2);this.beak=Math.min(1,T.t/0.12);if(T.t<0.18){this.vx+=Math.cos(this.ang)*60*dt;this.vy+=Math.sin(this.ang)*60*dt;}
-    if(T.t>=0.22){this.tg=null;const hd=this.headPos();if(Math.hypot(p.x-hd.x,p.y-hd.y)<7){p.caught=true;this.held=p;catchFx(this,p);if(!this.preview)SFX.play('crunch');return 'caught';}return 'miss';}
+    if(T.t>=0.22){this.tg=null;const hd=this.headPos();if(Math.hypot(p.x-hd.x,p.y-hd.y)<7){p.caught=true;this.held=p;catchFx(this,p);if(!this.preview)SFX.play(this.skinSnd('crunch'));return 'caught';}return 'miss';}
     return null;}
   syncHeld(){if(this.held){const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
   // startled: gulps water and balloons into a spiky ball, then bobs at the surface for a while
   startle(x,y){if(this.state==='grabbed')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.puff(rand(3,4.5));
     const a=Math.atan2(this.y-y,this.x-x);this.vx+=Math.cos(a)*10;this.vy+=Math.sin(a)*10;}
-  puff(t){const was=this.state==='puffed'||this.pf>0.5;this.state='puffed';this.timer=t;if(!was&&!this.preview){SFX.play('puff');think(this,'!');}}
-  deflate(){this.state='idle';this.timer=rand(1,2);if(this.preview)return;SFX.play('deflate');const w=this.world,m=this.mouthScreen();
+  puff(t){const was=this.state==='puffed'||this.pf>0.5;this.state='puffed';this.timer=t;if(!was&&!this.preview){SFX.play(this.skinSnd('puff'));think(this,'!');}}
+  deflate(){this.state='idle';this.timer=rand(1,2);if(this.preview)return;SFX.play(this.skinSnd('deflate'));if(this.fx==='frost')this.shatter();const w=this.world,m=this.mouthScreen();
     for(let i=0;i<9;i++)if(w.airb)w.airb.push({x:m.x+rand(-1.5,1.5),y:m.y+rand(-1,1),h:rand(0,3),vh:rand(8,15),r:Math.random()<0.4?1.4:0.8,ph:rand(TAU)});
     for(let i=0;i<3;i++)w.ripples.push({x:m.x+rand(-2,2),y:m.y+rand(-2,2),age:i*0.15,s:0.4});}
-  petMe(){if(this.pf>0.3)return false;const r=super.petMe();if(r){this.flush=Math.min(1,this.flush+0.05);this.wig=1;if(!this.preview&&Math.random()<0.03)SFX.play('bloop');}return r;}
+  petMe(){if(this.pf>0.3)return false;const r=super.petMe();if(r){this.flush=Math.min(1,this.flush+0.05);this.wig=1;if(!this.preview&&Math.random()<0.03)SFX.play(this.skinSnd('bloop'));}return r;}
   hitTest(x,y){return Math.hypot(x-this.x,y-(this.y-this.h))<(this.bodyR()+2)*this.sc?0:-1;}
-  tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;const was=this.pf>0.5;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;if(!was&&!this.preview)SFX.play('puff');return true;}
+  tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;const was=this.pf>0.5;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;if(!was&&!this.preview)SFX.play(this.skinSnd('puff'));return true;}
   dragTo(x,y){this.grabX=x;this.grabY=y;}
   release(){if(this.state!=='grabbed')return;this.state='puffed';this.timer=rand(2,3);w_splash(this);}
   update(dt){const w=this.world;
@@ -7103,23 +7159,27 @@ class Puffer extends Pet{
     const B=w.bounds,m=this.bodyR()*this.sc+2;this.x+=this.vx*dt;this.y+=this.vy*dt;
     const bump=this.x<B.x0+m||this.x>B.x1-m||this.y<B.y0+m||this.y>B.y1-m;this.x=clamp(this.x,B.x0+m,B.x1-m);this.y=clamp(this.y,B.y0+m,B.y1-m);
     if(bump&&this.state==='wander')[this.tx,this.ty]=this.randomSpot();
-    this.speed=Math.hypot(this.vx,this.vy);this.pts[0].x=this.x;this.pts[0].y=this.y;this.updLook(dt);this.syncHeld();}
+    this.speed=Math.hypot(this.vx,this.vy);this.pts[0].x=this.x;this.pts[0].y=this.y;this.updLook(dt);this.syncHeld();if(this.fx)this.skinUpd(dt);}
   // where the eyes point: prey, a toy, your cursor, or just around
   updLook(dt){const P=game.pointer,t=this.prey||(this.att&&this.att.t)||(this.glance&&this.world.t<this.glanceUntil?(this.glance.ptr?P:this.glance):null)||(!this.preview&&P.inside&&Math.hypot(P.x-this.x,P.y-this.y)<70?P:null);
     let lx=0,ly=0;if(t){const a=Math.atan2(t.y-this.y,t.x-this.x)-this.ang;lx=Math.cos(a);ly=Math.sin(a);}else{lx=Math.sin(this.t*0.7)*0.4;ly=Math.sin(this.t*0.43)*0.6;}
     const k=Math.min(1,dt*6);this.look.x+=(lx-this.look.x)*k;this.look.y+=(ly-this.look.y)*k;}
+  get fx(){return this.sw&&this.sw.fx;}
+  spotAt(u,v){const st=1+this.pf*0.7;return vnoise((u+20)*1.05/st,(v+9)*1.05/st)+vnoise((u+3)*2.3/st,(v+30)*2.3/st)*0.35;}
+  skinSnd(n){const S=this.sw&&this.sw.snd;return S&&S[n]||n;}
   color(m,q,s,l,x,y){const P=PAL.puffer,F=this.frame,dx=x+.5-F.x,dy=y+.5-F.y,u=(dx*F.c+dy*F.s)/this.sc,v=(-dx*F.s+dy*F.c)/this.sc,night=this.world.dayness<0.4&&!this.preview;
+    const V=this.sw&&this.sw.paint?this.sw:null;if(V){const r=V.paint(m,q,u,v,F.R,x,y,this,night);if(r!==undefined)return r;}// skins paint their own parts
     switch(m){
       case M.BODY:{const R=F.R,side=Math.abs(v)/R;
         if(side>0.74)return P.belly[Math.min(3,q+(side>0.9?1:0))];// pale belly shows along the sides
-        const st=1+this.pf*0.7,sp=vnoise((u+20)*1.05/st,(v+9)*1.05/st)+vnoise((u+3)*2.3/st,(v+30)*2.3/st)*0.35;// round dark spots, stretched when puffed
+        const sp=this.spotAt(u,v);// round dark spots, stretched when puffed
         if(sp>(night?0.8:0.86))return P.spot[q];let qq=q;if(this.flush>0.3)qq=Math.min(3,qq+1);if(night)qq=Math.max(0,qq-1);
         if(side>0.62)return mixc(P.body[qq],P.belly[q],0.5);return P.body[qq];}
       case M.LIMB:return P.fin[q];
       case M.EYE:return P.eye[q];
       case M.CLAW:return P.beak[q];
     }return INK;}
-  draw(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v);
+  draw(fb0){if(this.fx==='sub')return this.drawSub(fb0);const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v);
     const pf=ease(this.pf),R=this.bodyR(),C=this.bodyC(),wig=Math.sin(this.t*22)*this.wig*0.25,tw=Math.sin(this.tailPh)*0.55*(1-pf*0.6)+wig;
     // tail: a short stalk and a fanned caudal fin that sweeps side to side
     const tb=C-R*0.9-lerp(1.5,0.4,pf),[p0,p1]=W(C-R*0.55,0),[t0,t1]=W(tb,0);
@@ -7132,15 +7192,16 @@ class Puffer extends Pet{
     const[k0,k1]=W(C+R+0.1+this.beak*0.3,0);fb.cap(k0,k1,0.75,k0,k1,0.75,M.CLAW,3,0,0,1);
     for(const sd of[-1,1]){const[e0,e1]=W(C+R*0.42,sd*R*0.56);fb.cap(e0,e1,lerp(1.4,1.6,pf),e0,e1,lerp(1.4,1.6,pf),M.EYE,2,0,0,1.3);}
   }
-  drawExtras(fb){const W=(u,v)=>this.W(u,v),sc=this.sc,pf=ease(this.pf),R=this.bodyR(),C=this.bodyC(),K=hex('#08100a'),c=Math.cos(this.ang),s=Math.sin(this.ang);
+  drawExtras(fb){const W=(u,v)=>this.W(u,v),sc=this.sc,pf=ease(this.pf),R=this.bodyR(),C=this.bodyC(),K=hex('#08100a'),c=Math.cos(this.ang),s=Math.sin(this.ang),V=this.sw||{};
+    if(this.fx==='sub')return this.subExtras(fb);if(this.fx==='frost')this.frostFx(fb);
     // pectoral fins: a translucent flutter just behind the eyes
-    const fin=hex('#f0ecb8'),finE=hex('#a8a468');
+    const fin=V.pfin?V.pfin[0]:hex('#f0ecb8'),finE=V.pfin?V.pfin[1]:hex('#a8a468');
     for(const sd of[-1,1]){const fa=this.ang+sd*(1.9+Math.sin(this.finPh+(sd>0?1.4:0))*0.55),[rx,ry]=W(C+R*0.05,sd*R*0.93),len=2.7*sc,wid=1.7*sc,cx=rx+Math.cos(fa)*len/2,cy=ry+Math.sin(fa)*len/2,ca=Math.cos(fa),sa=Math.sin(fa);
       for(let y=Math.floor(cy-len);y<=cy+len;y++)for(let x=Math.floor(cx-len);x<=cx+len;x++){const dx=x+.5-cx,dy=y+.5-cy,p=(dx*ca+dy*sa)/(len/2),q=(-dx*sa+dy*ca)/(wid/2),e=p*p+q*q;if(e<1)pmix(fb,x,y,e>0.6?finE:fin,e>0.6?0.55:0.4);}}
     // spines pop out as it inflates
-    if(pf>0.3){const n=26,sp=hex('#1e2a10'),tip=hex('#e8e4c0'),rr=R*sc;const[m0,m1]=W(C,0);
+    if(pf>0.3){const n=26,rr=R*sc;const[m0,m1]=W(C,0);
       for(let k=0;k<n;k++){const a=k/n*TAU+0.12,L=(pf-0.3)/0.7*(1.4+0.4*((k*7)%3)/2),x0=m0+Math.cos(a)*rr,y0=m1+Math.sin(a)*rr;
-        for(let j=0;j<=Math.ceil(L*1.6);j++){const f=j/Math.max(1,Math.ceil(L*1.6)),x=x0+Math.cos(a)*L*f*sc,y=y0+Math.sin(a)*L*f*sc;pset(fb,x,y,f>0.7?tip:sp);}}}
+        const[sp,tip]=V.spine?V.spine(k,this):PUF_SPINE;for(let j=0;j<=Math.ceil(L*1.6);j++){const f=j/Math.max(1,Math.ceil(L*1.6)),x=x0+Math.cos(a)*L*f*sc,y=y0+Math.sin(a)*L*f*sc;pset(fb,x,y,f>0.7?tip:sp);}}}
     // eyes: a big pupil that looks at things, a glint, and a lid line when blinking or asleep
     const shut=this.eyesClosed||this.blink>0||this.state==='sleeping'||(this.state==='petted'&&this.flush>0.5);
     for(const sd of[-1,1]){const[e0,e1]=W(C+R*0.42,sd*R*0.56),er=lerp(1.4,1.6,pf)*sc;
@@ -7149,8 +7210,44 @@ class Puffer extends Pet{
       pset(fb,px,py,K);pset(fb,px+1,py,K);pset(fb,px,py+1,K);pset(fb,px+1,py+1,K);if(big){pset(fb,px-1,py,K);pset(fb,px,py-1,K);}
       pset(fb,e0-c*er*0.35+s*er*0.35,e1-s*er*0.35-c*er*0.35,hex('#ffffff'));}
     // happy blush
-    if(this.flush>0.35)for(const sd of[-1,1]){const[b0,b1]=W(C+R*0.15,sd*R*0.66);pmix(fb,b0,b1,hex('#ff8aa8'),0.55);pmix(fb,b0+1,b1,hex('#ff8aa8'),0.4);}
+    if(this.flush>0.35){const bl=V.blush||PUF_BLUSH;for(const sd of[-1,1]){const[b0,b1]=W(C+R*0.15,sd*R*0.66);pmix(fb,b0,b1,bl,0.55);pmix(fb,b0+1,b1,bl,0.4);}}
   }
+  // ---- skin effects ----
+  skinUpd(dt){const fx=this.fx,w=this.world;
+    if(fx==='frost'){const P=this.fr||(this.fr=[]);// frozen: snowflakes drift up off it; deflating shatters the ice
+      if(this.pf>0.4&&P.length<60&&Math.random()<dt*7){const a=rand(TAU),r=this.bodyR()*this.sc*rand(0.6,1.2);P.push({x:this.x+Math.cos(a)*r,y:this.y-this.h+Math.sin(a)*r,vx:rand(-3,3),vy:rand(-8,-4),t:0,life:rand(1.2,2),flake:1});}
+      for(const q of P){q.t+=dt;q.x+=q.vx*dt+(q.flake?Math.sin(q.t*3+q.life*9)*dt*3:0);q.y+=q.vy*dt;if(!q.flake){q.vx*=1-dt*3;q.vy*=1-dt*3;}}this.fr=P.filter(q=>q.t<q.life);}
+    if(fx==='sub'&&!this.preview){// now and then a sonar ping rings out from it; a trail of bubbles off the propeller when it moves
+      if(this.state==='idle'&&Math.random()<dt*0.06){SFX.play('subPing');w.ripples.push({x:this.x,y:this.y,age:0,s:1.6});}
+      if(this.speed>4&&w.airb&&Math.random()<dt*this.speed*0.25){const[x,y]=this.W(this.bodyC()-this.bodyR()-1.8,0);w.airb.push({x:x+rand(-1,1),y:y+rand(-1,1)+this.h,h:rand(0,2),vh:rand(6,12),r:Math.random()<0.3?1.4:0.8,ph:rand(TAU)});}}}
+  shatter(){const P=this.fr||(this.fr=[]),r=this.bodyR()*this.sc;for(let i=0;i<24;i++){const a=rand(TAU),v=rand(14,30);P.push({x:this.x+Math.cos(a)*r,y:this.y-this.h+Math.sin(a)*r,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:rand(0.4,0.8),a});}}
+  frostFx(fb){const Wf=hex('#ffffff'),Ci=hex('#bfeaff');for(const q of this.fr||[]){const k=1-q.t/q.life;
+      if(q.flake){pmix(fb,q.x,q.y,Wf,0.85*k);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])pmix(fb,q.x+dx,q.y+dy,Ci,0.45*k);}
+      else{const c=Math.cos(q.a),s=Math.sin(q.a);pmix(fb,q.x,q.y,Wf,0.9*k);pmix(fb,q.x-c,q.y-s,Ci,0.6*k);}}}
+  // frost: the frozen ball gives off a cold blue light into the water around it
+  glow(fb,night){if(this.fx!=='frost'||this.pf<0.2)return;const k=ease(this.pf)*(0.25+night*0.75),R=this.bodyR()*this.sc*2,cx=this.x,cy=this.y-this.h;
+    for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const d=Math.hypot(x+.5-cx,y+.5-cy)/R;if(d<1){const f=(1-d)*(1-d)*k;padd(fb,x,y,60*f,150*f,255*f);}}}
+  // submarine: a brass hull with portholes for eyes, a conning tower and periscope, dive planes and a spinning propeller;
+  // puffed, its ballast tanks swell it into a riveted sphere studded with spikes
+  drawSub(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v),pf=ease(this.pf),C=this.bodyC();
+    const R=lerp(2.7,5.5,pf),fr=C+lerp(2.3,0,pf),bk=C-lerp(2.8,0,pf),tb=bk-R*0.75-lerp(1.2,0.5,pf),ph=this.tailPh*5;// a long capsule hull that swells into a ball
+    const[t0,t1]=W(tb,0),[s0,s1]=W(bk-R*0.4,0);fb.cap(s0,s1,R*0.75,t0,t1,0.7,M.BODY,2,0,0,0.4);// the tapering stern
+    const[r0,r1]=W(tb+0.3,0),[r2,r3]=W(tb-1.6,0);fb.cap(r0,r1,0.4,r2,r3,0.3,M.TOE,1);// rudder
+    for(let k=0;k<3;k++){const a=ph+k*2.094,L=2*Math.cos(a),[b0,b1]=W(tb-0.4,L);fb.cap(t0,t1,0.55,b0,b1,0.45,M.TOE,3,0,1,0.2*Math.sin(a));}fb.cap(t0,t1,0.65,t0,t1,0.65,M.CLAW2,3,0,0,1);// the propeller, spinning
+    const[b0,b1]=W(fr,0),[c0,c1]=W(bk,0);fb.cap(b0,b1,R,c0,c1,R,M.BODY,2,0,0,0.8);
+    const[m0,m1]=W(C,0);this.frame={x:m0,y:m1,c:Math.cos(this.ang),s:Math.sin(this.ang),R};
+    const[k0,k1]=W(fr+R*0.85+this.beak*0.3,0);fb.cap(k0,k1,0.8,k0,k1,0.8,M.CLAW,3,0,0,1);// the nose
+    for(const sd of[-1,1]){const tilt=Math.sin(this.finPh*0.15+(sd>0?1:0))*0.3,[d0,d1]=W(fr-0.2,sd*R*0.85),[d2,d3]=W(fr-0.7+tilt,sd*(R+1.4));fb.cap(d0,d1,0.6,d2,d3,0.45,M.LIMB,1);}// dive planes
+    for(const sd of[-1,1]){const[e0,e1]=W(fr+0.3,sd*R*0.5);fb.cap(e0,e1,1.45,e0,e1,1.45,M.CLAW2,2,0,0,1.15);fb.cap(e0,e1,1.05,e0,e1,1.05,M.EYE,2,0,0,1.4);}// portholes
+    const[tx,ty]=W(C-0.6,0);fb0.box(tx,ty,1.9*sc*(1-pf*0.3),1.15*sc,this.ang,M.TOE,3,0,0,0,0.9);const[hx,hy]=W(C-1.2,0);fb.cap(hx,hy,0.55,hx,hy,0.55,M.CLAW2,4);// conning tower and its hatch
+    const la=this.ang+Math.atan2(this.look.y,this.look.x),[q0,q1]=W(C+0.2,0);fb.cap(q0,q1,0.4,q0+Math.cos(la)*1.6*sc,q1+Math.sin(la)*1.6*sc,0.5,M.TONGUE,4);// the periscope turns to look
+    if(pf>0.3){const n=14,k=(pf-0.3)/0.7;for(let i=0;i<n;i++){const a=i/n*TAU+0.2,[u0,u1]=W(C+Math.cos(a)*R*0.92,Math.sin(a)*R*0.92),[u2,u3]=W(C+Math.cos(a)*(R+1.3*k),Math.sin(a)*(R+1.3*k));fb.cap(u0,u1,0.6,u2,u3,0.3,M.TOE,3);}}}// studs in the tower's yellow
+  // the fish inside peeks out through the portholes
+  subExtras(fb){const W=(u,v)=>this.W(u,v),sc=this.sc,pf=ease(this.pf),R=this.bodyR(),C=this.bodyC(),c=Math.cos(this.ang),s=Math.sin(this.ang),K=hex('#0a1a24');
+    const shut=this.eyesClosed||this.blink>0||this.state==='sleeping';
+    const Rh=lerp(2.7,5.5,pf),fr=C+lerp(2.3,0,pf);for(const sd of[-1,1]){const[e0,e1]=W(fr+0.3,sd*Rh*0.5),er=1.05*sc;if(shut)continue;
+      const lx=this.look.x*er*0.35,ly=this.look.y*er*0.35,px=e0+c*lx-s*ly,py=e1+s*lx+c*ly;pset(fb,px,py,K);pset(fb,px+1,py,K);pset(fb,px,py+1,K);pset(fb,px+1,py+1,K);
+      pset(fb,e0-c*er*0.4+s*er*0.4,e1-s*er*0.4-c*er*0.4,hex('#ffffff'));}}
   statusText(){switch(this.state){
     case 'idle':return this.isActive()?'is hovering, fins a-buzz':'is drifting sleepily';case 'wander':return 'is puttering around the tank';
     case 'puffed':return 'puffed up into a spiky ball!';case 'sleep':return 'is swimming to its spot under the branch';case 'grabbed':return 'puffed up in protest!';
