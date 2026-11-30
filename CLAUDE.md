@@ -6,7 +6,7 @@ A single-file pixel pet game: everything lives in `index.html`, apart from the b
 - Don't change existing music or visuals without asking first.
 - Menus must not change size.
 - The Fun interface is the only interface (the Basic option was removed).
-- A critter may have more than one Mythic skin when the user asks for it (the snake has two).
+- A critter may have more than one Mythic skin when the user asks for it (the snake and the lizard have two).
 - Every sprite and accessory is procedural: built from `fb.cap` / `fb.box` shapes and lit by `composite`. No hand-placed pixel sprites.
 - Glows should look like real light, not a flat tint.
 
@@ -65,6 +65,6 @@ Skins are bought from the swatch row in the Critters menu. Each critter gets one
 
 ## Testing
 Smoke tests live outside the repo in the session scratchpad. Run them with `NPM_G=$(npm root -g) node X.js`:
-- `roster.js`, `live.js`, `mythlive.js` for the critters and skins;
+- `roster.js`, `live.js`, `mythlive.js` for the critters and skins; `lizskins.js` for the lizard's skins (gargoyles setting to stone and waking, the prism, the Colours page);
 - `sndtest.js` for the sounds;
 - `tanks.js` for the tanks (every fitting critter in every themed tank, reef taps, bayou pads, the Tanks page), `muscheck.js` for the songs (live engine), `baked.js` for the baked music (served over http).

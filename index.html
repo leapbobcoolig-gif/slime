@@ -3209,6 +3209,7 @@ const PRISM=[hex('#ff8a8a'),hex('#ffc070'),hex('#fff07a'),hex('#8af0a0'),hex('#7
 class Lizard extends Walker{
   constructor(world,x,y){super(world,'lizard',x,y);this.stone=0;this.stillT=0;this.chips=[];}
   isCrack(x,y){return!!this.lastCrack&&this.lastCrack.has(y*1000+x);}
+  flick(){if(this.fx==='gargoyle'&&this.stone>0.5)return;super.flick();}// a statue doesn't flick its tongue
   get fx(){return this.sw&&this.sw.fx;}
   color(m,q,s,l,x,y){const V=this.sw&&this.sw.body?this.sw:null;
     if(V){if(m===M.BODY)return V.body(s,l,q,x,y,this);if(m===M.LIMB)return V.limb(s,l,q,x,y,this);if(m===M.LID)return V.body(2,0,q,x,y,this);if(m===M.TOE&&V.toe)return V.toe[Math.min(3,q+1)];
@@ -3218,7 +3219,7 @@ class Lizard extends Walker{
     return this.sw&&this.sw.sc?r*this.sw.sc:r;}
   update(dt){super.update(dt);if(this.fx==='gargoyle')this.petrify(dt);else this.stone=0;}
   // gargoyle: after a few still seconds it sets to stone from the tail up; moving again cracks it free in a shower of grit
-  petrify(dt){const still=this.speed<1.5&&!this.tg&&this.tongueT<=0;this.stillT=still?this.stillT+dt:0;
+  petrify(dt){const still=this.speed<2;this.stillT=still?this.stillT+dt:0;// tongue flicks don't count as moving
     const want=this.stillT>3||this.state==='sleeping';
     if(want){if(this.stone<0.02&&!this.preview)SFX.play('stoneGrind');this.stone=Math.min(1,this.stone+dt*0.45);}
     // waking: light seeps through the cracks for a moment, then the stone shell bursts off
@@ -3619,7 +3620,7 @@ const SWATCHES={
        const hu=s*0.08+l*0.9+f.headAng*0.6+(f.t||0)*0.05,c=PRISM[((Math.floor(hu*2)%6)+6)%6];// a pearly body with a rainbow sheen that slides as it turns
        return mixc(this.P[edge?Math.max(0,q-1):q],c,0.32);},
      limb(s,l,q,x,y,f){return mixc(this.P[q],PRISM[((Math.floor(f.headAng*2+s)%6)+6)%6],0.25);},toe:ramp('#7a86a0','#aab6cc','#dae4f0','#ffffff')},
-    // ---- mythic: gargoyle (two looks to choose from) ----
+    // ---- mythics: two gargoyles (same carving, different stone) ----
     {id:'gargoyle',name:'Gargoyle',tier:'mythic',fx:'gargoyle',sc:1.25,dot:['#a8acb8','#ffb030'],outline:'#1e2028',
      S:ramp('#3a3e4c','#626878','#8c92a2','#b2b8c6'),SP:ramp('#6e6a5e','#9e998a','#c8c2b0','#ece6d4'),Mo:ramp('#2a4222','#46682e','#6a9040','#96b860'),
      EY:ramp('#6a2a04','#d07008','#ffb030','#fff0a0'),
@@ -3633,7 +3634,7 @@ const SWATCHES={
      Wm:ramp('#262a36','#3a4052','#535b70','#727b92'),// the wing membrane, a deeper slate so the wings stand apart from the body
      part(m,q,s,l,x,y,f){const st=this.stoneAt(10,x,y,f);if(m===M.CLAW2)return st?this.SP[Math.max(0,q-1)]:this.Wm[Math.min(2,q)];return(st?this.SP:this.S)[Math.min(3,q+1)];},
      eye(q,f){return f.stone>0.7?this.SP[0]:this.EY[q];}},
-    {id:'gargoyle2',name:'Gargoyle (ember)',tier:'mythic',fx:'gargoyle',sc:1.25,ember:1,like:'gargoyle',dot:['#2a2830','#ff8a20'],outline:'#0e0c10',
+    {id:'embergoyle',name:'Ember gargoyle',tier:'mythic',fx:'gargoyle',sc:1.25,ember:1,like:'gargoyle',dot:['#2a2830','#ff8a20'],outline:'#0e0c10',
      S:ramp('#16141a','#26232c','#3a3642','#56505e'),SP:ramp('#4a4a4c','#6e6e70','#949494','#bab8b4'),Wm:ramp('#140c10','#2a1418','#481e1e','#6e2c22'),toe:ramp('#1a181e','#2e2a34','#46404e','#625a6a'),
      body(s,l,q,x,y,f){const st=this.stoneAt(s,x,y,f),R=st?this.SP:this.S;
        if(this.crack(s,l)){(f.lastCrack||(f.lastCrack=new Set())).add(y*1000+x);if(f.wake>0)return this.EY[2+Math.round(f.wake)];return st?R[0]:this.EY[1+Math.round(0.5+0.5*Math.sin(f.t*2.4))];}
