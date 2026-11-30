@@ -4027,18 +4027,18 @@ const SWATCHES={
      if(m===M.LIMB)return this.Ic[q];if(m===M.EYE)return this.EY[q];},
    pfin:[hex('#e4f8ff'),hex('#5a9ad0')],spine(){return[hex('#9ad4f4'),hex('#ffffff')];}},
   // ---- mythic: submarine ----
-  {id:'sub',name:'Submarine',tier:'mythic',fx:'sub',dot:['#4a5a6c','#a82a1a'],outline:'#0e141a',snd:{puff:'subAlarm',deflate:'subVent',crunch:'subClank',bloop:'subPing'},
-   St:ramp('#2a3644','#465a6e','#6a8096','#a4b6c8'),Sl:ramp('#141a22','#222c38','#36444f','#56687a'),Rd:ramp('#4a0e0a','#7a1a12','#a82a1a','#d4523a'),Dk:ramp('#0c1014','#161c22','#222a32','#323c46'),Yl:ramp('#7a5a06','#c09810','#f0c828','#fff08a'),
+  {id:'sub',name:'Submarine',tier:'mythic',fx:'sub',dot:['#f4c424','#3a4654'],outline:'#3a2404',snd:{puff:'subAlarm',deflate:'subVent',crunch:'subClank',bloop:'subPing'},
+   St:ramp('#8a5a06','#d09a12','#f6c828','#fff07a'),Sl:ramp('#1e2630','#323e4c','#4e5e70','#7a8a9c'),Am:ramp('#8a4a06','#c87410','#f0a020','#ffd070'),Rd:ramp('#6a2406','#a8420c','#e0681a','#ff9a4a'),Dk:ramp('#0c1014','#161c22','#222a32','#323c46'),Yl:ramp('#7a5a06','#c09810','#f0c828','#fff08a'),
    Ru:ramp('#4a2410','#7a4018','#a8622a','#cc8a4a'),Gl:ramp('#0a2a3a','#145a6a','#2aa8b8','#bff4ff'),Me:ramp('#5a6470','#8a96a4','#bcc6d2','#eef2f6'),
    paint(m,q,u,v,R,x,y,f){const U=u/SUB_S,V=v/SUB_S;
      if(m===M.BODY){const side=Math.abs(V)/2.4;
-       if(side>0.74)return this.Rd[q];if(side>0.68)return this.Me[Math.min(3,q+1)];// red anti-fouling below a pale waterline
-       for(const h of[4.4,-2.9])if(Math.abs(U-h)<0.6&&Math.abs(V)<0.6)return Math.abs(U-h)<0.38&&Math.abs(V)<0.38?this.Dk[q]:this.Yl[q];// hatches ringed in hazard yellow
+       if(side>0.74)return this.Rd[q];if(side>0.68)return this.Me[3];// a deeper orange band below a white waterline
+       for(const h of[4.4,-2.9])if(Math.abs(U-h)<0.6&&Math.abs(V)<0.6)return Math.abs(U-h)<0.38&&Math.abs(V)<0.38?this.Dk[q]:this.Sl[Math.min(3,q+1)];// steel hatches
        if(side>0.5&&((U>4.6&&U<6.2)||(U<-3.4&&U>-5.6))&&Math.floor(U*2.4)%2===0)return this.Dk[1];// limber holes
        let c=Math.abs(((U+20)/2.3)%1-0.5)>0.45?this.St[Math.max(0,q-1)]:Math.abs(V)<0.55&&U>-3.6&&U<5.6?this.St[Math.min(3,q+1)]:this.St[q];// plate seams, a lighter deck strip
-       if(side>0.3&&hash(Math.floor(U*2.2+40),V>0?3:7)>0.82)c=mixc(c,this.Ru[q],0.55);// rust streaks running down from the deck
+       if(side>0.3&&hash(Math.floor(U*2.2+40),V>0?3:7)>0.86)c=mixc(c,this.Ru[q],0.45);// rust streaks running down from the deck
        return c;}
-     if(m===M.LIMB||m===M.TOE)return this.Sl[q];if(m===M.EYE)return this.Gl[q];// the sail and planes in dark gunmetalif(m===M.CLAW2)return this.Dk[q];if(m===M.TONGUE)return this.Me[q];
+     if(m===M.LIMB)return this.Sl[q];if(m===M.TOE)return this.Am[q];if(m===M.EYE)return this.Gl[q];// steel planes, an amber sailif(m===M.CLAW2)return this.Dk[q];if(m===M.TONGUE)return this.Me[q];
      if(m===M.CLAW){const al=f.alarm||0,on=al>0.02&&Math.sin(f.t*14)>0;return on?(q>1?hex('#ffe0d0'):hex('#ff3a2a')):this.Rd[Math.max(0,q-1)];}// the beacon flashes at battle stations
      if(m===M.LID)return this.Me[q];if(m===M.PUPIL)return this.Rd[Math.min(3,q+1)];}},
   {id:'albino',name:'Albino',price:60,dot:['#f2e6c8','#e04050'],outline:'#3a2a1a',pal:{puffer:{body:ramp('#a89670','#d4c49c','#f2e6c8','#fffbf0'),spot:ramp('#b89a6a','#d4b88a','#e8d0a4','#f6e4c0'),fin:ramp('#b8a88a','#dcceb2','#f2e8d6','#ffffff'),eye:ramp('#6a0a14','#b01a28','#ea4050','#ff9aa4')}}}],
