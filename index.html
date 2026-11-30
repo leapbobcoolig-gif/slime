@@ -3208,29 +3208,41 @@ const lizDia=(s,l)=>{if(s<4.4||s>23)return 0;const k=((s-4.4)%4.6)/4.6,wd=0.42*(
 const PRISM=[hex('#ff8a8a'),hex('#ffc070'),hex('#fff07a'),hex('#8af0a0'),hex('#7ac8ff'),hex('#b89aff')];
 class Lizard extends Walker{
   constructor(world,x,y){super(world,'lizard',x,y);this.stone=0;this.stillT=0;this.chips=[];}
+  isCrack(x,y){return!!this.lastCrack&&this.lastCrack.has(y*1000+x);}
   get fx(){return this.sw&&this.sw.fx;}
   color(m,q,s,l,x,y){const V=this.sw&&this.sw.body?this.sw:null;
     if(V){if(m===M.BODY)return V.body(s,l,q,x,y,this);if(m===M.LIMB)return V.limb(s,l,q,x,y,this);if(m===M.LID)return V.body(2,0,q,x,y,this);if(m===M.TOE&&V.toe)return V.toe[Math.min(3,q+1)];
       if((m===M.CLAW||m===M.CLAW2)&&V.part)return V.part(m,q,s,l,x,y,this);if(m===M.EYE&&V.eye)return V.eye(q,this);}
     return super.color(m,q,s,l,x,y);}
-  radiusAt(t){const r=super.radiusAt(t);return this.sw&&this.sw.sc?r*this.sw.sc:r;}
+  radiusAt(t){let r=super.radiusAt(t);if(this.fx==='gargoyle')r*=t<0.12?1.25:t<0.5?1.15:t>0.62?0.82:1;// gargoyle: a big carved head, stocky shoulders, a whip of a tail
+    return this.sw&&this.sw.sc?r*this.sw.sc:r;}
   update(dt){super.update(dt);if(this.fx==='gargoyle')this.petrify(dt);else this.stone=0;}
   // gargoyle: after a few still seconds it sets to stone from the tail up; moving again cracks it free in a shower of grit
   petrify(dt){const still=this.speed<1.5&&!this.tg&&this.tongueT<=0;this.stillT=still?this.stillT+dt:0;
     const want=this.stillT>3||this.state==='sleeping';
     if(want){if(this.stone<0.02&&!this.preview)SFX.play('stoneGrind');this.stone=Math.min(1,this.stone+dt*0.45);}
-    else if(this.stone>0){if(this.stone>0.3){if(!this.preview)SFX.play('stoneCrack');for(let k=0;k<26;k++){const p=this.pointAt(rand(0,this.len*0.9));this.chips.push({x:p.x+rand(-2,2),y:p.y-(this.h||0)+rand(-2,2),vx:rand(-14,14),vy:rand(-22,-6),z:0,t:0,life:rand(0.5,0.9),dust:Math.random()<0.4});}}this.stone=0;}
+    // waking: light seeps through the cracks for a moment, then the stone shell bursts off
+    else if(this.stone>0){if(this.stone<0.3){this.stone=0;this.wake=0;}else{this.wake=(this.wake||0)+dt/0.45;if(this.wake>=1){if(!this.preview)SFX.play('stoneCrack');
+      for(let k=0;k<30;k++){const p=this.pointAt(rand(0,this.len*0.9));this.chips.push({x:p.x+rand(-2,2),y:p.y-(this.h||0)+rand(-2,2),vx:rand(-16,16),vy:rand(-24,-6),t:0,life:rand(0.5,0.9),dust:Math.random()<0.4});}this.stone=0;this.wake=0;}}}
     for(const L of this.legs){if(L.wasStep&&!L.stepping&&!this.preview&&this.h<1)SFX.play('stoneStep');L.wasStep=L.stepping;}
     for(const c of this.chips){c.t+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=60*dt;c.vx*=1-dt*2;}this.chips=this.chips.filter(c=>c.t<c.life);}
-  draw(fb){super.draw(fb);if(this.fx==='gargoyle')this.drawGargoyle(fb);}
-  // horns swept back off the brow, a row of knobs down the spine, and leathery wings folded on the back (half spread when it sets to stone)
-  drawGargoyle(fb){const oy=-(this.h||0),at=(s,v)=>{const p=this.pointAt(s);return[p.x-p.fy*v,p.y+p.fx*v+oy];},st=this.stone;
-    for(const sd of[-1,1]){const[a,b]=at(3.2,sd*1.4),[m1,m2]=at(5.6,sd*2.9),[c,d]=at(8.4,sd*3.3);fb.cap(a,b,1,m1,m2,0.7,M.CLAW,4,0,0.5);fb.cap(m1,m2,0.7,c,d,0.35,M.CLAW,4,0.5,1);
-      const sp=1+st*0.5,[sx,sy]=at(7,sd*1.6),[ex,ey]=at(10.5,sd*5.6*sp),[f1x,f1y]=at(16,sd*5.4*sp),[nx,ny]=at(15.6,sd*3.6*sp),[f2x,f2y]=at(19.6,sd*3*sp),[bx,by]=at(17,sd*0.7);
-      fb.poly([[sx,sy],[ex,ey],[f1x,f1y],[nx,ny],[f2x,f2y],[bx,by]],M.CLAW2,3,sx,sy,f2x,f2y,0,1.0);
-      fb.cap(sx,sy,0.8,ex,ey,0.65,M.CLAW,3,0,0.4);fb.cap(ex,ey,0.6,f1x,f1y,0.4,M.CLAW,3,0.4,1);fb.cap(ex,ey,0.5,f2x,f2y,0.35,M.CLAW,3,0.4,1);}
-    for(let s=19;s<30;s+=2.6){const[a,b]=at(s,0);fb.cap(a,b,0.75,a,b,0.75,M.CLAW,3);}}
-  drawExtras(fb){const fx=this.fx;if(fx==='prism')this.drawPrism(fb);else if(fx==='gargoyle'){const G=hex('#8a8a84'),D=hex('#c8c4b4');for(const c of this.chips){const a=1-c.t/c.life;if(c.dust){for(const[dx,dy]of[[0,0],[1,0],[0,1]])pmix(fb,c.x+dx,c.y+dy,D,0.4*a);}else pmix(fb,c.x,c.y,G,0.9*a);}}}
+  draw(fb){if(this.fx!=='gargoyle')return super.draw(fb);if(this.lastCrack)this.lastCrack.clear();const sp=this.sp;this.sp=this.gsp||(this.gsp=Object.assign({},sp,{legR:[1.7,1.35],toes:3,toeLen:2.5,toeSpread:0.62}));// stocky legs, three big claws
+    try{super.draw(fb);}finally{this.sp=sp;}this.drawGargoyle(fb);}
+  // bat wings held half spread (fully spread when it sets to stone), thick horns curling back off the brow, a ridge of knobs, a spade on the tail
+  drawGargoyle(fb){const oy=-(this.h||0),at=(s,v)=>{const p=this.pointAt(s);return[p.x-p.fy*v,p.y+p.fx*v+oy];},sp=1+this.stone*0.12;
+    for(const sd of[-1,1]){const W=(s,v)=>at(s,sd*v*sp),[sx,sy]=at(9.4,sd*2),[wx,wy]=W(10.8,12),F=[W(14.6,14),W(18.6,11.4),W(22.2,6.4)],N=[W(16.4,8.4),W(19.8,5.2)],[bx,by]=at(20.5,sd*1);
+      fb.poly([[sx,sy],[wx,wy],F[0],N[0],F[1],N[1],F[2],[bx,by]],M.CLAW2,3,sx,sy,F[2][0],F[2][1],0,1.1);// the membrane, scalloped between the fingers
+      fb.cap(sx,sy,1,wx,wy,0.7,M.CLAW,3,0,0.3,0.6);for(const f of F)fb.cap(wx,wy,0.5,f[0],f[1],0.3,M.CLAW,3,0.3,1,0.6);fb.cap(wx,wy,0.9,wx-(wx-sx)*-0.12,wy-(wy-sy)*-0.12,0.4,M.CLAW,3,0,0,0.6);// the leading-edge bone, a thumb claw at the wrist// bones on the membrane's layer, so they don't get outlined
+      const H=[at(2.4,sd*1.7),at(3.9,sd*3),at(5.6,sd*3.5),at(6.8,sd*3)];for(let i=0;i<3;i++)fb.cap(H[i][0],H[i][1],1.25-i*0.35,H[i+1][0],H[i+1][1],0.95-i*0.3,M.CLAW,5,i/3,(i+1)/3);}
+    const T=this.pointAt(this.len),tx=T.x,ty=T.y+oy,fx=T.fx,fy=T.fy;// the spade: an arrowhead on the tail tip
+    fb.poly([[tx+fx*0.6,ty+fy*0.6],[tx-fx*1.4-fy*2.4,ty-fy*1.4+fx*2.4],[tx-fx*4.2,ty-fy*4.2],[tx-fx*1.4+fy*2.4,ty-fy*1.4-fx*2.4]],M.CLAW,3,tx,ty,tx-fx*4,ty-fy*4,0,1);}
+  // gargoyle: amber eyes that cast a little light; ember cracks glow too (variant B), and every crack lights up as it wakes
+  glow(fb,night){if(this.fx!=='gargoyle')return;const V=this.sw,e=this.pointAt(this.sp.eyeS),oy=-(this.h||0),k=(0.35+night*0.9)*(1-this.stone);
+    if(k>0.02)for(const sd of[-1,1]){const ex=e.x-e.fy*sd*e.r*this.sp.eyeOut,ey=e.y+e.fx*sd*e.r*this.sp.eyeOut+oy;for(let yy=-4;yy<=4;yy++)for(let xx=-4;xx<=4;xx++){const f=Math.max(0,1-Math.hypot(xx,yy)/4.2)**2*k;if(f>0)padd(fb,ex+xx,ey+yy,255*f*0.6,150*f*0.6,40*f*0.6);}}
+    const cr=this.gcr||[];if(!cr.length)return;const pulse=V.ember?(0.55+0.45*Math.sin(this.t*2.4))*(1-this.stone):0,lit=Math.max(pulse,(this.wake||0));if(lit<0.03)return;
+    for(const i of cr){const f=lit*(0.25+night*0.45);padd(fb,i%fb.w,(i/fb.w)|0,255*f,140*f,30*f);}}
+  drawExtras(fb){const fx=this.fx;if(fx==='prism')this.drawPrism(fb);else if(fx==='gargoyle'){const W=fb.w,cr=this.gcr||(this.gcr=[]);cr.length=0;for(let y=fb.by0;y<=fb.by1;y++)for(let x=fb.bx0;x<=fb.bx1;x++){const i=y*W+x;if(fb.mat[i]===M.BODY&&this.isCrack(x,y))cr.push(i);}
+      const G=hex('#8a8a84'),D=hex('#c8c4b4');for(const c of this.chips){const a=1-c.t/c.life;if(c.dust){for(const[dx,dy]of[[0,0],[1,0],[0,1]])pmix(fb,c.x+dx,c.y+dy,D,0.4*a);}else pmix(fb,c.x,c.y,G,0.9*a);}}}
   // prism: in lamp and daylight the scales throw little rainbow spots of light on the ground around it; they slide as it turns and moves
   drawPrism(fb){const w=this.world,day=w?w.dayness:1,W=fb.w,mat=fb.mat;if(day<0.08)return;const lp=w&&w.lamp,hd=this.pts[0];
     const near=lp?clamp(1-Math.hypot(hd.x-lp.x,hd.y-lp.y)/90,0,1):0,k=day*(0.55+0.45*near),t=this.t;
@@ -3607,19 +3619,25 @@ const SWATCHES={
        const hu=s*0.08+l*0.9+f.headAng*0.6+(f.t||0)*0.05,c=PRISM[((Math.floor(hu*2)%6)+6)%6];// a pearly body with a rainbow sheen that slides as it turns
        return mixc(this.P[edge?Math.max(0,q-1):q],c,0.32);},
      limb(s,l,q,x,y,f){return mixc(this.P[q],PRISM[((Math.floor(f.headAng*2+s)%6)+6)%6],0.25);},toe:ramp('#7a86a0','#aab6cc','#dae4f0','#ffffff')},
-    // ---- mythic: gargoyle ----
-    {id:'gargoyle',name:'Gargoyle',tier:'mythic',fx:'gargoyle',sc:1.1,dot:['#686e7e','#ffb030'],outline:'#14161c',
-     S:ramp('#262a34','#40465a','#646a7e','#8e94a6'),SP:ramp('#5a5852','#86847a','#b4b2a6','#dedccf'),Mo:ramp('#22361e','#3a5a2a','#5a7e3a','#86a454'),
-     EY:ramp('#5a2a04','#c86a0a','#ffb030','#fff0a0'),
+    // ---- mythic: gargoyle (two looks to choose from) ----
+    {id:'gargoyle',name:'Gargoyle',tier:'mythic',fx:'gargoyle',sc:1.25,dot:['#a8acb8','#ffb030'],outline:'#1e2028',
+     S:ramp('#3a3e4c','#626878','#8c92a2','#b2b8c6'),SP:ramp('#6e6a5e','#9e998a','#c8c2b0','#ece6d4'),Mo:ramp('#2a4222','#46682e','#6a9040','#96b860'),
+     EY:ramp('#6a2a04','#d07008','#ffb030','#fff0a0'),
      stoneAt(s,x,y,f){return f.stone>0&&(1-s/f.len)*0.65+hash(x*3+1,y*5+2)*0.35<f.stone*1.15;},
-     body(s,l,q,x,y,f){const R=this.stoneAt(s,x,y,f)?this.SP:this.S,cr=Math.abs(vnoise(s*0.42+3,l*2.3)-0.5);
-       if(cr<0.035)return R[0];// cracks in the stone
-       if(vnoise(s*0.22+9,l*1.6+2)>0.7&&q>=1)return this.Mo[q-1];// moss in the hollows
-       if(s<4.4&&Math.abs(l)>0.55&&s>1.5)return R[Math.max(0,q-1)];// a heavy carved brow
-       return R[hash(x*5,y*3)>0.88?Math.max(0,q-1):q];},
-     limb(s,l,q,x,y,f){return(this.stoneAt(s+10,x,y,f)?this.SP:this.S)[q];},toe:ramp('#262a34','#40465a','#646a7e','#8e94a6'),
-     part(m,q,s,l,x,y,f){const R=this.stoneAt(10,x,y,f)?this.SP:this.S;if(m===M.CLAW2)return R[Math.max(0,Math.min(2,q)-1)];return R[Math.min(3,q+1)];},// wings a shade darker than the body, the bones and horns a shade lighter
-     eye(q,f){return f.stone>0.7?this.SP[q]:this.EY[q];}}],
+     crack(s,l){return Math.abs(vnoise(s*0.38+3,l*2.1)-0.5)<0.04;},
+     body(s,l,q,x,y,f){const st=this.stoneAt(s,x,y,f),R=st?this.SP:this.S;
+       if(this.crack(s,l)){(f.lastCrack||(f.lastCrack=new Set())).add(y*1000+x);return f.wake>0?this.EY[2+Math.round(f.wake)]:R[0];}
+       if(!st&&vnoise(s*0.22+9,l*1.6+2)>0.68&&q>=1)return this.Mo[q-1];// moss on the awake stone
+       const band=(s*0.75)%1;return R[band<0.2?Math.max(0,q-1):q];},// carved scales in rows: a shadowed edge and a lit lip
+     limb(s,l,q,x,y,f){return(this.stoneAt(s+10,x,y,f)?this.SP:this.S)[q];},toe:ramp('#4a4e5c','#767c8c','#a4aab8','#cdd2dc'),
+     Wm:ramp('#262a36','#3a4052','#535b70','#727b92'),// the wing membrane, a deeper slate so the wings stand apart from the body
+     part(m,q,s,l,x,y,f){const st=this.stoneAt(10,x,y,f);if(m===M.CLAW2)return st?this.SP[Math.max(0,q-1)]:this.Wm[Math.min(2,q)];return(st?this.SP:this.S)[Math.min(3,q+1)];},
+     eye(q,f){return f.stone>0.7?this.SP[0]:this.EY[q];}},
+    {id:'gargoyle2',name:'Gargoyle (ember)',tier:'mythic',fx:'gargoyle',sc:1.25,ember:1,like:'gargoyle',dot:['#2a2830','#ff8a20'],outline:'#0e0c10',
+     S:ramp('#16141a','#26232c','#3a3642','#56505e'),SP:ramp('#4a4a4c','#6e6e70','#949494','#bab8b4'),Wm:ramp('#140c10','#2a1418','#481e1e','#6e2c22'),toe:ramp('#1a181e','#2e2a34','#46404e','#625a6a'),
+     body(s,l,q,x,y,f){const st=this.stoneAt(s,x,y,f),R=st?this.SP:this.S;
+       if(this.crack(s,l)){(f.lastCrack||(f.lastCrack=new Set())).add(y*1000+x);if(f.wake>0)return this.EY[2+Math.round(f.wake)];return st?R[0]:this.EY[1+Math.round(0.5+0.5*Math.sin(f.t*2.4))];}
+       const band=(s*0.75)%1;return R[band<0.2?Math.max(0,q-1):q];}}],
   snake:[
     {id:'redsided',name:'Red-sided',price:40,dot:['#a01c18','#e8d868'],pal:{snake:{dark:ramp('#3a0606','#6a0e0e','#a01c18','#d0402e'),stripe:ramp('#6a5a1a','#b0a038','#e8d868','#fff6b0')}}},
     {id:'blue',name:'Blue',price:40,dot:['#38506a','#5ab0de'],pal:{snake:{body:ramp('#141e2a','#22344a','#38506a','#58708c'),head:ramp('#121a24','#1e2c3c','#2e4258','#4a6078'),stripe:ramp('#1a4a6a','#2e7aa8','#5ab0de','#a8e2ff'),lip:ramp('#3a5a6a','#6a90a0','#a0c4d0','#dcf0f6')}}},
