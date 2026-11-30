@@ -3991,6 +3991,7 @@ const SWATCHES={
   {id:'golden',name:'Golden',price:40,dot:['#e8c030','#3a2a0a'],outline:'#1a1204',pal:{puffer:{body:ramp('#6a4a06','#b08410','#e8c030','#fff07a'),spot:ramp('#1e1404','#30220a','#463210','#5a4418'),fin:ramp('#8a7a3a','#c4b064','#ecdc98','#fff8d0')}}},
   {id:'pea',name:'Pea puffer',price:40,dot:['#c8d04a','#5a5a1a'],pal:{puffer:{body:ramp('#5a6014','#94a02a','#c8d04a','#f0f494'),spot:ramp('#2a2a0a','#46440e','#646014','#82801e'),belly:ramp('#9a9a6a','#d0d0a0','#f0f0cc','#fffff0')}}},
   {id:'twilight',name:'Twilight',price:40,dot:['#2a8a9a','#0a1a20'],outline:'#04121a',pal:{puffer:{body:ramp('#0a3a4a','#146272','#2a8a9a','#62c4cc'),spot:ramp('#020a0e','#061418','#0c1e24','#14282e'),fin:ramp('#3a5a62','#6a8e96','#9ec0c6','#d4eef0')}}},
+  {id:'albino',name:'Albino',price:60,dot:['#f2e6c8','#e04050'],outline:'#3a2a1a',pal:{puffer:{body:ramp('#a89670','#d4c49c','#f2e6c8','#fffbf0'),spot:ramp('#b89a6a','#d4b88a','#e8d0a4','#f6e4c0'),fin:ramp('#b8a88a','#dcceb2','#f2e8d6','#ffffff'),eye:ramp('#6a0a14','#b01a28','#ea4050','#ff9aa4')}}},
   // ---- vivids: each one becomes its theme when it balloons into a ball ----
   {id:'tomato',name:'Tomato pincushion',tier:'vivid',dot:['#e8402a','#4aa832'],outline:'#3a0806',
    T:ramp('#6a0a0a','#b01e18','#e8402a','#ff8a6a'),Fe:ramp('#1a4a14','#2e7a20','#4aa832','#8ad860'),
@@ -4045,8 +4046,7 @@ const SWATCHES={
        return c;}
      if(m===M.LIMB)return this.Sl[q];if(m===M.TOE)return this.Am[q];if(m===M.EYE)return this.Gl[q];// steel planes, an amber sailif(m===M.CLAW2)return this.Dk[q];if(m===M.TONGUE)return this.Me[q];
      if(m===M.CLAW){const al=f.alarm||0,on=al>0.02&&Math.sin(f.t*14)>0;return on?(q>1?hex('#ffe0d0'):hex('#ff3a2a')):this.Rd[Math.max(0,q-1)];}// the beacon flashes at battle stations
-     if(m===M.LID)return this.Me[q];if(m===M.PUPIL)return this.Rd[Math.min(3,q+1)];}},
-  {id:'albino',name:'Albino',price:60,dot:['#f2e6c8','#e04050'],outline:'#3a2a1a',pal:{puffer:{body:ramp('#a89670','#d4c49c','#f2e6c8','#fffbf0'),spot:ramp('#b89a6a','#d4b88a','#e8d0a4','#f6e4c0'),fin:ramp('#b8a88a','#dcceb2','#f2e8d6','#ffffff'),eye:ramp('#6a0a14','#b01a28','#ea4050','#ff9aa4')}}}],
+     if(m===M.LID)return this.Me[q];if(m===M.PUPIL)return this.Rd[Math.min(3,q+1)];}}],
  shark:[
   {id:'whitetip',name:'Whitetip',price:40,dot:['#6a7a84','#ffffff'],pal:{shark:{body:ramp('#2e3a42','#48585e','#6a7a84','#94a4ac'),tip:ramp('#a8b4ba','#d4dce0','#f2f6f8','#ffffff')}}},
   {id:'lemon',name:'Lemon',price:40,dot:['#c8a858','#f4f0dc'],outline:'#1a1408',pal:{shark:{body:ramp('#5a4618','#8a7030','#bca050','#e0c880'),tip:ramp('#4a3a14','#6e5824','#94783a','#b49a56'),belly:ramp('#b4aa88','#dcd4b4','#f4f0dc','#fffef6')}}},
@@ -7166,7 +7166,7 @@ class Puffer extends Pet{
     this.finPh+=dt*(14+this.speed*0.8)*(1+this.pf*0.6);this.tailPh+=dt*(2.4+this.speed*0.45)*(1-this.pf*0.6);
     this.flush=Math.max(0,this.flush-dt*0.15);this.wig=Math.max(0,this.wig-dt*2);this.beak=Math.max(0,this.beak-dt*4);
     if(this.state==='chew')this.beak=0.5+0.5*Math.sin(this.t*18);
-    if(this.state==='grabbed'){this.gt+=dt;this.h+=(4-this.h)*Math.min(1,dt*6);this.x=this.grabX;this.y=this.grabY+this.h;this.vx=this.vy=0;this.syncHeld();this.updLook(dt);return;}
+    if(this.state==='grabbed'){this.gt+=dt;this.h+=(4-this.h)*Math.min(1,dt*6);this.x=this.grabX;this.y=this.grabY+this.h;this.vx=this.vy=0;this.syncHeld();this.updLook(dt);if(this.fx)this.skinUpd(dt);return;}
     this.h=Math.max(0,this.h-dt*20);
     if(this.state==='puffed'){this.timer-=dt;this.vx*=1-Math.min(1,dt*1.5);this.vy*=1-Math.min(1,dt*1.5);this.ang+=Math.sin(this.t*0.9)*dt*0.3;if(this.timer<=0)this.deflate();}
     else this.brain(dt);
