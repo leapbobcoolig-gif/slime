@@ -1831,6 +1831,18 @@ const SFX=(()=>{
     fireStep:()=>{noise(0.16,{filter:'highpass',freq:4200,gain:0.04,attack:0.01});noise(0.03,{freq:1800,q:2,gain:0.04});},
     fireDouse:()=>{noise(1.1,{filter:'highpass',freq:2600,to:6500,gain:0.12,attack:0.03});tone(160,0.25,{to:70,gain:0.1});},
     fireRelight:()=>{noise(0.55,{filter:'lowpass',freq:220,to:2400,q:1.2,gain:0.18,attack:0.12});tone(80,0.5,{to:140,gain:0.12,attack:0.1});},
+    // snail cottage: a door that creaks shut and latches, creaks open, and a hearth crackling inside
+    cottageShut:()=>{tone(180,0.4,{type:'sawtooth',to:120,gain:0.018,vib:[18,14],attack:0.04});tone(900,0.03,{type:'square',gain:0.03,delay:0.42});noise(0.05,{freq:2400,gain:0.04,delay:0.42});},
+    cottageOpen:()=>{tone(130,0.5,{type:'sawtooth',to:210,gain:0.018,vib:[16,16],attack:0.05});},
+    cottageHearth:()=>{for(let i=0;i<6;i++)noise(0.03,{freq:rand(1500,4000),gain:0.03,delay:i*0.09+Math.random()*0.05});noise(0.6,{filter:'lowpass',freq:400,gain:0.02});},
+    // turbo snail: an engine rev, the booster's roar, a skid
+    turboRev:()=>{tone(90,0.45,{type:'sawtooth',to:240,gain:0.03,trem:28});noise(0.3,{freq:500,to:1400,gain:0.02});},
+    turboBoost:()=>{noise(0.7,{freq:400,to:3000,q:0.7,gain:0.08,attack:0.02});tone(110,0.6,{type:'sawtooth',to:420,gain:0.04,trem:40});},
+    turboSkid:()=>{tone(1400,0.35,{type:'sawtooth',to:900,gain:0.02,vib:[30,60]});noise(0.4,{filter:'highpass',freq:2500,gain:0.04});},
+    // teapot: a china lid clink, a kettle whistle, a bubbly pour
+    teaClink:()=>{tone(2600,0.12,{type:'triangle',gain:0.04});tone(3400,0.1,{type:'triangle',gain:0.025,delay:0.07});},
+    teaWhistle:()=>{tone(1650,1.1,{type:'sine',to:1900,gain:0.035,attack:0.25,vib:[6,18]});noise(1.1,{filter:'highpass',freq:6000,gain:0.012,attack:0.2});},
+    teaPour:()=>{noise(0.6,{freq:900,to:600,q:2,gain:0.04});for(let i=0;i<4;i++)tone(rand(400,700),0.05,{to:rand(800,1100),gain:0.025,delay:0.1+i*0.12});},
     // pufferfish frost: a crackle as it freezes, a tinkling shatter as it thaws; submarine: sonar ping, a hiss into ballast, a bubbling vent, a metal clank
     frostCrackle:()=>{noise(0.35,{filter:'highpass',freq:5000,gain:0.05});tone(2600,0.04,{gain:0.02,delay:0.05});tone(3200,0.04,{gain:0.02,delay:0.12});tone(2900,0.04,{gain:0.018,delay:0.2});},
     iceShatter:()=>{noise(0.25,{filter:'highpass',freq:3500,gain:0.08});tone(2400,0.15,{gain:0.03});tone(3100,0.18,{gain:0.025,delay:0.04});tone(3800,0.2,{gain:0.02,delay:0.08});},
@@ -1933,7 +1945,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={cottageShut:0.8,cottageOpen:0.8,cottageHearth:2,turboRev:1.5,turboBoost:1,turboSkid:1,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -4057,7 +4069,77 @@ const SWATCHES={
   {id:'whitejade',name:'White jade',price:40,dot:['#f2ece0','#d49a48'],outline:'#2a2218',pal:{gsnail:{skin:ramp('#a8a090','#d4ccbc','#f2ece0','#ffffff'),skinD:ramp('#948c7e','#bcb4a4','#ddd6c8','#f4f0e8')}}},
   {id:'rodatzi',name:'Rodatzi',price:40,dot:['#f4ecd4','#8e7c68'],pal:{gsnail:{shA:ramp('#a89a7a','#d4c8a8','#f4ecd4','#fffcf0'),flame:ramp('#b8a888','#d8cca8','#ece2c4','#faf4e0'),seam:ramp('#6a5c44','#8a7a5e','#a8987a','#c4b698')}}},
   {id:'tiger',name:'Tiger',price:40,dot:['#e8b030','#1a0e06'],pal:{gsnail:{shA:ramp('#7a4a0a','#c07c14','#e8b030','#ffe07a'),flame:ramp('#0e0804','#1a0e06','#2a180a','#3a2410')}}},
-  {id:'chocolate',name:'Chocolate',price:60,dot:['#4a3022','#8a5a2a'],outline:'#060302',pal:{gsnail:{skin:ramp('#1a120e','#2e2018','#4a3426','#6a4c38'),skinD:ramp('#120c08','#221810','#36261c','#4e382a'),shA:ramp('#2a1608','#4a2a10','#74461c','#9e682c'),flame:ramp('#0e0804','#180e06','#26160a','#341e0e')}}}],
+  {id:'chocolate',name:'Chocolate',price:60,dot:['#4a3022','#8a5a2a'],outline:'#060302',pal:{gsnail:{skin:ramp('#1a120e','#2e2018','#4a3426','#6a4c38'),skinD:ramp('#120c08','#221810','#36261c','#4e382a'),shA:ramp('#2a1608','#4a2a10','#74461c','#9e682c'),flame:ramp('#0e0804','#180e06','#26160a','#341e0e')}}},
+  // ---- vivids: the shell is the canvas ----
+  {id:'vinyl',name:'Vinyl record',tier:'vivid',dot:['#24242c','#e8302a'],outline:'#060608',
+   K:ramp('#0c0c10','#17171d','#24242c','#3c3c48'),Rd:ramp('#6a0a10','#b01a20','#e8302a','#ff8a6a'),G:ramp('#3e3e46','#6a6a72','#9a9aa2','#cacad2'),Wt:ramp('#b8b8c0','#dcdce2','#f4f4f8','#ffffff'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const u=f.shellUV(x,y),sa=u.th+(f.shellC?f.shellC.ang:0);if(u.d<0.08)return this.K[0];// the spindle hole
+       if(u.d<0.34)return Math.abs(u.d-0.27)<0.035?this.Wt[q]:this.Rd[q];// the label
+       if(Math.abs(wrapA(sa+2.3))<0.28||Math.abs(wrapA(sa-0.84))<0.2)return this.K[3];// a sheen across the grooves
+       return((u.d*9)%1<0.3)?this.K[Math.max(0,q-1)]:this.K[q];}// the grooves
+     if(m===M.BODY)return(hash(x*3,y*5)>0.8?this.G[Math.max(0,q-1)]:this.G[q]);if(m===M.LIMB)return this.G[Math.min(3,q+1)];if(m===M.PUPIL)return this.Rd[q];}},
+  {id:'hypno',name:'Hypno spiral',tier:'vivid',dot:['#f6f4fc','#141018'],outline:'#140a20',
+   Bk:ramp('#08060c','#141018','#201a26','#302838'),Wt:ramp('#b8b4c8','#dcd8e8','#f6f4fc','#ffffff'),Li:ramp('#6a4a9a','#9a7ad0','#c8a8f0','#eee0ff'),Pu:ramp('#3a0a5a','#7a1aa8','#b84ae8','#e8b0ff'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const u=f.shellUV(x,y);if(u.d<0.07)return this.Bk[1];return((u.d*3+u.th/TAU)%1+1)%1<0.5?this.Bk[Math.min(2,q)]:this.Wt[q];}// a bold two-arm spiral
+     if(m===M.BODY)return(hash(x*3,y*5)>0.8?this.Li[Math.max(0,q-1)]:this.Li[q]);if(m===M.LIMB)return this.Li[Math.min(3,q+1)];if(m===M.PUPIL)return this.Pu[q];}},
+  {id:'sushi',name:'Sushi roll',tier:'vivid',dot:['#f4f2ea','#1e3426'],outline:'#0a0e0a',
+   No:ramp('#0a160e','#14261a','#1e3426','#2e4a36'),Ri:ramp('#b8b4a8','#dcd8cc','#f4f2ea','#ffffff'),Sa:ramp('#a8401a','#e0682a','#ff9a5a','#ffcaa0'),Av:ramp('#3a6a14','#62a02a','#9ad04a','#d4f08a'),
+   So:ramp('#2a1608','#4a2a12','#6e4420','#946634'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const u=f.shellUV(x,y);
+       if(u.d>0.84)return this.No[hash(x*5,y*7)>0.7?Math.max(0,q-1):q];// the nori wrap
+       if(u.d>0.56){if(hash(x*13,y*11)>0.96)return this.No[0];return this.Ri[hash(x*7,y*3)>0.6?Math.min(3,q+1):Math.max(1,q-1)];}// rice, with a few sesame seeds
+       return((u.d*2.6+u.th/TAU)%1+1)%1<0.5?this.Sa[q]:this.Av[q];}// a salmon and avocado spiral
+     if(m===M.BODY)return(hash(x*3,y*5)>0.82?this.So[Math.max(0,q-1)]:this.So[q]);if(m===M.LIMB)return this.So[Math.min(3,q+1)];if(m===M.PUPIL)return this.No[1];}},
+  {id:'peppermint',name:'Peppermint',tier:'vivid',dot:['#ee3a3a','#98dcb8'],outline:'#2a0a0e',
+   Rd:ramp('#7a0a10','#c01a24','#ee3a3a','#ff9a8a'),Wt:ramp('#c4bcbc','#e6e0e0','#fbf8f8','#ffffff'),Mi:ramp('#3a7a5a','#62b088','#98dcb8','#d8f8e8'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const u=f.shellUV(x,y);if(u.d<0.15||u.d>0.92)return this.Wt[q];// the white centre and rim
+       return(Math.floor((u.th+u.d*1.3)/TAU*10+100)%2)?this.Rd[q]:this.Wt[q];}// pinwheel swirls
+     if(m===M.BODY)return(hash(x*3,y*5)>0.82?this.Mi[Math.max(0,q-1)]:this.Mi[q]);if(m===M.LIMB)return this.Mi[Math.min(3,q+1)];if(m===M.PUPIL)return this.Rd[q];}},
+  // ---- special: a meadow snail whose trail blooms ----
+  {id:'bloom',name:'Blooming trail',tier:'special',fx:'bloom',dot:['#4a8030','#ff8ac8'],outline:'#0c1a08',
+   Mo:ramp('#1e3a14','#2e5a1e','#4a8030','#78ac4a'),Fo:ramp('#0c1a08','#142a0e','#1e3a16','#2a4a1e'),Vi:ramp('#3a6a20','#5a9030','#80b84a','#b0e070'),
+   Sg:ramp('#4a5a3e','#6e8460','#98ae86','#c4d6b0'),SgD:ramp('#3a4a30','#56684a','#7a8e68','#a0b48e'),Bud:ramp('#8a2a5a','#d04a8a','#ff8ac8','#ffd0ea'),
+   FL:{[M.F_PETAL]:ramp('#8a2a5a','#d04a8a','#ff8ac8','#ffd0ea'),[M.F_BERRY]:ramp('#a8a8a0','#d8d8d0','#f4f4ee','#ffffff'),[M.F_MOON]:ramp('#5a3a8a','#8a62c0','#b890ec','#e4d0ff'),[M.F_BUTTER]:ramp('#8a6a04','#d0a010','#ffd23a','#fff4a0'),[M.F_GRAPE]:ramp('#14306a','#2a5ab8','#5a90ec','#b0d4ff'),[M.F_POLLEN]:ramp('#8a5a04','#d09a10','#ffcc30','#fff0a0'),[M.LEAF1]:ramp('#1e4a14','#2e7020','#4a9a30','#80c858')},
+   paint(m,q,s,l,x,y,f){if(this.FL[m])return this.FL[m][q];
+     if(m===M.SHELLA){const u=f.shellUV(x,y);if(u.d>0.12&&u.v-Math.floor(u.v)<0.13)return this.Fo[q];// the spiral seam, deep forest green
+       if(u.d>0.25&&hash(Math.floor(x),Math.floor(y))>0.965)return hash(x,y*3)>0.5?this.FL[M.F_BERRY][3]:this.FL[M.F_BUTTER][2];// tiny wildflowers in the moss
+       if(u.d>0.2&&u.fl-Math.floor(u.fl)<0.3)return this.Vi[q];// trailing vines
+       return this.Mo[hash(x*3,y*5)>0.75?Math.max(0,q-1):q];}
+     if(m===M.BODY)return(hash(x*3,y*5)>0.72?this.SgD:this.Sg)[q];if(m===M.LIMB)return this.Sg[Math.min(3,q+1)];if(m===M.PUPIL)return this.Bud[q];}},
+  // ---- mythics: a house instead of a shell ----
+  {id:'cottage',name:'Snail cottage',tier:'mythic',fx:'cottage',dot:['#d4aa58','#46702e'],outline:'#1a1006',snd:{hide:'cottageShut'},
+   Th:ramp('#6a4a1a','#a07a34','#d4aa58','#f0d88a'),Wa:ramp('#a89c88','#d0c6b0','#ece4d0','#fffaf0'),Wd:ramp('#3a2010','#5e3a1c','#8a5a2e','#b88a50'),St:ramp('#4a4a50','#727278','#9e9ea4','#c8c8cc'),
+   Dr:ramp('#5a1a10','#8a2a18','#b84a2a','#e07a50'),In:ramp('#1a0c04','#2a1408','#3a2010','#4a2c18'),GlD:ramp('#1a2a3a','#2e4a62','#5a82a4','#a8d0ec'),GlN:ramp('#a0601a','#e0a030','#ffd060','#fff4b0'),
+   Bo:ramp('#2a4a1e','#46702e','#6a9a40','#9ac46a'),Mo:ramp('#1e3a14','#2e5a1e','#4a8030','#78ac4a'),Pk:ramp('#8a2a5a','#d04a8a','#ff8ac8','#ffd0ea'),Yl:ramp('#8a6a04','#d0a010','#ffd23a','#fff4a0'),La:ramp('#5a3a10','#a07020','#e0b040','#fff0a0'),
+   paint(m,q,s,l,x,y,f){const night=f.world.dayness<0.4&&!f.preview;
+     if(m===M.SHELLA){if(s>=4)return this.Th[Math.max(0,q-2)];// the ridge cap
+       const shade=s>=2,u=s%1,row=(u*10+hash(Math.floor(l*5+9),shade?5:3)*0.3)%1;let qq=shade?Math.max(0,q-2):Math.min(3,q+1);
+       if(row<0.18)qq=Math.max(0,qq-1);else if(hash(x*7,y*3)>0.88)qq=Math.min(3,qq+1);return this.Th[qq];}// rows of thatch; one slope in sun, one in shade
+     if(m===M.CLAW)return(s*4)%1<0.16?this.Wd[q]:this.Wa[q];// whitewashed walls with timber beams
+     if(m===M.CLAW2)return((Math.floor(s*3)+Math.floor((l+1)*2))%2)?this.St[q]:this.St[Math.max(0,q-1)];// a stone chimney
+     if(m===M.F_GEM)return(night?this.GlN:this.GlD)[Math.abs(l)<0.15||Math.abs(s-0.5)<0.08?0:q];// windows with crossed frames, lit at night
+     if(m===M.LEAF2)return f.tuck<0.5&&Math.abs(l)<0.55?this.In[q]:this.Dr[q];// the door: open on a warm dark doorway, shut when it's home
+     if(m===M.F_HONEY)return night?this.GlN[3]:this.La[q];if(m===M.F_PETAL)return this.Pk[q];if(m===M.F_BUTTER)return this.Yl[q];if(m===M.LEAF1)return this.Mo[q];
+     if(m===M.BODY)return hash(x*3,y*5)>0.95?this.Pk[2]:this.Bo[hash(x*5,y*3)>0.8?Math.max(0,q-1):q];if(m===M.LIMB)return this.Bo[Math.min(3,q+1)];if(m===M.PUPIL)return this.In[1];}},
+  {id:'turbo',name:'Turbo snail',tier:'mythic',fx:'turbo',dot:['#f03a24','#ffffff'],outline:'#1a0604',
+   Rd:ramp('#6a0a0a','#b81a14','#f03a24','#ff9a6a'),Wt:ramp('#b8bcc4','#dce0e6','#f6f8fa','#ffffff'),Fl:ramp('#a04a06','#e88a10','#ffc030','#fff08a'),Dk:ramp('#141418','#26262c','#3c3c44','#5c5c66'),
+   Vz:ramp('#0a1a2a','#16324a','#2a5a7a','#8ac8ee'),Ch:ramp('#2a2a30','#44444c','#64646e','#8a8a96'),Ex:ramp('#c04a08','#ff7a14','#ffb030','#ffe080'),Co:ramp('#ffb030','#ffd860','#fff4b0','#ffffff'),Sp:ramp('#8a6a04','#d0a010','#ffd23a','#fff4a0'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const al=Math.abs(l);if(al<0.17)return this.Wt[q];// a racing stripe down the middle
+       if(s<0.42&&al>0.3&&((s*9+al*2+Math.sin(al*9)*0.5)%1)<0.45)return this.Fl[q];// flame decals licking back from the intake
+       return q===3?mixc(this.Rd[3],0xffffffff,0.4):this.Rd[q];}
+     if(m===M.CLAW)return this.Wt[q];if(m===M.CLAW2)return this.Dk[q];if(m===M.LID)return Math.abs(l)<0.2?this.Rd[q]:this.Wt[q];if(m===M.F_GEM)return this.Vz[q];
+     if(m===M.F_HONEY)return this.Ex[Math.min(3,q+(Math.random()<0.3?1:0))];if(m===M.F_STARC)return this.Co[q];
+     if(m===M.BODY)return hash(x*3,y*5)>0.9?this.Sp[2]:this.Ch[q];if(m===M.LIMB)return this.Ch[Math.min(3,q+1)];if(m===M.PUPIL)return this.Sp[q];}},
+  {id:'teapot',name:'Teapot',tier:'mythic',fx:'teapot',dot:['#f0f4f8','#3a74d8'],outline:'#1a2a4a',snd:{hide:'teaClink',eat:'teaPour'},
+   Pc:ramp('#a8b0bc','#d4dae2','#f0f4f8','#ffffff'),Bl:ramp('#0e2a6a','#1e4aa8','#3a74d8','#8ab4f4'),Gd:ramp('#7a5a10','#c09a28','#f0cc48','#fff0a0'),Bo:ramp('#8a92a0','#b8c0cc','#dce2ea','#f6f8fc'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const C=f.shellC;if(!C)return this.Pc[q];const dx=x+.5-C.x,dy=y+.5-C.y,d=Math.hypot(dx,dy)/6.2;
+       if(d>0.94)return this.Bl[Math.max(1,q)];// a thin blue band round the rim
+       const st=TAU/5,th=Math.atan2(dy,dx)-C.ang,k=Math.floor((th+TAU*4)/st),mc=k*st+st/2+C.ang,mx=C.x+Math.cos(mc)*6.2*0.73,my=C.y+Math.sin(mc)*6.2*0.73,md=Math.hypot(x+.5-mx,y+.5-my);
+       if(md<1.15)return md<0.45?this.Bl[0]:this.Bl[Math.min(3,q)];// five blue flowers round the pot
+       return this.Pc[q];}
+     if(m===M.LID){const L=f.lidC;const d=L?Math.hypot(x+.5-L.x,y+.5-L.y)/3:0;if(d>0.8)return this.Gd[q];return this.Pc[q];}// a thin gold rim on the lid
+     if(m===M.CLAW)return this.Pc[q];if(m===M.CLAW2)return this.Bl[0];if(m===M.F_GEM)return this.Gd[Math.min(3,q+1)];
+     if(m===M.BODY)return hash(x*3,y*5)>0.86?this.Bl[2]:this.Bo[q];if(m===M.LIMB)return this.Bo[Math.min(3,q+1)];if(m===M.PUPIL)return this.Bl[1];}}],
  cuttle:[
   {id:'pharaoh',name:'Pharaoh',price:40,dot:['#b8604a','#e8c0a0'],pal:{cuttle:{body:ramp('#4a1e14','#7e3626','#b8604a','#e2967a'),dark:ramp('#22080a','#3e1210','#5a1e18','#7a2c22'),pale:ramp('#8a6a5a','#c4a08a','#e8c8b0','#fff0e2')}}},
   {id:'mourning',name:'Mourning',price:40,dot:['#3a3e48','#f0f2f6'],outline:'#040508',pal:{cuttle:{body:ramp('#14161c','#24282e','#3a3e48','#565c66'),dark:ramp('#060708','#0c0e12','#16181e','#22262c'),pale:ramp('#8a9098','#c0c6ce','#e8ecf2','#ffffff'),fin:ramp('#4a4e56','#72787e','#a0a6ac','#d0d4d8')}}},
@@ -4848,7 +4930,11 @@ class Turtle extends Pet{
 // =====================================================================
 class GSnail extends Walker{
   constructor(world,x,y){super(world,'gsnail',x,y);this.tuck=0;this.hideT=0;this.tent=1;this.trailT=0;this.seam=0.9;this.shellC=null;}
-  color(m,q,s,l,x,y){const P=PAL.gsnail;
+  get fx(){return this.sw&&this.sw.fx;}
+  skinSnd(n){const S=this.sw&&this.sw.snd;return S&&S[n]||(n==='hide'?'squelch':n);}
+  // where a pixel sits on the shell: d from the centre (0..1), th around it, v along the spiral, fl across the flame stripes
+  shellUV(x,y){const C=this.shellC;if(!C)return{d:0,th:0,v:0,fl:0};const dx=x+.5-C.x,dy=y+.5-C.y,d=Math.hypot(dx,dy)/C.r,th=Math.atan2(dy,dx)-C.ang;return{d,th,v:d*1.9+th/TAU,fl:th*7/TAU+d*1.4};}
+  color(m,q,s,l,x,y){const P=PAL.gsnail,V=this.sw&&this.sw.paint?this.sw:null;if(V){const r=V.paint(m,q,s,l,x,y,this);if(r!==undefined)return r;}
     switch(m){
       case M.BODY:return(hash(x*3,y*5)>0.78?P.skinD:P.skin)[q];
       case M.LIMB:return P.skin[Math.min(3,q+1)];
@@ -4868,17 +4954,22 @@ class GSnail extends Walker{
     if(p.dead||p.caught){this.tg=null;return 'miss';}
     this.goTo(p.x,p.y,dt,'stalk',0);
     if(T.t>0.5){this.tg=null;const hd=this.pts[0];
-      if(Math.hypot(p.x-hd.x,p.y-hd.y)<6){p.caught=true;this.held=p;catchFx(this,p);return 'caught';}
+      if(Math.hypot(p.x-hd.x,p.y-hd.y)<6){p.caught=true;this.held=p;catchFx(this,p);const e=this.sw&&this.sw.snd&&this.sw.snd.eat;if(e&&!this.preview)SFX.play(e);return 'caught';}
       return 'miss';}
     return null;
   }
-  retreat(dur){this.state='hiding';this.hideT=dur||rand(4,7);this.tg=null;this.prey=null;this.speed=0;if(!this.preview)SFX.play('squelch');}
-  startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.retreat();}
+  retreat(dur){this.state='hiding';this.hideT=dur||rand(4,7);this.tg=null;this.prey=null;this.speed=0;if(!this.preview)SFX.play(this.skinSnd('hide'));}
+  startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();
+    if(this.fx==='turbo'&&this.state!=='hiding'){const a=Math.atan2(this.pts[0].y-y,this.pts[0].x-x);this.ang=this.headAng=wrapA(this.ang+clamp(wrapA(a-this.ang),-1.2,1.2));this.dash=0.55;this.state='dash';if(!this.preview)SFX.play('turboBoost');return;}// turbo: the booster fires and it rockets off, then ducks in
+    this.retreat();}
   update(dt){
     this.t+=dt;
     if(this.state==='grabbed'){this.grabStep(dt);this.syncHeld();return;}
     if(this.state==='fall'){this.vh-=320*dt;this.h+=this.vh*dt;
       if(this.h<=0){this.h=0;this.vh=0;SFX.play('squelch');this.retreat(rand(2,3));}return;}
+    if(this.state==='dash'){this.dash-=dt;this.speed=this.dash>0?58:this.speed*(1-Math.min(1,dt*6));this.tent=Math.max(0,this.tent-dt*4);
+      if(this.dash<=0&&this.speed<4){if(!this.preview)SFX.play('turboSkid');this.skid=0.6;this.retreat(rand(3,5));}
+      this.integrate(dt);if(this.fx)this.skinUpd(dt);return;}
     if(this.state==='hiding'){
       this.hideT-=dt;this.stop(dt);const tt=this.hideT>1.2?1:0;
       this.tuck+=(tt-this.tuck)*Math.min(1,dt*(tt>this.tuck?10:1.2));
@@ -4889,7 +4980,62 @@ class GSnail extends Walker{
     this.integrate(dt);this.syncHeld();
     if(this.speed>0.4&&this.world.wet){this.trailT-=this.speed*dt;
       if(this.trailT<=0){this.trailT=1.3;const tl=this.pts[this.n-1];slime(this.world,tl.x,tl.y);if(!this.preview&&Math.random()<0.12)SFX.play('squelch');}}
+    if(this.fx)this.skinUpd(dt);
   }
+  // ---- skin effects ----
+  skinUpd(dt){const fx=this.fx,w=this.world,tl=this.pts[this.n-1];
+    if(fx==='bloom'){// meadow: little flowers pop up in its trail and slowly fade; blooms open on its shell when it's happy
+      const B=this.flw||(this.flw=[]);if(this.speed>0.4){this.bT=(this.bT||0)-this.speed*dt;if(this.bT<=0&&B.length<40){this.bT=rand(2.2,3.4);B.push({x:tl.x+rand(-1.5,1.5),y:tl.y+rand(-1.5,1.5),t:0,life:rand(7,10),c:Math.floor(rand(0,5)),r:rand(0.8,1.15),a:rand(TAU)});}}
+      for(const f of B)f.t+=dt;this.flw=B.filter(f=>f.t<f.life);const happy=this.state==='petted'||(w.stats&&w.stats.happy>75);this.shb=clamp((this.shb||0)+(happy?dt*0.7:-dt*0.3),0,1);}
+    if(fx==='cottage'){const P=this.smoke||(this.smoke=[]),k=this.state==='sleeping'||this.tuck>0.5?2.2:1;// chimney smoke, thicker when it's home
+      if(Math.random()<dt*2.2*k){const c=this.chim;if(c)P.push({x:c.x+rand(-0.5,0.5),y:c.y,vx:rand(1,3),vy:rand(-7,-4),t:0,life:rand(1.6,2.6),r:rand(0.9,1.4)});}
+      for(const q of P){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=dt*0.9;}this.smoke=P.filter(q=>q.t<q.life);
+      if(!this.preview&&this.state==='sleeping'&&Math.random()<dt*0.12)SFX.play('cottageHearth');
+      const home=this.tuck>0.6;if(!home&&this.wasHome&&!this.preview)SFX.play('cottageOpen');this.wasHome=home;}// the door shuts as it hides (retreat), and creaks open again
+    if(fx==='turbo'){const P=this.smoke||(this.smoke=[]),boost=this.state==='dash'&&this.dash>0;this.flame=boost?1:Math.max(0,(this.flame||0)-dt*3);this.skid=Math.max(0,(this.skid||0)-dt);
+      const n=this.noz;if(n&&(this.speed>1||boost)&&Math.random()<dt*(boost?40:8))P.push({x:n.x+rand(-0.6,0.6),y:n.y+rand(-0.6,0.6),vx:-n.fx*rand(4,10)+rand(-2,2),vy:-n.fy*rand(4,10)+rand(-2,2)-2,t:0,life:rand(0.5,1),r:rand(0.8,1.3),hot:boost?1:0});
+      if(this.skid>0.4&&Math.random()<dt*30){const h=this.pts[2];P.push({x:h.x+rand(-2,2),y:h.y+rand(-2,2),vx:rand(-6,6),vy:rand(-6,-1),t:0,life:rand(0.6,1),r:rand(1,1.6)});}
+      for(const q of P){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=1-dt*2;q.vy*=1-dt*2;q.r+=dt*1.5;}this.smoke=P.filter(q=>q.t<q.life);
+      const moving=this.speed>2;if(moving&&!this.wasMoving&&!this.preview&&this.state!=='dash')SFX.play('turboRev');this.wasMoving=moving;}
+    if(fx==='teapot'){const P=this.smoke||(this.smoke=[]),hid=this.state==='hiding'&&this.tuck>0.6;// steam from the spout; a jet of it and a whistle while it hides
+      this.rattle=hid?1:Math.max(0,(this.rattle||0)-dt*2);const sp=this.spout;if(sp&&Math.random()<dt*(hid?30:2.5))P.push({x:sp.x,y:sp.y,vx:sp.fx*(hid?16:3)+rand(-1.5,1.5),vy:sp.fy*(hid?16:3)-rand(3,6),t:0,life:rand(0.9,1.6),r:rand(0.7,1.1)});
+      for(const q of P){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=1-dt*1.5;q.vy=q.vy*(1-dt*1.5)-dt*3;q.r+=dt*1.2;}this.smoke=P.filter(q=>q.t<q.life);
+      if(hid&&!this.whistled&&!this.preview){this.whistled=1;SFX.play('teaWhistle');}if(!hid)this.whistled=0;}}
+  // trail flowers sit on the ground under the snail (built from capsules: a green bud that opens into petals, then fades)
+  drawFlowers(fb){for(const f of this.flw||[]){const g=f.t/f.life,open=clamp((f.t-0.5)/0.8,0,1)*(g>0.8?1-(g-0.8)/0.2:1);
+      if(open<0.15){fb.cap(f.x,f.y,0.55,f.x,f.y,0.55,M.LEAF1,0);continue;}const pm=[M.F_PETAL,M.F_BERRY,M.F_MOON,M.F_BUTTER,M.F_GRAPE][f.c];
+      for(let k=0;k<5;k++){const a=f.a+k*1.257,r=f.r*open;fb.cap(f.x+Math.cos(a)*r*0.5,f.y+Math.sin(a)*r*0.5,0.5*open,f.x+Math.cos(a)*r,f.y+Math.sin(a)*r,0.6*open,pm,0);}fb.cap(f.x,f.y,0.45,f.x,f.y,0.45,M.F_POLLEN,0,0,0,0.5);}}
+  // the three mythic houses-for-a-shell, each drawn in its own coordinates: u forward, v across
+  drawHouse(fb,cx,cy,dx,dy){const fx=this.fx,at=(u,v)=>[cx+dx*u-dy*v,cy+dy*u+dx*v],a=Math.atan2(dy,dx),tk=this.tuck,night=this.world.dayness<0.4;
+    if(fx==='cottage'){// a thatched cottage: a pitched roof (one slope in sun, one in shade) over whitewashed gable ends, dormers, a chimney, a door and lantern at the front
+      const[wx,wy]=at(-0.2,0);fb.box(wx,wy,7.2,4.6,a,M.CLAW,3,0,1,0,0.6);// walls, showing at the gable ends
+      for(const sd of[-1,1]){const[rx,ry]=at(-0.2,sd*2.9);fb.box(rx,ry,6.5,3,a,M.SHELLA,4,sd<0?0:2,sd<0?1:3,0,0.9);}// the two slopes of thatch (ss tells the painter which slope)
+      const[gx,gy]=at(-0.2,0);fb.box(gx,gy,6.6,0.55,a,M.SHELLA,5,4,5,0,0.4);// the ridge
+      for(const sd of[-1,1]){const[ox,oy]=at(1.6,sd*3.4);fb.box(ox,oy,1.25,1.3,a,M.F_GEM,6,0,1,0,0.45);}// dormer windows
+      const[hx,hy]=at(-4.2,-2.8);fb.box(hx,hy,1.25,1.25,a,M.CLAW2,6,0,1,0,0.6);this.chim={x:hx,y:hy-1.6};// the chimney
+      const[dx0,dy0]=at(7.3,0);fb.box(dx0,dy0,0.6,1.5,a,M.LEAF2,4,0,1,0,0.4);// the front door (shut while it's home)
+      const[lx,ly]=at(7.6,2.3);fb.cap(lx,ly,0.65,lx,ly,0.65,M.F_HONEY,5);this.lamp={x:lx,y:ly};
+      for(const[u,v,m]of[[7.9,-2.4,M.F_PETAL],[8.4,-3.2,M.F_BUTTER],[7.6,-3.6,M.F_PETAL]]){const[fx2,fy2]=at(u,v);fb.cap(fx2,fy2,0.65,fx2,fy2,0.65,m,4);}// a little flower bed by the door
+      for(const[u,v,r]of[[-2.4,-3.4,1.1],[3.8,3.6,0.9]]){const[mx,my]=at(u,v);fb.cap(mx,my,r,mx,my,r,M.LEAF1,6);}}// moss on the thatch
+    if(fx==='turbo'){// a jet-engine pod: intake, glossy body with a racing stripe, side fins, a spoiler, a nozzle with a flame in it
+      const[fx0,fy0]=at(4.6,0),[bx,by]=at(-4.4,0);fb.cap(fx0,fy0,3.3,bx,by,3,M.SHELLA,3,0,1,0.8);
+      fb.cap(fx0+dx*0.9,fy0+dy*0.9,2.6,fx0+dx*0.9,fy0+dy*0.9,2.6,M.CLAW2,3,0,0,0.3);fb.cap(fx0+dx*1.1,fy0+dy*1.1,1.6,fx0+dx*1.1,fy0+dy*1.1,1.6,M.LID,4,0,0,0.6);// the intake and its spinner
+      for(const sd of[-1,1]){const[r0,r1]=at(-1.6,sd*2.6),[t0,t1]=at(-4.4,sd*5.6);fb.cap(r0,r1,1,t0,t1,0.5,M.CLAW,3);}// swept fins
+      const[s0,s1]=at(-5.4,0);fb.box(s0,s1,0.8,4.8,a,M.CLAW,5,0,1,0,0.5);// the rear spoiler
+      const[n0,n1]=at(-6.2,0);fb.cap(n0,n1,1.9,n0,n1,1.9,M.CLAW2,4,0,0,0.4);this.noz={x:n0-dx*1.5,y:n1-dy*1.5,fx:dx,fy:dy};
+      const fl=Math.max(this.flame||0,this.speed>1?0.35:0.12);if(fl>0.05){const L=2+fl*5*(0.8+0.4*Math.random());const[e0,e1]=at(-6.6-L,0);fb.cap(n0-dx*0.6,n1-dy*0.6,1.3*(0.6+fl*0.5),e0,e1,0.3,M.F_HONEY,5);fb.cap(n0-dx*0.6,n1-dy*0.6,0.7,n0-dx*(0.6+L*0.5),n1-dy*(0.6+L*0.5),0.25,M.F_STARC,6);}// the exhaust flame
+      const h=this.pts[1];const ha=this.headAng,hx2=Math.cos(ha),hy2=Math.sin(ha);if(tk<0.9){fb.cap(h.x-hx2*0.4,h.y-hy2*0.4-this.h,2.1,h.x+hx2*0.6,h.y+hy2*0.6-this.h,1.9,M.LID,4,0,1,0.6);fb.cap(h.x+hx2*1.6-hy2*1.2,h.y+hy2*1.6+hx2*1.2-this.h,0.5,h.x+hx2*1.6+hy2*1.2,h.y+hy2*1.6-hx2*1.2-this.h,0.5,M.F_GEM,5);}}// the racing helmet and its visor
+    if(fx==='teapot'){// a china teapot from above: the round pot, a lid sitting in its seam, a spout on one side and a chunky handle loop on the other
+      const rt=this.rattle||0,jx=rt?Math.sin(this.t*40)*0.4:0,[px,py]=at(0,0);fb.cap(px,py,6.2,px,py,6.2,M.SHELLA,3,0,0,0.5);
+      const[s0,s1]=at(0.8,5.6),[s2,s3]=at(2.4,7.8),[s4,s5]=at(3.6,9.2);fb.cap(s0,s1,1.7,s2,s3,1,M.CLAW,3,0,0.6);fb.cap(s2,s3,1,s4,s5,0.75,M.CLAW,3,0.6,1);this.spout={x:s4,y:s5,fx:(dx*0.5-dy)*0.8,fy:(dy*0.5+dx)*0.8};// the spout
+      for(let i=0;i<=10;i++){const t0=i/10*Math.PI*1.25-Math.PI*0.62,t1=(i+1)/10*Math.PI*1.25-Math.PI*0.62,[h0,h1]=at(Math.sin(t0)*2.6,-6.6-Math.cos(t0)*2.2),[h2,h3]=at(Math.sin(t1)*2.6,-6.6-Math.cos(t1)*2.2);fb.cap(h0,h1,0.95,h2,h3,0.95,M.CLAW,3);}// the handle loop
+      const[lx,ly]=at(jx,0);this.lidC={x:lx,y:ly-rt*0.8};fb.cap(lx,ly-rt*0.8,3.5,lx,ly-rt*0.8,3.5,M.CLAW2,4,0,0,0.2);fb.cap(lx,ly-rt*0.8,3,lx,ly-rt*0.8,3,M.LID,5,0,0,0.6);fb.cap(lx,ly-rt*0.8,0.95,lx,ly-rt*0.8,0.95,M.F_GEM,6);}}// the lid in its seam, rattling while it whistles// the lid, rattling while it whistles
+  drawExtras(fb){const P=this.smoke;if(!P)return;const fx=this.fx;
+    for(const q of P){const k=1-q.t/q.life,R=Math.ceil(q.r),c=fx==='turbo'?(q.hot?hex('#ffb060'):hex('#c8c4bc')):hex('#f4f2ee');for(let yy=-R;yy<=R;yy++)for(let xx=-R;xx<=R;xx++){const d=Math.hypot(xx,yy)/q.r;if(d<1)pmix(fb,q.x+xx,q.y+yy,c,(fx==='turbo'?0.5:0.4)*k*(1-d*d));}}}
+  // mythic lights: the cottage's windows and lantern, the turbo's exhaust flame
+  glow(fb,night){const fx=this.fx,pool=(x,y,R,r,g,b,k)=>{for(let yy=Math.floor(y-R);yy<=y+R;yy++)for(let xx=Math.floor(x-R);xx<=x+R;xx++){const d=Math.hypot(xx+.5-x,yy+.5-y)/R;if(d<1){const f=(1-d)*(1-d)*k;padd(fb,xx,yy,r*f,g*f,b*f);}}};
+    if(fx==='cottage'&&night>0.2){if(this.lamp)pool(this.lamp.x,this.lamp.y,6,255,190,90,night*0.7*(0.9+0.1*Math.sin(this.t*7)));const C=this.shellC;if(C)pool(C.x,C.y,11,255,180,90,night*0.35);}
+    if(fx==='turbo'&&this.noz){const f=Math.max(this.flame||0,this.speed>1?0.3:0.1);pool(this.noz.x,this.noz.y,4+f*8,255,140,40,f*(0.4+night*0.8));}}
   hitTest(x,y){const c=this.pts[7];if(Math.hypot(x-c.x,y-(c.y-this.h))<7)return 7;return super.hitTest(x,y);}
   tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;
     this.state='grabbed';this.grabX=x;this.grabY=y;return true;}
@@ -4899,7 +5045,7 @@ class GSnail extends Walker{
     const c=this.pts[7],dx=this.grabX-c.x,dy=this.grabY+this.h-c.y;for(const p of this.pts){p.x+=dx;p.y+=dy;p.px=p.x;p.py=p.y;}
   }
   draw(fb){
-    const P=this.pts,oy=-this.h,tk=this.tuck,n=this.n,sp=P[7];
+    const P=this.pts,oy=-this.h,tk=this.tuck,n=this.n,sp=P[7];if(this.fx==='bloom')this.drawFlowers(fb);
     const Q=P.map(p=>({x:lerp(p.x,sp.x,tk),y:lerp(p.y,sp.y,tk)}));
     if(tk<0.95){
       for(let i=0;i<n-1;i++){const k=1-tk*0.5,r0=this.rad(i)*k+Math.sin(this.t*5-i*0.9)*0.13,r1=this.rad(i+1)*k+Math.sin(this.t*5-(i+1)*0.9)*0.13;
@@ -4914,8 +5060,11 @@ class GSnail extends Walker{
     }
     const b=P[8];let dx=sp.x-b.x,dy=sp.y-b.y;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
     const cx=sp.x,cy=sp.y+oy,r=5.4;
+    if(this.sw&&this.sw.tier==='mythic'){this.shellC={x:cx,y:cy,r:7,ang:Math.atan2(dy,dx)};this.drawHouse(fb,cx,cy,dx,dy);return;}
     fb.cap(cx,cy,r,cx,cy,r,M.SHELLA,3);
     this.shellC={x:cx-dx*1.5-dy*1.2,y:cy-dy*1.5+dx*1.2,r,ang:Math.atan2(dy,dx)};
+    if(this.fx==='bloom'&&this.shb>0.05)for(const[u,v,k]of[[1.5,-2.6,0],[-2.4,1.8,1],[0.4,3.1,2],[-1.2,-3.4,3]]){const b=this.shb,x=cx+dx*u-dy*v,y=cy+dy*u+dx*v,pm=[M.F_PETAL,M.F_BERRY,M.F_BUTTER,M.F_MOON][k];// blooms open on the shell
+      for(let j=0;j<5;j++){const a=j*1.257+k,rr=0.9*b;fb.cap(x,y,0.4*b,x+Math.cos(a)*rr,y+Math.sin(a)*rr,0.55*b,pm,4);}fb.cap(x,y,0.4,x,y,0.4,M.F_POLLEN,4,0,0,0.5);}
   }
 }
 
