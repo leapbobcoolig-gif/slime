@@ -1842,6 +1842,10 @@ const SFX=(()=>{
     subVent:()=>{noise(0.8,{freq:600,to:1800,q:1.2,gain:0.06});tone(500,0.05,{to:900,gain:0.03,delay:0.1});tone(620,0.05,{to:1100,gain:0.03,delay:0.25});tone(540,0.05,{to:980,gain:0.03,delay:0.4});},
     subClank:()=>{tone(320,0.12,{type:'square',to:200,gain:0.03});noise(0.05,{freq:3000,gain:0.04});tone(640,0.2,{type:'triangle',gain:0.02,delay:0.02});},
     // gargoyle lizard: gritty stone steps, a slow grind as it sets to stone, a crack and a shower of grit as it breaks free
+    // ember gargoyle: sizzling steps, a grind that smoulders as it sets, a crack and a fiery whoosh as it bursts free
+    emberStep:()=>{noise(0.06,{freq:700,q:1.2,gain:0.03});noise(0.14,{filter:'highpass',freq:5200,gain:0.018,delay:0.02});},
+    emberGrind:()=>{noise(0.9,{freq:380,to:180,q:2,gain:0.06,attack:0.12});noise(1.1,{filter:'highpass',freq:4200,to:2600,gain:0.025,attack:0.2});tone(60,0.9,{to:45,type:'sawtooth',gain:0.014,attack:0.2});},
+    emberCrack:()=>{noise(0.1,{filter:'highpass',freq:2600,gain:0.07});noise(0.6,{freq:500,to:2400,q:0.8,gain:0.06,delay:0.04});tone(160,0.35,{to:420,type:'triangle',gain:0.02,delay:0.06});},
     stoneStep:()=>{noise(0.07,{freq:900,q:1.2,gain:0.035});tone(120,0.05,{to:80,type:'triangle',gain:0.02});},
     stoneGrind:()=>{noise(0.9,{freq:520,to:240,q:2,gain:0.06,attack:0.12});tone(72,0.8,{to:55,type:'sawtooth',gain:0.014,attack:0.2});},
     stoneCrack:()=>{noise(0.1,{filter:'highpass',freq:2600,gain:0.07});noise(0.5,{freq:700,to:300,q:1.5,gain:0.05,delay:0.05});tone(1400,0.02,{gain:0.03,delay:0.12});tone(1100,0.02,{gain:0.025,delay:0.2});},
@@ -1929,7 +1933,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -3220,6 +3224,7 @@ class Lizard extends Walker{
   constructor(world,x,y){super(world,'lizard',x,y);this.stone=0;this.stillT=0;this.chips=[];}
   isCrack(x,y){return!!this.lastCrack&&this.lastCrack.has(y*1000+x);}
   flick(){if(this.fx==='gargoyle'&&this.stone>0.5)return;super.flick();}// a statue doesn't flick its tongue
+  gs(n){const S=this.sw&&this.sw.snd;return S&&S[n]||n;}// each gargoyle's own sounds
   get fx(){return this.sw&&this.sw.fx;}
   color(m,q,s,l,x,y){const V=this.sw&&this.sw.body?this.sw:null;
     if(V){if(m===M.BODY)return V.body(s,l,q,x,y,this);if(m===M.LIMB)return V.limb(s,l,q,x,y,this);if(m===M.LID)return V.body(2,0,q,x,y,this);if(m===M.TOE&&V.toe)return V.toe[Math.min(3,q+1)];
@@ -3231,11 +3236,11 @@ class Lizard extends Walker{
   // gargoyle: after a few still seconds it sets to stone from the tail up; moving again cracks it free in a shower of grit
   petrify(dt){const still=this.speed<2;this.stillT=still?this.stillT+dt:0;// tongue flicks don't count as moving
     const want=this.stillT>3||this.state==='sleeping';
-    if(want){if(this.stone<0.02&&!this.preview)SFX.play('stoneGrind');this.stone=Math.min(1,this.stone+dt*0.45);}
+    if(want){if(this.stone<0.02&&!this.preview)SFX.play(this.gs('stoneGrind'));this.stone=Math.min(1,this.stone+dt*0.45);}
     // waking: light seeps through the cracks for a moment, then the stone shell bursts off
-    else if(this.stone>0){if(this.stone<0.3){this.stone=0;this.wake=0;}else{this.wake=(this.wake||0)+dt/0.45;if(this.wake>=1){if(!this.preview)SFX.play('stoneCrack');
+    else if(this.stone>0){if(this.stone<0.3){this.stone=0;this.wake=0;}else{this.wake=(this.wake||0)+dt/0.45;if(this.wake>=1){if(!this.preview)SFX.play(this.gs('stoneCrack'));
       for(let k=0;k<30;k++){const p=this.pointAt(rand(0,this.len*0.9));this.chips.push({x:p.x+rand(-2,2),y:p.y-(this.h||0)+rand(-2,2),vx:rand(-16,16),vy:rand(-24,-6),t:0,life:rand(0.5,0.9),dust:Math.random()<0.4});}this.stone=0;this.wake=0;}}}
-    for(const L of this.legs){if(L.wasStep&&!L.stepping&&!this.preview&&this.h<1)SFX.play('stoneStep');L.wasStep=L.stepping;}
+    for(const L of this.legs){if(L.wasStep&&!L.stepping&&!this.preview&&this.h<1)SFX.play(this.gs('stoneStep'));L.wasStep=L.stepping;}
     for(const c of this.chips){c.t+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=60*dt;c.vx*=1-dt*2;}this.chips=this.chips.filter(c=>c.t<c.life);}
   draw(fb){if(this.fx!=='gargoyle')return super.draw(fb);if(this.lastCrack)this.lastCrack.clear();const sp=this.sp;this.sp=this.gsp||(this.gsp=Object.assign({},sp,{legR:[1.7,1.35],toes:3,toeLen:2.5,toeSpread:0.62}));// stocky legs, three big claws
     try{super.draw(fb);}finally{this.sp=sp;}this.drawGargoyle(fb);}
@@ -3644,7 +3649,7 @@ const SWATCHES={
      Wm:ramp('#262a36','#3a4052','#535b70','#727b92'),// the wing membrane, a deeper slate so the wings stand apart from the body
      part(m,q,s,l,x,y,f){const st=this.stoneAt(10,x,y,f);if(m===M.CLAW2)return st?this.SP[Math.max(0,q-1)]:this.Wm[Math.min(2,q)];return(st?this.SP:this.S)[Math.min(3,q+1)];},
      eye(q,f){return f.stone>0.7?this.SP[0]:this.EY[q];}},
-    {id:'embergoyle',name:'Ember gargoyle',tier:'mythic',fx:'gargoyle',sc:1.25,ember:1,like:'gargoyle',dot:['#2a2830','#ff8a20'],outline:'#0e0c10',
+    {id:'embergoyle',name:'Ember gargoyle',tier:'mythic',fx:'gargoyle',sc:1.25,ember:1,like:'gargoyle',snd:{stoneStep:'emberStep',stoneGrind:'emberGrind',stoneCrack:'emberCrack'},dot:['#2a2830','#ff8a20'],outline:'#0e0c10',
      S:ramp('#16141a','#26232c','#3a3642','#56505e'),SP:ramp('#4a4a4c','#6e6e70','#949494','#bab8b4'),Wm:ramp('#140c10','#2a1418','#481e1e','#6e2c22'),toe:ramp('#1a181e','#2e2a34','#46404e','#625a6a'),
      body(s,l,q,x,y,f){const st=this.stoneAt(s,x,y,f),R=st?this.SP:this.S;
        if(this.crack(s,l)){(f.lastCrack||(f.lastCrack=new Set())).add(y*1000+x);if(f.wake>0)return this.EY[2+Math.round(f.wake)];return st?R[0]:this.EY[1+Math.round(0.5+0.5*Math.sin(f.t*2.4))];}
