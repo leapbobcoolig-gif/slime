@@ -1831,6 +1831,14 @@ const SFX=(()=>{
     fireStep:()=>{noise(0.16,{filter:'highpass',freq:4200,gain:0.04,attack:0.01});noise(0.03,{freq:1800,q:2,gain:0.04});},
     fireDouse:()=>{noise(1.1,{filter:'highpass',freq:2600,to:6500,gain:0.12,attack:0.03});tone(160,0.25,{to:70,gain:0.1});},
     fireRelight:()=>{noise(0.55,{filter:'lowpass',freq:220,to:2400,q:1.2,gain:0.18,attack:0.12});tone(80,0.5,{to:140,gain:0.12,attack:0.1});},
+    // honey bee: a sticky plip as a drop lands; robo drone: servo beeps, a laser scan, a light-show arpeggio; beehive: an angry swarm, the bees coming home, the hive's thud
+    honeyPlip:()=>{tone(700,0.08,{to:1200,gain:0.022});noise(0.05,{filter:'lowpass',freq:900,gain:0.02});},
+    droneBeep:()=>{tone(1800,0.06,{type:'square',gain:0.018});tone(2400,0.06,{type:'square',gain:0.018,delay:0.08});},
+    droneScan:()=>{tone(600,0.6,{type:'sawtooth',to:2400,gain:0.02,vib:[12,40]});noise(0.5,{filter:'highpass',freq:6000,gain:0.012});},
+    droneShow:()=>{[523,659,784,1047,784,1319].forEach((f,i)=>tone(f,0.12,{type:'square',gain:0.014,delay:i*0.09}));},
+    hiveAngry:()=>{noise(0.8,{freq:300,to:700,q:3,gain:0.06});tone(140,0.8,{type:'sawtooth',to:180,gain:0.03,vib:[22,12]});},
+    hiveHome:()=>{for(let i=0;i<4;i++)tone(rand(400,600),0.04,{to:900,gain:0.02,delay:i*0.07});tone(220,0.3,{type:'triangle',gain:0.02});},
+    hiveThud:()=>{noise(0.12,{filter:'lowpass',freq:400,gain:0.12});tone(90,0.15,{to:55,gain:0.1});},
     // teapot: a china lid clink, a kettle whistle, a bubbly pour
     teaClink:()=>{tone(2600,0.12,{type:'triangle',gain:0.04});tone(3400,0.1,{type:'triangle',gain:0.025,delay:0.07});},
     teaWhistle:()=>{tone(1650,1.1,{type:'sine',to:1900,gain:0.035,attack:0.25,vib:[6,18]});noise(1.1,{filter:'highpass',freq:6000,gain:0.012,attack:0.2});},
@@ -1937,7 +1945,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -1952,12 +1960,15 @@ const SFX=(()=>{
   }
   // the pet bee's wings: one plain, low bzzzz while it's airborne (a single soft saw, rounded off by a lowpass, with a gentle wingbeat wobble);
   // v is loudness, p lifts the pitch a little when it's zooming
-  function beeBuzz(v,p=0){
-    if(!ac)return;
+  // st: the buzz's voice: a bumblebee, a drone's rotor whine, or a hive's deep swarm
+  const BUZZ={bee:{f:118,fp:22,lp:480,lpp:160,lfo:9,dep:4,type:'sawtooth'},drone:{f:236,fp:60,lp:1500,lpp:600,lfo:31,dep:3,type:'sawtooth'},hive:{f:96,fp:30,lp:620,lpp:260,lfo:6.5,dep:16,type:'sawtooth'}};
+  function beeBuzz(v,p=0,st='bee'){
+    if(!ac)return;const Z=BUZZ[st]||BUZZ.bee;
     if(!bee){if(v<=0)return;const o=ac.createOscillator(),lfo=ac.createOscillator(),ld=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain();
       o.type='sawtooth';o.frequency.value=118;lfo.frequency.value=9;ld.gain.value=4;lfo.connect(ld);ld.connect(o.frequency);
-      f.type='lowpass';f.frequency.value=480;f.Q.value=0.6;o.connect(f);f.connect(g);g.gain.value=0;g.connect(bus.crit);o.start();lfo.start();bee={g,o,f};}
-    const t=ac.currentTime;bee.o.frequency.setTargetAtTime(118+p*22,t,0.15);bee.f.frequency.setTargetAtTime(480+p*160,t,0.2);
+      f.type='lowpass';f.frequency.value=480;f.Q.value=0.6;o.connect(f);f.connect(g);g.gain.value=0;g.connect(bus.crit);o.start();lfo.start();bee={g,o,f,lfo,ld};}
+    const t=ac.currentTime;if(bee.st!==st){bee.st=st;bee.lfo.frequency.setTargetAtTime(Z.lfo,t,0.1);bee.ld.gain.setTargetAtTime(Z.dep,t,0.1);}
+    bee.o.frequency.setTargetAtTime(Z.f+p*Z.fp,t,0.15);bee.f.frequency.setTargetAtTime(Z.lp+p*Z.lpp,t,0.2);
     bee.g.gain.setTargetAtTime(muted?0:v*1.6,t,v>0?0.08:0.12);
   }
   // the Inferno salamander's fire: a soft, warm hush with gentle little crackles and pops, v is how lit it is (0 = out)
@@ -4187,7 +4198,54 @@ const SWATCHES={
   {id:'redtail',name:'Red-tailed',price:40,dot:['#141210','#e0501e'],pal:{bee:{white:ramp('#6a1a06','#b0340e','#e0501e','#ff9060'),yellow:ramp('#1c1814','#312a22','#4a4034','#665a48')}}},
   {id:'ginger',name:'Ginger carder',price:40,dot:['#d8862a','#f0b860'],pal:{bee:{yellow:ramp('#6a3806','#a85e12','#d8862a','#f6b866'),black:ramp('#5a3008','#8a4e14','#b46e24','#d8963e'),white:ramp('#8a5a20','#c08a3e','#e8b464','#ffdc98')}}},
   {id:'golden',name:'Golden',price:40,dot:['#ffd030','#141210'],pal:{bee:{black:ramp('#6a4408','#b8840e','#f0c030','#ffe680'),white:ramp('#7a5a10','#c0921e','#f0c040','#ffe890'),yellow:ramp('#7a5206','#c89410','#ffd030','#fff08a')}}},
-  {id:'mountain',name:'Mountain',price:60,dot:['#2a2420','#f4f0e8'],pal:{bee:{yellow:ramp('#8a7e6a','#c8bca4','#ece2cc','#fffaee'),white:ramp('#6a1a06','#b0340e','#e0501e','#ff9060')}}}]};
+  {id:'mountain',name:'Mountain',price:60,dot:['#2a2420','#f4f0e8'],pal:{bee:{yellow:ramp('#8a7e6a','#c8bca4','#ece2cc','#fffaee'),white:ramp('#6a1a06','#b0340e','#e0501e','#ff9060')}}},
+  // ---- vivids: they keep the fluff and restyle the bands, head, legs and wings (band: 0 front, 1 black, 2 middle, 3 black, 4 tail) ----
+  {id:'panda',name:'Panda',tier:'vivid',dot:['#efeff0','#222226'],outline:'#0a0a0c',
+   Wt:ramp('#9a9a9e','#cfcfd2','#efeff0','#ffffff'),K:ramp('#141416','#222226','#34343a','#4a4a52'),
+   paint(m,q,u,v,x,y,f,q2){const b=beeBand(u);
+     if(m===M.BODY){if(u>1.4&&Math.abs(v)>1.6)return this.K[q2];if(b===1&&Math.abs(v)<1.2&&u>-0.2)return this.Wt[q2];return(b===1||b===4?this.K:this.Wt)[q2];}// white fluff; black ears, black arms round the shoulders and a black tail
+     if(m===M.CLAW2)return this.Wt[q2];if(m===M.EYE)return this.K[q];if(m===M.LIMB)return this.K[Math.min(3,q+1)];}},// a white face with black eye patches// a white face: its big dark eyes are the panda's eye patches
+  {id:'neapolitan',name:'Neapolitan',tier:'vivid',dot:['#f4a0b8','#70401e'],outline:'#1e0c06',
+   Pk:ramp('#a03a5a','#d86a8a','#f4a0b8','#ffd8e4'),Va:ramp('#b8a880','#e0d4b0','#f8f0d8','#fffcf0'),Ch:ramp('#2e1408','#4e2612','#70401e','#946034'),
+   paint(m,q,u,v,x,y,f,q2){if(m===M.BODY){const h=hash(x*7+3,y*5+1);if(u>-0.6)return h>0.9?this.Pk[0]:this.Pk[q2];if(u>-3.2)return h>0.93?this.Ch[1]:this.Va[q2];return this.Ch[q2];}// three big blocks: strawberry with fruit pieces, vanilla with bean flecks, chocolate
+     if(m===M.CLAW2||m===M.LIMB)return this.Ch[m===M.LIMB?Math.min(3,q+1):q2];}},
+  {id:'peach',name:'Peach',tier:'vivid',dot:['#ffb07a','#f49088'],outline:'#3a140a',
+   Ap:ramp('#a8701a','#e0a03a','#ffc860','#fff0b0'),Pe:ramp('#a8502a','#e08050','#ffb07a','#ffdcc0'),Bl:ramp('#a83a3a','#d86060','#f49088','#ffc8c0'),Cr:ramp('#b8a080','#e0ccb0','#fbeedc','#fffaf2'),Rb:ramp('#4a1e14','#6e3020','#94482e','#b86a48'),
+   paint(m,q,u,v,x,y,f,q2){const b=beeBand(u);
+     if(m===M.BODY){if(b===4)return this.Cr[q2];const t=clamp(0.5+v*0.32+u*0.08,0,1);let c=t<0.5?mixc(this.Ap[q2],this.Pe[q2],t*2):mixc(this.Pe[q2],this.Bl[q2],(t-0.5)*2);if(t>0.55&&hash(x*5+2,y*7)>0.9)c=this.Bl[1];if(q===3)c=mixc(c,0xffffffff,0.25);return b===1||b===3?shade(c,0.9):c;}// apricot on one side ripening to a rosy blush on the other// peach fuzz blushing across one side, soft darker bands
+     if(m===M.CLAW2)return this.Rb[q2];if(m===M.LIMB)return this.Rb[Math.min(3,q+1)];}},
+  {id:'taxi',name:'Taxi cab',tier:'vivid',dot:['#f8cc14','#141416'],outline:'#1a1204',
+   Y:ramp('#7a5a04','#c49a08','#f8cc14','#fff070'),K:ramp('#141416','#222226','#34343a','#4a4a52'),Wt:ramp('#9a9a9e','#cfcfd2','#efeff0','#ffffff'),
+   paint(m,q,u,v,x,y,f,q2){const b=beeBand(u);
+     if(m===M.BODY){if(b===1)return((Math.floor(u*0.75+20)+Math.floor(v*0.75+20))&1)?this.K[q2]:this.Wt[Math.max(2,q2)];return(b===4?this.K:this.Y)[q2];}// taxi yellow with one bold checker band and a black tail
+     if(m===M.CLAW2)return this.K[q2];if(m===M.LIMB)return this.K[Math.min(3,q+1)];}},
+  // ---- special: a bee made of honey ----
+  {id:'honey',name:'Honey bee',tier:'special',fx:'honey',dot:['#f0a020','#7a3808'],outline:'#3a1604',wing:[hex('#ffe6a8'),hex('#c08a30')],
+   Ho:ramp('#7a3a04','#c06a0a','#f0a020','#ffd870'),Hd:ramp('#3e1804','#6a3008','#984a0c','#c87a22'),Hc:ramp('#a87010','#e0a828','#ffd860','#fff4c0'),EY:ramp('#1a0a02','#3a1a06','#6a3208','#b8701a'),
+   paint(m,q,u,v,x,y,f,q2){const glint=q===3&&hash(x*3+1,y*5+2)>0.2||q===2&&hash(x*5,y*3+4)>0.9;
+     if(m===M.BODY){if(glint)return hex('#fff8dc');return[this.Ho,this.Hd,this.Ho,this.Hd,this.Hc][beeBand(u)][q];}// glossy honey, darker honey for the bands, a creamy tail
+     if(m===M.F_HONEY)return glint?hex('#fff8dc'):this.Ho[Math.min(3,q+1)];
+     if(m===M.CLAW2)return glint?hex('#ffe8b0'):this.Hd[q];if(m===M.LIMB)return this.Hd[Math.min(3,q+1)];if(m===M.EYE)return this.EY[q];}},
+  // ---- mythics ----
+  {id:'drone',name:'Robo drone',tier:'mythic',fx:'drone',dot:['#f8cc14','#30333a'],outline:'#0e1014',
+   Y:ramp('#7a5a04','#c49a08','#f8cc14','#fff070'),K:ramp('#141416','#222226','#34343a','#4a4a52'),Wt:ramp('#8a8e98','#c4c8d0','#e8ecf0','#ffffff'),
+   Gr:ramp('#202228','#34373f','#4c5058','#70747e'),Bt:ramp('#4a4e58','#6a6f7a','#8c929c','#b0b6c0'),Dk:ramp('#141418','#202228','#30333a','#484c56'),Bd:ramp('#1a1c22','#2a2d34','#3e424c','#5a5f6a'),Ln:ramp('#0a1a3a','#1a3a7a','#3a7ad8','#a8d8ff'),Rd:ramp('#6a0a0a','#c01a1a','#ff4a3a','#ffb0a0'),
+   paint(m,q,u,v,x,y,f,q2,s,l){const U=u/1.25,V=v/1.25;
+     if(m===M.BODY){const al=Math.abs(l);// s runs back to front across the chassis, l side to side
+       if(al>0.88)return this.Wt[Math.max(0,q-1)];// a moulded rim
+       if(s<0.15)return this.Y[q];// a yellow stripe across the back: its one bit of bee
+       if(s>0.36&&s<0.6&&al<0.36)return this.Bt[Math.min(3,q+1)];// the battery panel
+       if(s>0.82&&al<0.45&&((l*4+10)%1)<0.35)return this.Dk[2];// vent slits at the front
+       if(Math.abs(s-0.72)<0.02||Math.abs(al-0.62)<0.03)return this.Wt[Math.max(0,q-1)];// panel seams
+       return this.Wt[q];}
+     if(m===M.CLAW)return this.Gr[q];if(m===M.CLAW2)return this.Dk[q];if(m===M.TOE)return this.Bd[q];if(m===M.EYE)return this.Ln[q];if(m===M.LIMB)return this.Dk[Math.min(3,q+1)];if(m===M.F_GEM)return this.Rd[q];if(m===M.TONGUE)return this.Y[q];if(m===M.LID)return this.Bt[Math.min(3,q+1)];}},
+  {id:'hive',name:'Beehive swarm',tier:'mythic',fx:'hive',dot:['#d4aa58','#f8cc14'],outline:'#2a1806',
+   St:ramp('#6a4818','#a07830','#d4aa58','#f4d890'),Dk:ramp('#140a04','#24140a','#341e10','#46281a'),Ho:ramp('#7a3a04','#c06a0a','#f0a020','#ffd870'),
+   Y:ramp('#7a5a04','#c49a08','#f8cc14','#fff070'),K:ramp('#141416','#222226','#34343a','#4a4a52'),Pk:ramp('#8a2a5a','#d04a8a','#ff8ac8','#ffd0ea'),Po:ramp('#8a5a04','#d09a10','#ffcc30','#fff0a0'),
+   paint(m,q,u,v,x,y,f){const U=u/1.2,V=v/1.2;
+     if(m===M.BODY){const d=Math.hypot(U,V),coil=(d*0.95+Math.atan2(V,U)/TAU*0.25)%1;if(d<0.8)return this.St[Math.max(0,q-1)];if(coil<0.32)return this.St[Math.max(0,q-2)];return this.St[(coil>0.55&&coil<0.75)?Math.min(3,q+1):q];}// thick coils of woven straw, each with a lit top and a shadowed groove
+     if(m===M.CLAW2)return this.Dk[q];if(m===M.F_HONEY)return q===3?hex('#fff8dc'):this.Ho[Math.min(3,q+1)];if(m===M.F_PETAL)return this.Pk[q];if(m===M.F_POLLEN)return this.Po[q];
+     if(m===M.TOE)return this.Y[q];if(m===M.LID)return this.K[q];}}]};
 // the critter's own colours, for its 'Original' button
 const SWATCH_BASE={frog:['#56c23b','#ea3b2b'],dart:['#509cff','#0e1636'],salamander:['#2e2b38','#f1b81f'],axolotl:['#f6a8b6','#ff5c84'],
   lizard:['#46a049','#35a37f'],snake:['#3e4d2b','#e0d072'],turtle:['#664222','#dcae3c'],chameleon:['#4ea03a','#34a07a'],dragon:['#bb8a4c','#e08c3c'],gecko:['#e8c246','#2c2620'],
@@ -7050,6 +7108,8 @@ class Chick extends Pet{
 //  Bumblebee: a chunky, fluffy flier. Bumbles around on blurred wings, lands to sip from flowers
 //  and fruit, trundles about on foot, does a waggle dance and naps with its wings folded.
 // =====================================================================
+// which band of the bee a point is in, front to back: 0 front, 1 black, 2 middle, 3 black, 4 tail
+const beeBand=u=>u>1.5?0:u>-0.6?1:u>-3?2:u>-5.3?3:4;
 class Bee extends Pet{
   constructor(world,x,y){
     super();this.initCommon(world,'bee');
@@ -7060,7 +7120,8 @@ class Bee extends Pet{
     this.tufts=[];for(let i=0;i<30;i++){const onAb=i<18,k=onAb?i/18:(i-18)/12;this.tufts.push({ab:onAb,a:k*TAU+rand(-0.12,0.12),j:rand(0.85,1.15),r:rand(0.7,0.95)});}
   }
   isActive(){return this.preview||this.world.dayness>0.5;}
-  W(lx,ly){const c=Math.cos(this.ang)*this.sc,s=Math.sin(this.ang)*this.sc;return[this.x+c*lx-s*ly,this.y-this.dh+s*lx+c*ly];}
+  W(lx,ly){const J=this.jig;if(J){const k=J.x;lx*=1+k;ly=ly*(1-k*0.6)+J.w*Math.sin(lx*1.1+this.t*15);}// the honey bee's body squashes and wobbles
+    const c=Math.cos(this.ang)*this.sc,s=Math.sin(this.ang)*this.sc;return[this.x+c*lx-s*ly,this.y-this.dh+s*lx+c*ly];}
   headPos(){const c=Math.cos(this.ang),s=Math.sin(this.ang);return{x:this.x+c*4.4*this.sc,y:this.y+s*4.4*this.sc};}
   mouthScreen(){const[x,y]=this.W(6.0,0);return{x,y};}
   hatAnchor(){const[x,y]=this.W(1.8,0);return{x,y:y-2.4,a:this.ang,s:0.95};}
@@ -7107,10 +7168,12 @@ class Bee extends Pet{
     super.decide();}
   // spooked: an indignant buzz straight up and away
   startle(x,y){if(this.state==='grabbed')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;
+    if(this.fx==='hive'){this.state='swarm';this.timer=3.4;this.sw0={x,y,t:0};this.vx=this.vy=0;if(!this.preview){SFX.play('hiveAngry');think(this,'!');}return;}
+    if(this.fx==='drone'){this.scan={x,y,t:0};if(!this.preview)SFX.play('droneScan');}
     const hd=this.headPos(),B=this.world.bounds,dx=hd.x-x,dy=hd.y-y,d=Math.hypot(dx,dy)||1,fm=this.fleeMul||1;this.fleeMul=1;
     this.tx=clamp(hd.x+dx/d*60*fm+rand(-10,10),B.x0+10,B.x1-10);this.ty=clamp(hd.y+dy/d*60*fm+rand(-10,10),B.y0+10,B.y1-10);
     this.state='flee';this.timer=2.2*fm;this.perch=false;this.vx+=dx/d*20;this.vy+=dy/d*20;if(!this.preview){SFX.play('buzz');think(this,'!');}}
-  petMe(){const r=super.petMe();if(r){this.fluff=Math.min(1,this.fluff+0.04);if(!this.preview&&Math.random()<0.02)SFX.play('hum');}return r;}
+  petMe(){const r=super.petMe();if(r){this.fluff=Math.min(1,this.fluff+0.04);this.jv=(this.jv||0)+0.25;if(!this.preview&&Math.random()<0.02)SFX.play('hum');}return r;}
   hitTest(x,y){return Math.hypot(x-this.x,y-(this.y-this.dh))<7*this.sc?0:-1;}
   tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;SFX.play('buzz');return true;}
   dragTo(x,y){this.grabX=x;this.grabY=y;}
@@ -7118,7 +7181,8 @@ class Bee extends Pet{
   update(dt){const w=this.world;
     this.t+=dt;this.blinkT-=dt;if(this.blinkT<0){this.blink=0.18;this.blinkT=rand(3,7);}if(this.blink>0)this.blink-=dt;
     this.fluff=Math.max(0,this.fluff-dt*0.08);this.ant=Math.max(0,this.ant-dt*1.5);this.wingPh+=dt*47;
-    if(this.state==='grabbed'){this.gt+=dt;this.h+=(10-this.h)*Math.min(1,dt*6);this.dh=this.h;this.x=this.grabX;this.y=this.grabY+this.h;this.vx=this.vy=0;this.fly=1;this.syncHeld();return;}
+    if(this.state==='grabbed'){this.gt+=dt;this.h+=(10-this.h)*Math.min(1,dt*6);this.dh=this.h;this.x=this.grabX;this.y=this.grabY+this.h;this.vx=this.vy=0;this.fly=1;this.syncHeld();if(this.fx)this.skinUpd(dt);return;}
+    if(this.state==='swarm'){this.swarmUpd(dt);return;}
     if(this.state!==this.ls){if(this.state!=='wander')this.walking=false;if(this.state==='idle')this.perch=!this.isActive()||(this.h<0.5?Math.random()<0.6:Math.random()<0.3);this.ls=this.state;}
     this.brain(dt);
     // height: climb and settle smoothly; wings fold once it has landed
@@ -7136,17 +7200,22 @@ class Bee extends Pet{
     if(bump&&this.state==='wander')[this.tx,this.ty]=this.randomSpot();
     this.speed=Math.hypot(this.vx,this.vy);
     this.bob=this.fly*Math.sin(this.t*4.2)*0.7;this.dh=Math.max(0,this.h+this.bob*(this.h>1?1:0));
-    this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();}
-  color(m,q,s,l,x,y){const P=PAL.bee,F=this.frame,dx=x+.5-F.x,dy=y+.5-F.y,u=(dx*F.c+dy*F.s)/this.sc;
+    if(this.fx==='drone'){const P=game.pointer,t=this.prey||(this.scan)||(!this.preview&&P.inside&&Math.hypot(P.x-this.x,P.y-this.y)<70?P:null);const want=t?wrapA(Math.atan2(t.y-this.y,t.x-this.x)-this.ang):Math.sin(this.t*0.6)*0.8;this.lookA=(this.lookA||0)+(clamp(want,-1.3,1.3)-(this.lookA||0))*Math.min(1,dt*6);}
+    this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();if(this.fx)this.skinUpd(dt);}
+  get fx(){return this.sw&&this.sw.fx;}
+  color(m,q,s,l,x,y){const P=PAL.bee,F=this.frame,dx=x+.5-F.x,dy=y+.5-F.y,u=(dx*F.c+dy*F.s)/this.sc,v=(-dx*F.s+dy*F.c)/this.sc;
     // fur: a speckle of lighter and darker hairs everywhere
     const fur=hash(x*5+1,y*3+7),q2=fur>0.8?Math.min(3,q+1):fur<0.12?Math.max(0,q-1):q;
+    const V=this.sw&&this.sw.paint?this.sw:null;if(V){const r=V.paint(m,q,u,v,x,y,this,q2,s,l);if(r!==undefined)return r;}// skins paint their own bands and parts (s, l: a part's own coordinates)
     switch(m){
       case M.BODY:{const band=u>1.5?P.yellow:u>-0.6?P.black:u>-3.0?P.yellow:u>-5.3?P.black:P.white;return band[q2];}
       case M.CLAW2:return P.head[q2];
       case M.LIMB:return P.black[Math.min(3,q+1)];
       case M.EYE:return P.eye[q];
     }return INK;}
-  draw(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)};
+  draw(fb0){if(this.fx==='drone')return this.drawDrone(fb0);if(this.fx==='hive')return this.drawHive(fb0);
+    if(this.fx==='honey'){this.drawDrips(fb0);this.jig={x:this.jx||0,w:this.jw||0};}try{this.drawBee(fb0);}finally{this.jig=null;}}
+  drawBee(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)};
     const fly=this.fly,W=(u,v)=>this.W(u,v),br=1+Math.sin(this.t*(fly>0.5?6:2))*0.03,fz=1+this.fluff*0.25;
     // six jointed legs: splayed out and stepping (tripod gait) when on the ground, tucked and dangling back while flying
     for(let i=0;i<3;i++)for(const sd of[-1,1]){const u=[1.9,0.9,-0.2][i],ph=this.stepPh+(i+(sd>0?1:0))%2*Math.PI,sw=fly<0.5&&this.speed>0.5?Math.sin(ph)*0.9:0,lift=fly<0.5&&this.speed>0.5?Math.max(0,Math.cos(ph))*0.5:0;
@@ -7166,9 +7235,9 @@ class Bee extends Pet{
     for(const sd of[-1,1]){const perk=this.ant*0.3+Math.sin(this.t*2.6+sd)*0.08,[b0,b1]=W(5.6,sd*0.45),[m0,m1]=W(7.1,sd*(0.75+perk*0.5)),[t0,t1]=W(8.2-perk,sd*(2.2+perk));
       fb.cap(b0,b1,0.26,m0,m1,0.24,M.LIMB,3,0,0,1.3);fb.cap(m0,m1,0.24,t0,t1,0.26,M.LIMB,3,0,0,1.3);fb.cap(t0,t1,0.5,t0,t1,0.5,M.LIMB,3,0,0,1.4);}
   }
-  drawExtras(fb){const W=(u,v)=>this.W(u,v),sc=this.sc,K=hex('#0a0806'),a=this.ang,fly=this.fly;
+  drawExtras(fb){if(this.fx==='drone')return this.droneExtras(fb);if(this.fx==='hive')return this.hiveExtras(fb);const W=(u,v)=>this.W(u,v),sc=this.sc,K=hex('#0a0806'),a=this.ang,fly=this.fly,V=this.sw||{};
     // wings: a translucent blur while flying, folded neatly over the back when landed
-    const wing=(ru,rv,ang,len,wid,alpha)=>{const[rx,ry]=W(ru,rv),c=Math.cos(ang),s=Math.sin(ang),cx=rx+c*len/2,cy=ry+s*len/2,R=len/2+1,col=hex('#e8f4ff'),vein=hex('#6a7890');
+    const wing=(ru,rv,ang,len,wid,alpha)=>{const[rx,ry]=W(ru,rv),c=Math.cos(ang),s=Math.sin(ang),cx=rx+c*len/2,cy=ry+s*len/2,R=len/2+1,col=V.wing?V.wing[0]:hex('#e8f4ff'),vein=V.wing?V.wing[1]:hex('#6a7890');
       for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const dx=x+.5-cx,dy=y+.5-cy,p=(dx*c+dy*s)/(len/2),q=(-dx*s+dy*c)/(wid/2),e=p*p+q*q;
         if(e<1)pmix(fb,x,y,e>0.62?vein:col,e>0.62?alpha*0.9:alpha);}};
     for(const sd of[-1,1]){
@@ -7176,12 +7245,72 @@ class Bee extends Pet{
       else{wing(1.0,sd*0.9,a+Math.PI-sd*0.32,5.0*sc,1.9*sc,0.5);wing(0.6,sd*0.8,a+Math.PI-sd*0.55,3.6*sc,1.4*sc,0.4);}}
     // a shine on each eye (shut when napping or blinking)
     if(!(this.eyesClosed||this.blink>0||this.state==='sleeping'))for(const sd of[-1,1]){const[e0,e1]=W(4.7,sd*1.95),[g0,g1]=W(4.2,sd*2.0);pset(fb,e0,e1-0.5,hex('#ffffff'));pset(fb,g0,g1-0.5,hex('#9aa4c0'));}}
+  // ---------------- skins ----------------
+  skinUpd(dt){const fx=this.fx,w=this.world;
+    if(fx==='honey'){// a soft honey body: a spring that bounces back from every jolt; drips form at the tail, stretch, fall and splash
+      const sp=Math.hypot(this.vx,this.vy),acc=Math.abs(sp-(this.lsp??sp))/Math.max(dt,1e-3);this.lsp=sp;const land=this.fly<0.5&&(this.lfly??0)>=0.5,off=this.fly>=0.5&&(this.lfly??1)<0.5;this.lfly=this.fly;
+      this.jv=(this.jv||0)+Math.min(0.6,acc*0.0016)*dt*60+(land?0.5:0)+(off?-0.3:0);this.jv+=(-60*(this.jx||0)-5*this.jv)*dt;this.jx=clamp((this.jx||0)+this.jv*dt,-0.22,0.22);
+      this.jw=0.06*this.fly+Math.abs(this.jx)*1.4;
+      const D=this.dr||(this.dr=[]),rate=(this.state==='drinking'||this.state==='visiting'||this.state==='chew'?1.2:0.35);
+      if(!D.some(d=>d.hang)&&Math.random()<dt*rate)D.push({hang:1,g:0});
+      const[tx,ty]=this.W(-5.7,0);for(const d of D){if(d.hang){d.g+=dt/1.3;d.x=tx;d.y=ty+d.g*2.6*this.sc;if(d.g>=1){d.hang=0;d.vy=0;d.gy=ty+this.dh;}}// hanging and stretching from the tail
+        else if(!d.pud){d.vy+=160*dt;d.y+=d.vy*dt;if(d.y>=d.gy){d.pud=1;d.t=0;d.y=d.gy;d.r=rand(1,1.5);if(!this.preview&&Math.random()<0.5)SFX.play('honeyPlip');}}else d.t+=dt;}// falling, then a shiny splash on the ground
+      this.dr=D.filter(d=>!d.pud||d.t<5);}
+    if(fx==='drone'){this.rot=(this.rot||0)+dt*(this.fly>0.5?60:this.fly*60+2);const air=this.fly>0.5;if(air!==this.dAir&&this.dAir!==undefined&&!this.preview)SFX.play('droneBeep');this.dAir=air;
+      if(this.scan){this.scan.t+=dt;if(this.scan.t>0.9)this.scan=null;}
+      if(this.state==='dance'&&this.lst!=='dance'&&!this.preview)SFX.play('droneShow');this.lst=this.state;}
+    if(fx==='hive'){const B=this.mb||(this.mb=Array.from({length:6},(_,k)=>({x:this.x,y:this.y,h:this.dh,k}))),sw=this.state==='swarm'&&this.sw0,air=this.fly>0.5,t=this.t;
+      for(const b of B){let gx,gy,gh,k=Math.min(1,dt*(sw?5:7));
+        if(sw){const a=t*(5+b.k*0.6)+b.k*1.05,r=6+((b.k*3)%4)+Math.sin(t*9+b.k)*1.5;gx=sw.x+Math.cos(a)*r;gy=sw.y+Math.sin(a)*r*0.7;gh=5+Math.sin(t*7+b.k*2)*2;}// buzzing angrily round whatever spooked it
+        else if(air){const a=b.k/6*TAU+this.ang+0.5;[gx,gy]=this.W(Math.cos(a)*6.4,Math.sin(a)*6.4);gy+=this.dh;gh=this.dh+1.5+Math.sin(t*12+b.k)*0.4;}// holding the hive up all round its rim
+        else if(this.state==='dance'){const a=t*3+b.k*1.05,f=Math.sin(a*2)*0.6;[gx,gy]=this.W(Math.cos(a)*7,f*7);gy+=this.dh;gh=4+Math.sin(t*6+b.k)*1;}// a waggle dance round the hive
+        else{const a=b.k/6*TAU+t*0.25*(b.k%2?1:-1),r=1.6+(b.k%3)*1.1;[gx,gy]=this.W(Math.cos(a)*r,Math.sin(a)*r);gy+=this.dh;gh=this.dh+5.2-r*0.3;}// crawling about on top
+        b.x+=(gx-b.x)*k;b.y+=(gy-b.y)*k;b.h+=(gh-b.h)*k;}}}
+  // the hive's swarm: the hive drops (nobody is holding it up) while the bees go after whatever spooked it, then they come home and lift it
+  swarmUpd(dt){this.timer-=dt;this.h=Math.max(0,this.h-dt*28);if(this.h<=0&&!this.thud){this.thud=1;if(!this.preview)SFX.play('hiveThud');}this.dh=this.h;this.fly+=(0-this.fly)*Math.min(1,dt*7);this.vx=this.vy=0;
+    if(this.sw0)this.sw0.t+=dt;if(this.timer<=0){this.state='idle';this.timer=rand(1,2);this.perch=true;this.thud=0;this.sw0=null;if(!this.preview)SFX.play('hiveHome');}
+    this.buzzV=this.preview?0:0.05;this.buzzP=1;this.pts[0].x=this.x;this.pts[0].y=this.y;this.skinUpd(dt);}
+  drawDrips(fb){for(const d of this.dr||[]){if(d.hang){const L=d.g*2.6*this.sc;fb.cap(d.x,d.y-L,0.75,d.x,d.y,0.55+d.g*0.6,M.F_HONEY,4);}
+      else if(!d.pud)fb.cap(d.x,d.y-0.9,0.6,d.x,d.y+0.5,1,M.F_HONEY,4);else{const k=Math.max(0,1-d.t/5)*d.r*1.4;if(k>0.4)fb.cap(d.x-k*0.7,d.y,k*0.75,d.x+k*0.7,d.y,k*0.75,M.F_HONEY,0,0,0,0.2);}}}
+  // ---- robo drone: a quadcopter built like a bee ----
+  drawDrone(fb0){const sc=this.sc*1.25,W=(u,v)=>this.W(u*1.25,v*1.25),fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},fly=this.fly;
+    this.frame={x:this.x,y:this.y-this.dh,c:Math.cos(this.ang),s:Math.sin(this.ang)};
+    if(fly<0.6)for(const sd of[-1,1]){const[a0,a1]=W(2.4,sd*2.7),[b0,b1]=W(-2.4,sd*2.7);fb.cap(a0,a1,0.35,b0,b1,0.35,M.CLAW,1);}// landing skids
+    for(const[u,v]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const[a0,a1]=W(u*1.2,v*1.2),[b0,b1]=W(u*4.4,v*4.4);fb.cap(a0,a1,0.65,b0,b1,0.5,M.CLAW,2);fb.cap(b0,b1,1.15,b0,b1,1.15,M.TONGUE,3,0,0,0.4);fb.cap(b0,b1,0.7,b0,b1,0.7,M.CLAW2,3,0,0,0.9);// arms, and motor pods with yellow collars
+      for(let k=0;k<2;k++){const a=this.fly>0.5?this.rot*(u*v>0?1:-1)+k*Math.PI+u:Math.atan2(v,u)+k*Math.PI,[r0,r1]=W(u*4.4+Math.cos(a)*3.3,v*4.4+Math.sin(a)*3.3),[r2,r3]=W(u*4.4-Math.cos(a)*3.3,v*4.4-Math.sin(a)*3.3);if(k===0){const L=this.fly>0.5?1:0.8,[q0,q1]=W(u*4.4+Math.cos(a)*2.8*L,v*4.4+Math.sin(a)*2.8*L),[q2,q3]=W(u*4.4-Math.cos(a)*2.8*L,v*4.4-Math.sin(a)*2.8*L);fb.cap(q0,q1,0.3,q2,q3,0.3,M.TOE,4);}}}// rotor blades
+    const[c0,c1]=W(-0.2,0);fb0.box(c0,c1,4*sc,3*sc,this.ang,M.BODY,3,0,1,0,1.2);// the chassis: a flat plastic body
+    const[g0,g1]=W(-1.9,0);fb.cap(g0,g1,0.85,g0,g1,0.85,M.LID,4,0,0,0.8);// the GPS puck on top
+    for(const sd of[-1,1]){const[a0,a1]=W(-2.8,sd*1.2),[a2,a3]=W(-4.6,sd*1.9);fb.cap(a0,a1,0.22,a2,a3,0.2,M.LIMB,4,0,0,1);fb.cap(a2,a3,0.35,a2,a3,0.35,M.F_GEM,5);}// two antennas at the back
+    const[h0,h1]=W(3.9,0);fb0.box(h0,h1,0.8*sc,1.1*sc,this.ang,M.CLAW2,4,0,1,0,0.5);// the camera gimbal under the nose
+    const lk=this.lookA??0,[e0,e1]=W(4.1+Math.cos(lk)*0.4,Math.sin(lk)*0.5);fb.cap(e0,e1,0.85,e0,e1,0.85,M.EYE,5,0,0,1);}// the camera lens swivels to look
+  droneExtras(fb){const W=(u,v)=>this.W(u*1.25,v*1.25),sc=this.sc*1.25,fly=this.fly,dance=this.state==='dance';
+    // rotor discs: a faint blur when they spin up
+    if(fly>0.3)for(const[u,v]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const[cx,cy]=W(u*4.4,v*4.4),R=3.4*sc;for(let y=Math.floor(cy-R);y<=cy+R;y++)for(let x=Math.floor(cx-R);x<=cx+R;x++){const d=Math.hypot(x+.5-cx,y+.5-cy)/R;if(d<1&&d>0.25)pmix(fb,x,y,hex('#e8eef4'),0.18*fly*(d>0.85?1.6:1));}}
+    // status LEDs on the motor pods: green at the front, red at the back, blinking; a rainbow chase in a light show
+    for(const[i,u,v]of[[0,1,1],[1,1,-1],[2,-1,-1],[3,-1,1]]){const[x,y]=W(u*4.4,v*4.4),on=dance?true:Math.sin(this.t*4+i*1.5)>-0.2,c=dance?PRISM[(i+Math.floor(this.t*8))%6]:u>0?hex('#5aff7a'):hex('#ff4a3a');if(on){pset(fb,x,y,c);pmix(fb,x+1,y,c,0.6);}}
+    // a lens glint, and the laser scan when it is startled
+    const lk=this.lookA??0,[e0,e1]=W(4.1+Math.cos(lk)*0.4,Math.sin(lk)*0.5);pset(fb,e0-1,e1-1,hex('#ffffff'));
+    const S=this.scan;if(S){const[cx,cy]=W(4.4,0),base=Math.atan2(S.y-cy,S.x-cx),sweep=base+Math.sin(S.t*12)*0.45,L=Math.hypot(S.x-cx,S.y-cy)+8;for(let j=2;j<L;j+=0.6)pmix(fb,cx+Math.cos(sweep)*j,cy+Math.sin(sweep)*j,hex('#ff2a2a'),0.75*(1-S.t/0.9));}}
+  // ---- beehive swarm: a straw skep carried by six little bees ----
+  drawHive(fb0){const sc=this.sc*1.2,W=(u,v)=>this.W(u*1.2,v*1.2),fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)};
+    this.frame={x:this.x,y:this.y-this.dh,c:Math.cos(this.ang),s:Math.sin(this.ang)};
+    const[c0,c1]=W(0,0);fb.cap(c0,c1,5.2,c0,c1,5.2,M.BODY,2,0,0,0.6);// the coiled straw dome
+    const[d0,d1]=W(3.9,0),[d2,d3]=W(4.6,0);fb.cap(d0,d1,1.5,d2,d3,1.2,M.CLAW2,4,0,0,0.3);// the doorway
+    const[o0,o1]=W(5.2,0.6),[o2,o3]=W(6.2,0.9);fb.cap(o0,o1,0.75,o2,o3,0.55,M.F_HONEY,4);fb.cap(o2,o3,0.55,o2,o3+1.2,0.45,M.F_HONEY,4);// honey oozing out of it
+    const[f0,f1]=W(-2.4,-3.2);for(let k=0;k<5;k++){const a=k*1.257+0.3;fb0.cap(f0,f1,0.45,f0+Math.cos(a)*1.1,f1+Math.sin(a)*1.1,0.55,M.F_PETAL,5);}fb0.cap(f0,f1,0.5,f0,f1,0.5,M.F_POLLEN,5,0,0,0.5);// a little flower tucked into the straw
+    for(const b of this.mb||[]){const y=b.y-b.h,a=this.ang+(this.state==='swarm'?this.t*9+b.k:0),c=Math.cos(a),sn=Math.sin(a);fb0.cap(b.x-c*1.6,y-sn*1.6,1.2,b.x+c*0.9,y+sn*0.9,1.25,M.TOE,5);fb0.cap(b.x-c*0.5,y-sn*0.5,0.4,b.x-c*0.5,y-sn*0.5,0.4,M.LID,5,0,0,0.6);fb0.cap(b.x+c*1.6,y+sn*1.6,0.65,b.x+c*1.6,y+sn*1.6,0.65,M.LID,5,0,0,0.5);}}// the little bees: plump and yellow, a thin black stripe, a black head (one layer, so no inner outlines)
+  hiveExtras(fb){const col=hex('#eef6ff');for(const b of this.mb||[]){const y=b.y-b.h;for(const sd of[-1,1]){const f=Math.sin(this.t*50+b.k)*0.6;for(let j=1;j<=2;j++)pmix(fb,b.x+sd*(0.6+j),y-1.4+f,col,0.55-j*0.12);}}}
+  // the drone's lights: LED glow, a light show, a spotlight below it at night
+  glow(fb,night){if(this.fx!=='drone')return;const W=(u,v)=>this.W(u*1.25,v*1.25),dance=this.state==='dance',pool=(x,y,R,r,g,b,k)=>{for(let yy=Math.floor(y-R);yy<=y+R;yy++)for(let xx=Math.floor(x-R);xx<=x+R;xx++){const d=Math.hypot(xx+.5-x,yy+.5-y)/R;if(d<1){const f=(1-d)*(1-d)*k;padd(fb,xx,yy,r*f,g*f,b*f);}}};
+    for(const[i,u,v]of[[0,1,1],[1,1,-1],[2,-1,-1],[3,-1,1]]){const[x,y]=W(u*4.4,v*4.4),c=dance?PRISM[(i+Math.floor(this.t*8))%6]:u>0?hex('#5aff7a'):hex('#ff4a3a');pool(x,y,dance?7:3,c&255,c>>8&255,c>>>16&255,(dance?0.8:0.35)*(0.4+night*0.6));}
+    if(night>0.3&&this.fly>0.5&&this.state!=='sleeping')pool(this.x,this.y+2,9,255,250,220,night*0.45);
+    if(this.scan)pool(this.scan.x,this.scan.y,4,255,40,30,0.6*(1-this.scan.t/0.9));}
   statusText(){switch(this.state){
     case 'idle':return this.h<0.5?(this.isActive()?'is resting its wings':'is dozing on the ground'):'is hovering in place';
     case 'wander':return this.walking?'is trundling around on foot':this.h<0.5?'is taking off':'is bumbling around';
     case 'chew':return `is sipping ${PREY_NAME[this.held?.type]||'nectar'}`;case 'petted':return 'is fluffing up happily';
     case 'flee':return 'buzzed off in a huff!';case 'sleeping':return 'is napping with its wings folded';
-    case 'dance':return 'is doing a waggle dance!';case 'grabbed':return 'is buzzing indignantly';
+    case 'dance':return this.fx==='drone'?'is putting on a light show!':'is doing a waggle dance!';case 'grabbed':return 'is buzzing indignantly';case 'swarm':return 'sent its swarm after it!';
     case 'hunt':return this.prey&&this.prey.play?`is chasing ${this.prey.label||'a toy'}`:`is buzzing over to ${PREY_NAME[this.prey?.type]||'something'}`;}
     return super.statusText();}
 }
@@ -10205,7 +10334,7 @@ function updatePlay(dt){
     if(ic&&pet.state!=='sleeping'&&pet.state!=='grabbed')game.thought={icon:ic,t:0};}
   // ambience
   let nf=0,nc=0;for(const q of w.prey){if(q.caught)continue;if(q.type==='fly'&&(q.landT<=0||q.inHand))nf++;if(q.type==='cricket')nc++;}
-  SFX.buzzLevel(Math.min(0.05,nf*0.018));SFX.fireBed(pet.kind==='salamander'&&pet.fx==='inferno'&&pet.state!=='sleeping'?(1-(pet.cool||0))*(0.7+0.3*Math.min(1,(pet.speed||0)/10))+(pet.flare||0)*0.5:0);SFX.beeBuzz(pet.kind==='bee'&&pet.state!=='grabbed'?pet.buzzV||0:pet.kind==='bee'?0.05:0,pet.kind==='bee'?(pet.state==='grabbed'?1.2:pet.buzzP||0):0);
+  SFX.buzzLevel(Math.min(0.05,nf*0.018));SFX.fireBed(pet.kind==='salamander'&&pet.fx==='inferno'&&pet.state!=='sleeping'?(1-(pet.cool||0))*(0.7+0.3*Math.min(1,(pet.speed||0)/10))+(pet.flare||0)*0.5:0);SFX.beeBuzz(pet.kind==='bee'&&pet.state!=='grabbed'?pet.buzzV||0:pet.kind==='bee'?0.05:0,pet.kind==='bee'?(pet.state==='grabbed'?1.2:pet.buzzP||0):0,pet.kind==='bee'&&(pet.fx==='drone'||pet.fx==='hive')?pet.fx:'bee');
   SFX.slither(pet.kind==='snake'&&pet.state!=='grabbed'?Math.min(0.07,Math.abs(pet.speed||0)/46*0.08):0);
   SFX.menuQuiet(ui.modalOpen());SFX.music({day:w.dayness,mood:w.mood,happy:w.stats.happy,menu:MENU_MUSIC[ui.open]||(ui.open?'other':''),duck:w.toys.some(o=>o.id==='musicbox'&&o.play2>0)});
   game.chirpT-=dt;if(game.chirpT<=0){game.chirpT=rand(3,7);if(nc)SFX.play('chirp');}
