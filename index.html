@@ -1839,6 +1839,16 @@ const SFX=(()=>{
     logThunk:()=>{tone(180,0.12,{type:'triangle',to:120,gain:0.06});noise(0.05,{filter:'bandpass',freq:900,q:2,gain:0.04});tone(260,0.08,{type:'triangle',gain:0.025,delay:0.1});},
     ninjaShing:()=>{noise(0.06,{filter:'highpass',freq:5000,gain:0.03});tone(2600,0.55,{to:2560,gain:0.028});tone(3900,0.4,{gain:0.012,delay:0.01});},
     chainThrow:()=>{noise(0.14,{filter:'bandpass',freq:2600,q:2,gain:0.035});for(let i=0;i<3;i++)tone(3000+i*400,0.03,{type:'triangle',gain:0.02,delay:0.05+i*0.04});},
+    pinataCrinkle:()=>{for(let i=0;i<5;i++)noise(0.04,{filter:'highpass',freq:3000+Math.random()*3000,gain:0.03,delay:i*0.05+Math.random()*0.02});},
+    partyBlower:()=>{tone(300,0.45,{type:'sawtooth',to:520,gain:0.03,vib:[24,14]});tone(600,0.4,{type:'square',to:1040,gain:0.008,vib:[24,20]});},
+    candyBurst:()=>{noise(0.08,{filter:'highpass',freq:2000,gain:0.08});tone(140,0.15,{to:60,gain:0.05});for(let i=0;i<8;i++)tone(1400+Math.random()*2200,0.05,{type:'triangle',gain:0.018,delay:0.05+i*0.04});},
+    ammoClack:()=>{tone(420,0.05,{type:'triangle',gain:0.05});tone(300,0.06,{type:'triangle',gain:0.04,delay:0.06});noise(0.05,{filter:'bandpass',freq:1600,q:3,gain:0.03});},
+    ammoBubble:()=>{tone(90,0.35,{type:'sine',to:160,gain:0.06});tone(180,0.2,{type:'sine',to:260,gain:0.02,delay:0.12});},
+    ammoScrape:()=>{noise(0.45,{filter:'bandpass',freq:700,to:1100,q:2,gain:0.035});tone(140,0.3,{type:'triangle',to:110,gain:0.015});},
+    ufoWarble:()=>{tone(520,0.9,{type:'sine',to:880,gain:0.03,vib:[7,40]});tone(1040,0.6,{type:'sine',to:700,gain:0.01,delay:0.3,vib:[6,30]});},
+    ufoBeam:()=>{tone(180,0.6,{type:'sawtooth',to:420,gain:0.02,vib:[18,8]});tone(1200,0.5,{type:'sine',to:1600,gain:0.012,vib:[10,30]});noise(0.4,{filter:'bandpass',freq:3000,q:4,gain:0.012});},
+    ufoWarp:()=>{tone(1800,0.35,{type:'square',to:120,gain:0.025});tone(2600,0.25,{type:'sine',to:300,gain:0.015,delay:0.05});noise(0.2,{filter:'highpass',freq:4000,gain:0.03});},
+    inkDecoy:()=>{noise(0.5,{filter:'lowpass',freq:500,to:200,gain:0.07});tone(330,0.5,{type:'sine',to:180,gain:0.025,vib:[5,10]});tone(660,0.3,{type:'sine',gain:0.01,delay:0.15});},
     glitchBlip:()=>{for(let i=0;i<4;i++)tone([880,1760,660,1320][i]*(0.9+Math.random()*0.2),0.03,{type:'square',gain:0.016,delay:i*0.035});},
     glitchCrash:()=>{noise(0.32,{filter:'bandpass',freq:1800,q:0.7,gain:0.05});for(let i=0;i<6;i++)tone(200+Math.random()*1800,0.04,{type:'square',gain:0.018,delay:i*0.045});tone(90,0.3,{type:'sawtooth',to:45,gain:0.025});},
     droneScan:()=>{tone(600,0.6,{type:'sawtooth',to:2400,gain:0.02,vib:[12,40]});noise(0.5,{filter:'highpass',freq:6000,gain:0.012});},
@@ -1952,7 +1962,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,inkDecoy:1,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -4214,7 +4224,105 @@ const SWATCHES={
  cuttle:[
   {id:'pharaoh',name:'Pharaoh',price:40,dot:['#b8604a','#e8c0a0'],pal:{cuttle:{body:ramp('#4a1e14','#7e3626','#b8604a','#e2967a'),dark:ramp('#22080a','#3e1210','#5a1e18','#7a2c22'),pale:ramp('#8a6a5a','#c4a08a','#e8c8b0','#fff0e2')}}},
   {id:'mourning',name:'Mourning',price:40,dot:['#3a3e48','#f0f2f6'],outline:'#040508',pal:{cuttle:{body:ramp('#14161c','#24282e','#3a3e48','#565c66'),dark:ramp('#060708','#0c0e12','#16181e','#22262c'),pale:ramp('#8a9098','#c0c6ce','#e8ecf2','#ffffff'),fin:ramp('#4a4e56','#72787e','#a0a6ac','#d0d4d8')}}},
-  {id:'flamboyant',name:'Flamboyant',price:60,dot:['#6a2a5a','#ffd23a'],outline:'#120610',pal:{cuttle:{body:ramp('#2a0e26','#4e1c44','#7a3268','#a85a90'),dark:ramp('#0e040c','#1e0a1a','#30122a','#441c3c'),pale:ramp('#8a3a5a','#c86a8a','#f4a0b8','#ffd8e4'),fin:ramp('#8a6a06','#d0a40e','#ffd23a','#fff0a0'),irid:ramp('#6a1a4a','#b02a7a','#e85aa8','#ffa8d8')}}}],
+  {id:'flamboyant',name:'Flamboyant',price:60,dot:['#6a2a5a','#ffd23a'],outline:'#120610',pal:{cuttle:{body:ramp('#2a0e26','#4e1c44','#7a3268','#a85a90'),dark:ramp('#0e040c','#1e0a1a','#30122a','#441c3c'),pale:ramp('#8a3a5a','#c86a8a','#f4a0b8','#ffd8e4'),fin:ramp('#8a6a06','#d0a40e','#ffd23a','#fff0a0'),irid:ramp('#6a1a4a','#b02a7a','#e85aa8','#ffa8d8')}}},
+  // ---- vivids: each restyles its camouflage, hunting stripes, zebra display and ink ----
+  {id:'lighthouse',name:'Lighthouse',tier:'vivid',dot:['#f4f0e8','#d0302a'],outline:'#2a0c0c',ink:'#16243e',
+   W:ramp('#9a948a','#d4cec4','#f2eee6','#ffffff'),R:ramp('#6a1010','#a81e1a','#d8322a','#ff7a6a'),K:ramp('#141820','#22283a','#343c52','#4c566e'),N:ramp('#121e3a','#1e2e58','#2e4482','#4a64ae'),Rp:ramp('#6a4a24','#9a7240','#c49a60','#e8c48a'),
+   Lt:ramp('#b89a48','#e8cc6a','#fff0a0','#fffce0'),
+   paint(m,q,u,v,s,l,x,y,f,K){const fade=K.kc*(1-K.kd)*(1-K.kh),chip=fade>0.3&&hash(x*5+1,y*3+2)>0.86;// resting, its paint is faded and chipped
+     const beam=K.kh>0&&K.wave>0.45?K.kh*clamp((K.wave-0.45)/0.3,0,1):0;// hunting: a pale sweep like the lamp's beam going round
+     const dull=c=>mixc(c,hex('#8e8a84'),fade*0.22);
+     if(m===M.BODY&&u>1.4){const lamp=u<3.2,mull=Math.abs(Math.sin(v*2.2))<0.3||Math.abs(u-1.55)<0.18;let c=lamp?(mull?this.K[Math.min(3,q+1)]:this.Lt[Math.min(3,q+1)]):this.K[q];return beam?mixc(c,this.Lt[3],beam*0.5):c;}// the front of its mantle is the lantern room: a bright lamp behind dark window frames, under a dark cap
+     if(m===M.BODY){const band=Math.floor((u+7.4)/(K.kd>0.5?1.9:2.6))&1;let c=Math.abs(v)>2.4?this.W[Math.min(3,q+1)]:band?this.R[q]:this.W[q];
+       if(Math.abs(v)<0.9&&u>-5&&u<1.6&&!band&&K.kd>0.5)c=this.K[q];// the display adds a dark gallery stripe down its back
+       c=dull(chip?this.W[1]:c);return beam?mixc(c,this.Lt[3],beam*0.75):c;}
+     if(m===M.CLAW2)return this.K[q];// its head is the dark cap on top
+     if(m===M.LIMB)return this.N[q];if(m===M.TOE){if(s>=20)return this.R[q];return dull(Math.floor(s/2)%2?this.R[q]:this.W[q]);}// navy fins; arms striped red and white like the tower
+     if(m===M.EYE)return this.Lt[q];if(m===M.LID)return this.W[q];}},
+  {id:'cookies',name:'Cookies & cream',tier:'vivid',dot:['#f4ead8','#2a1a14'],outline:'#241410',ink:'#3a2012',
+   C:ramp('#b8a88a','#e0d4bc','#f4ecdc','#fffaf0'),K:ramp('#140a08','#24140e','#3a2418','#563626'),Wf:ramp('#8a5a24','#b88038','#dca85a','#f4d088'),
+   paint(m,q,u,v,s,l,x,y,f,K){const h=hash(Math.floor((x+(y>>1&1))/2)+3,Math.floor(y/2)*7+1),z=Math.sin(v*2.2+u*0.4);
+     const crumbs=0.26+K.kh*(K.wave>0.25?0.55:0)+K.kc*0.04;// a scatter of cookie crumbs that gathers into passing bands as it hunts
+     const cream=c=>K.kd>0.5&&z>0.3?this.K[Math.max(1,q)]:c;// its display: thick cookie stripes
+     if(m===M.BODY){if(Math.abs(v)>2.5)return this.C[Math.min(3,q+1)];return cream(h<crumbs?this.K[h<crumbs*0.4?1:2]:this.C[q]);}
+     if(m===M.CLAW2)return cream(h<crumbs*1.2?this.K[2]:this.C[q]);
+     if(m===M.LIMB)return((Math.floor(u*2)+Math.floor(v*2))&1)?this.Wf[q]:this.Wf[Math.max(0,q-1)];// a wafer-cone fin skirt
+     if(m===M.TOE){if(s>=20)return this.K[Math.min(3,q+1)];return h<0.18?this.K[2]:this.C[q];}if(m===M.EYE)return this.K[Math.min(3,q+1)];if(m===M.LID)return this.C[q];}},
+  {id:'blueprint',name:'Blueprint',tier:'vivid',dot:['#2456a8','#e8f2ff'],outline:'#08183a',ink:'#14307a',
+   B:ramp('#0e2a62','#173e86','#2456a8','#3a72c4'),L:ramp('#7aa4d8','#a8c8ee','#dcecff','#ffffff'),
+   paint(m,q,u,v,s,l,x,y,f,K){const lineA=0.25+0.75*(1-K.kc*(1-K.kd)*(1-K.kh)*0.7),grid=(Math.abs(u*1.25-Math.round(u*1.25))<0.09||Math.abs(v*1.25-Math.round(v*1.25))<0.09);
+     const L=(c,a)=>mixc(c,this.L[2],a);
+     if(m===M.BODY||m===M.CLAW2){let c=this.B[q];
+       if(grid)c=L(c,0.28*lineA);// faint drafting grid
+       const edge=m===M.BODY&&Math.abs(Math.abs(v)-(u<-1?lerp(2.0,3.3,(u+5.6)/4.6):lerp(3.3,2.4,(u+1)/3.2))+0.55)<0.18;if(edge)c=L(c,0.85*lineA);// an inked contour inside its outline
+       if(m===M.BODY&&Math.abs(v)<0.12&&u>-5)c=L(c,0.7*lineA);// the centre line
+       if(m===M.BODY&&Math.abs(u+5.0)<0.1&&Math.abs(v)<1.6)c=L(c,0.7*lineA);
+       if(K.kd>0.5&&((u+v+40)%0.9)<0.28)c=L(c,0.9);// the display: bold white hatching
+       if(K.kh>0&&K.wave>0.86)c=L(c,K.kh);// hunting: a bright scan line sweeping down its body
+       return c;}
+     if(m===M.LIMB)return mixc(this.B[q],this.L[1],0.5);if(m===M.TOE){if(s>=20)return this.L[q];return(Math.floor(s)%2)?this.L[Math.max(1,q)]:this.B[Math.min(3,q+1)];}
+     if(m===M.EYE)return this.L[Math.min(3,q+1)];if(m===M.LID)return this.B[q];}},
+  {id:'circus',name:'Circus tent',tier:'vivid',dot:['#d8262a','#f4e6c8'],outline:'#2a0808',ink:'#8a0c18',
+   R:ramp('#6a0a0e','#a8141a','#d8262a','#ff6a5a'),Cr:ramp('#a89a7a','#d8ccac','#f4e6c8','#fffaec'),G:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),
+   Bt:[ramp('#6a0a0e','#a8141a','#d8262a','#ff6a5a'),ramp('#6a5206','#b88e0c','#f0c020','#fff07a'),ramp('#0a2a6a','#1a4aa8','#2a72e0','#8ab8ff')],
+   paint(m,q,u,v,s,l,x,y,f,K){const fade=K.kc*(1-K.kd)*(1-K.kh),dull=c=>mixc(c,hex('#9a8c78'),fade*0.2);
+     if(m===M.BODY){if(Math.abs(v)>2.45)return this.G[q];// gold trim round its edge
+       const n=K.kd>0.5?14:10,march=K.kh>0?Math.floor(f.t*6)*K.kh:0,st=Math.floor((Math.atan2(v,(u+1.6)*0.8)/Math.PI+1)*n/2+march)&1;// a tent roof seen from above: stripes radiating from its peak; hunting, they march round like a marquee
+       if(K.kd>0.5){const a=Math.atan2(v,u+2),r=Math.hypot(u+2,v),star=r<1.6*(0.55+0.45*Math.abs(Math.cos(a*2.5)));if(star)return this.G[Math.min(3,q+1)];}// the display: bold stripes and a gold star
+       return dull(st?this.R[q]:this.Cr[q]);}
+     if(m===M.CLAW2)return dull(Math.abs(u-4.4)<0.35?this.G[q]:this.R[q]);// a red tent top with a gold band
+     if(m===M.LIMB)return dull(this.Bt[((Math.floor((u+5.4)/0.55)%3)+3)%3][q]);// bunting: red, yellow and blue flags
+     if(m===M.TOE){if(s>=20)return this.G[q];return((Math.floor(s*2))%2)?this.R[q]:this.Cr[q];}// candy-rope arms
+     if(m===M.EYE)return this.Cr[q];if(m===M.LID)return this.R[q];}},
+  // ---- special ----
+  {id:'inkdecoy',name:'Ink decoy',tier:'special',fx:'decoy',dot:['#3a2618','#e8c05a'],outline:'#0e0806',ink:'#24160c',
+   // sepia and ink with gold brush-stroke markings; when spooked it leaves an ink double of itself behind (a real cuttlefish trick) and trails ink wisps when it swims fast
+   Sp:ramp('#1e140e','#3a2618','#5e4028','#86603e'),Gd:ramp('#7a5a1a','#b8902e','#e8c05a','#fff0a8'),Wa:ramp('#3e3024','#6a5844','#9a8670','#cab8a0'),Ik:ramp('#0e0804','#1c120a','#30200f','#5a3e22'),
+   paint(m,q,u,v,s,l,x,y,f,K){const z=Math.sin(v*2.2+u*0.4);
+     const gold=K.kd>0.5&&z>0.3||K.kh>0&&K.wave>0.3&&K.kh>0.5||Math.abs(v-1.15*Math.sin(u*0.8+0.6))<0.24||Math.abs(v+1.3*Math.sin(u*0.7-0.4))<0.2;// gold brush strokes, passing bands when it hunts, a bold display
+     if(m===M.BODY||m===M.CLAW2){if(m===M.BODY&&Math.abs(v)>2.35)return this.Wa[q];if(gold&&m===M.BODY)return this.Gd[q];
+       const mo=vnoise(u*0.9+7,v*0.9+3);return(mo>0.62?this.Sp[Math.max(0,q-1)]:this.Sp[q]);}// an ink-wash mottle
+     if(m===M.LIMB)return this.Wa[q];if(m===M.TOE){if(s>=20)return this.Gd[q];return s>=3.5&&s<10?this.Gd[Math.max(0,q-1)]:this.Sp[Math.min(3,q+1)];}// ink arms dipped in gold
+     if(m===M.EYE)return this.Gd[q];if(m===M.LID)return this.Sp[q];}},
+  // ---- mythics ----
+  {id:'ufo',name:'UFO',tier:'mythic',fx:'ufo',sc:1.35,noInk:1,dot:['#b8c4d0','#4af0a0'],outline:'#0c1420',snd:{swish:'ufoBeam'},
+   // a flying saucer: a silver disc with a spinning rim and a ring of chasing lights, a glass dome with the cuttlefish inside looking out, tentacles dangling underneath.
+   // Its strike is a tractor beam, and spooked it warps away instead of inking
+   Mt:ramp('#3e4a5c','#6e7e94','#aebccc','#eef4fa'),Dk:ramp('#161e2a','#242e3e','#364256','#4e5c72'),Sk:ramp('#1e4a34','#2e7048','#46a064','#86d898'),
+   Tn:ramp('#1a3a2e','#2a5a44','#3e8060','#6ab48a'),Ey:ramp('#2a1a3a','#4a2e6a','#7a4aa8','#c8a0ff'),
+   Lc:['#ff4a5a','#ffd23a','#4af07a','#3ac8ff','#c86aff'].map(hex),
+   paint(m,q,u,v,s,l,x,y,f,K){const du=u+0.8,r=Math.hypot(du,v),a=Math.atan2(v,du);
+     if(m===M.BODY){if(r>4.6){const spin=f.t*(1.5+K.kh*5+K.kd*8);return(Math.floor(a/TAU*18+spin+40)&1)?this.Mt[q]:this.Mt[Math.max(0,q-1)];}// the spinning rim
+       if(Math.abs(r-3.6)<0.2||(r>2.9&&Math.abs(Math.sin(a*4))<0.07))return this.Dk[Math.min(3,q+1)];// panel seams
+       return this.Mt[r<2.9?Math.min(3,q+1):q];}
+     if(m===M.F_GEM){const i=((Math.floor((a+TAU)/TAU*8)%8)+8)%8,t=f.t;// the rim lights: a slow chase at rest, a fast green chase hunting, all colours when it shows off
+       if(K.kd>0.4)return mixc(this.Lc[(i+Math.floor(t*6))%5],hex('#ffffff'),q===3?0.5:0);
+       if(K.kh>0.4)return(i+Math.floor(t*14))%3===0?mixc(this.Lc[2],hex('#ffffff'),q===3?0.5:0):this.Dk[3];
+       return(i+Math.floor(t*2.5))%5===0?mixc(this.Lc[(Math.floor(t/2))%5],hex('#ffffff'),q===3?0.5:0):this.Dk[3];}
+     if(m===M.CLAW2)return this.Sk[q];if(m===M.TOE)return this.Tn[q];if(m===M.EYE)return this.Ey[q];if(m===M.LID)return this.Sk[q];if(m===M.PUPIL)return hex('#0a0610');}},
+  {id:'ammonite',name:'Ancient ammonite',tier:'mythic',fx:'ammonite',sc:1.4,dot:['#e8d4a8','#a86e3a'],outline:'#2a160a',snd:{swish:'ammoBubble'},
+   // a prehistoric cousin: a big ribbed spiral shell with tiger bands and a pearly opening, its head and arms reaching out of the shell's mouth.
+   // Spooked, it pulls right into its shell, inks out of the opening and goes spinning away
+   Sh:ramp('#8a7254','#c4a87e','#e8d4a8','#fff6dc'),Bn:ramp('#4a2814','#764622','#a46a36','#cc9058'),Sm:ramp('#2a160a','#3e2412','#56341c','#6e4626'),
+   Nc:ramp('#6a7a9a','#9ab0c8','#d0e0ea','#ffffff'),Bd:ramp('#4a2224','#7a3e3a','#b06a5a','#e0a088'),Bdk:ramp('#2a1012','#46201e','#68322c','#8a4a3e'),Ey:ramp('#4a3a10','#8a7020','#c8a840','#f4e080'),
+   paint(m,q,u,v,s,l,x,y,f,K){
+     if(m===M.SHELLA){const rib=((s*3.6)%1+1)%1<0.28,band=Math.sin(s*2.2)>0.5&&s<6.5;// the coiled tube: ribs across it, tiger bands on the outer whorl
+       return(band?this.Bn:this.Sh)[rib?Math.max(0,q-1):q];}
+     if(m===M.SHELLB){const L=f.lip,d=L?Math.hypot(x+.5-L.x,y+.5-L.y)/L.r:1;return d>0.6?this.Nc[q]:this.Sm[1];}// the pearly lip of the opening, dark inside
+     const z=Math.sin(v*2.2+u*0.4),mo=vnoise(u*0.9+7,v*0.9+3);
+     const pat=c=>K.kd>0.5&&z>0.3||K.kh>0.5&&K.wave>0.3||K.kc>0.5&&mo>0.66?this.Bdk[Math.max(0,q-1)]:c;// its own patterns still play over its skin
+     if(m===M.CLAW2||m===M.BODY)return pat(this.Bd[q]);if(m===M.TOE){if(s>=20)return this.Bd[Math.min(3,q+1)];return pat(this.Bd[q]);}
+     if(m===M.EYE)return this.Ey[q];if(m===M.LID)return this.Bd[q];if(m===M.PUPIL)return hex('#120806');}},
+  {id:'pinata',name:'Piñata',tier:'mythic',fx:'pinata',sc:1.4,noInk:1,dot:['#ff4a9a','#ffd23a'],outline:'#2a0a2a',
+   // a paper piñata: its body wrapped in rows of rainbow crepe fringe, fluttering crepe flaps for fins, curly streamers for arms and big googly eyes.
+   // Spooked, it bursts a shower of candy and confetti instead of ink, and wears a tape patch for a while after
+   Rb:['#ff4a9a','#ff8a2a','#ffd23a','#5ad84a','#3ac8e0','#9a6aff'].map(c=>{const h=hex(c);return[mixc(h,hex('#2a0a2a'),0.55),mixc(h,hex('#2a0a2a'),0.25),h,mixc(h,hex('#ffffff'),0.45)];}),
+   Wt:ramp('#a8a0b0','#dcd6e2','#f8f6fc','#ffffff'),Tp:ramp('#8a8a7a','#bcbcaa','#e4e4d0','#fafae8'),
+   paint(m,q,u,v,s,l,x,y,f,K){const R=this.Rb,pastel=c=>K.kc>0.3&&K.kd<0.5?mixc(c,hex('#ffffff'),0.3*K.kc):c,cyc=K.kh>0.3?Math.floor(f.t*5):0;// pastel at rest; hunting, the colours roll along the rows
+     const zig=Math.abs(((v*1.6)%1+1)%1-0.5)*0.9,row=(u+8)/2.0+zig,b=Math.floor(row),C=R[[0,2,4,1,3][((b+cyc)%5+5)%5]],qq=Math.min(3,q+(K.kd>0.5?1:0));// bold rows of crepe, their edges cut in a zigzag fringe
+     if(m===M.BODY||m===M.CLAW2)return pastel(C[(row%1)>0.82?Math.max(0,qq-1):qq]);if(m===M.LIMB)return pastel(R[(Math.abs(Math.round(s))%2?0:2)][q]);if(m===M.TOE){if(s>=20)return R[2][q];return pastel(R[(Math.round(s)+cyc)%6][Math.max(1,q)]);}
+     if(m===M.EYE)return this.Wt[q];if(m===M.PUPIL)return hex('#120a14');if(m===M.LID)return R[0][q];if(m===M.F_EGG)return this.Tp[q];}}],
+
  nudi:[
   {id:'lilac',name:'Lilac',price:40,dot:['#9a5ae0','#ffd23a'],pal:{nudi:{body:ramp('#2e1462','#5a2aa8','#9a5ae0','#d0a8ff'),rim:ramp('#8a6a06','#d4aa10','#ffd23a','#fff4a0'),rimD:ramp('#5a4404','#9a780a','#caa018','#eccc4a')}}},
   {id:'pinkfrill',name:'Pink frill',price:40,dot:['#ff7ab4','#ffffff'],outline:'#22081a',pal:{nudi:{body:ramp('#6a1a44','#b8387a','#ff7ab4','#ffc4e0'),rim:ramp('#a0a0b0','#d8d8e4','#f6f6fc','#ffffff'),rimD:ramp('#7a7a8a','#a8a8b8','#d0d0dc','#ececf4'),black:ramp('#2a0a1c','#46122e','#621c42','#7e2a56')}}},
@@ -6344,6 +6452,26 @@ class Kraken extends Pet{
 //  Cuttlefish: an oval mantle with a rippling fin skirt, eight short arms held forward, two feeding
 //  tentacles that shoot out to grab prey, W-shaped pupils and hypnotic colour waves when hunting.
 // =====================================================================
+// the Ink decoy cuttlefish's ink double: a cuttlefish-shaped cloud of ink, built like the real thing (outline and all), arms drifting,
+// that slumps and breaks up into wisps drifting apart. It lives in the world's particles so it stays where it was left
+const INK_DOUBLE={outline:hex('#120a06'),seam:0,Ik:ramp('#0e0804','#1c120a','#30200f','#5a3e22'),color(m,q,s,l,x,y){if(m===2)return this.Ik[3];return vnoise(x*0.35+this.t*0.6,y*0.35)>0.62?this.Ik[2]:this.Ik[Math.max(0,q-1)];}};
+function drawInkDouble(fb,D,wt){const t=D.max-D.life,c=Math.cos(D.ang),sn=Math.sin(D.ang),k=clamp((t-1.2)/1.6,0,1),sc=D.sc*(1+t*0.08);INK_DOUBLE.t=wt;
+  const P=(u,v)=>[D.x+(u*c-v*sn)*sc,D.y+(u*sn+v*c)*sc],cap=(u0,v0,r0,u1,v1,r1,m=1)=>{const[a0,a1]=P(u0,v0),[b0,b1]=P(u1,v1);fb.cap(a0,a1,r0*sc,b0,b1,r1*sc,m,1,0,0,0.4);};
+  freshLayer(fb,()=>{if(k<1){const g=1-k*0.75;
+      cap(-5.6,0,2.0*g,-1,0,3.3*g);cap(-1,0,3.3*g,2.2,0,2.4*g);cap(3.6,0,1.9*g,4.9,0,1.4*g);
+      for(let j=0;j<8;j++){const off=(j-3.5)/3.5;let u=5.1,v=off*1.1,a=off*0.6;for(let i=0;i<4;i++){a+=Math.sin(t*2.4+j*1.3+i)*(0.2+t*0.08);const nu=u+Math.cos(a)*1.2,nv=v+Math.sin(a)*1.2+off*k*0.8;cap(u,v,(0.55-i*0.1)*g,nu,nv,(0.45-i*0.1)*g);u=nu;v=nv;}}
+      for(const sd of[-1,1])cap(3.5,sd*2.45,0.75*g,3.5,sd*2.45,0.75*g,2);}
+    if(k>0)for(let i=0;i<12;i++){const a=i/12*TAU+D.ang,d=(2.5+k*7)*(0.6+hash(i,7)*0.6),r=Math.max(0,(1.6-k*1.2)*(0.7+hash(i,3)*0.6)*(1-Math.max(0,t-2.6)/0.8));// breaking up into drifting wisps
+      if(r>0.35){const x=D.x+Math.cos(a)*d*0.9-c*k*3,y=D.y+Math.sin(a)*d*0.6-sn*k*3;fb.cap(x,y,r*sc*0.7,x+Math.cos(a+1.4)*k*2,y+Math.sin(a+1.4)*k*2,r*sc*0.4,1,1,0,0,0.4);}}
+    composite(fb,INK_DOUBLE,{sAmt:0});});}
+// the piñata's burst: confetti twirling down and wrapped sweets scattering, a flash ring when it pops
+const BURST_PAINTER={outline:hex('#2a0a2a'),seam:0,C:['#ff4a9a','#ff8a2a','#ffd23a','#5ad84a','#3ac8e0','#9a6aff'].map(c=>{const h=hex(c);return[mixc(h,hex('#2a0a2a'),0.5),mixc(h,hex('#2a0a2a'),0.2),h,mixc(h,hex('#ffffff'),0.5)];}),color(m,q){return this.C[(m-1)%6][q];}};
+function drawBurst(fb,p){const t=p.max-p.life,fade=Math.min(1,p.life/0.8);
+  if(t<0.25){const R=2+t*40,k=1-t/0.25;for(let i=0;i<40;i++){const a=i/40*TAU;pmix(fb,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R*0.8,hex('#fff4d0'),k*0.7);}}
+  freshLayer(fb,()=>{for(const q of p.pieces){const c=Math.cos(q.a),s=Math.sin(q.a);
+      if(q.k){const r=1.0*fade;if(r<0.3)continue;fb.cap(q.x,q.y,r,q.x,q.y,r,q.c+1,2,0,0,0.6);fb.cap(q.x+c*1.0,q.y+s*1.0,0.35*fade,q.x+c*1.8,q.y+s*1.8,0.6*fade,q.c+1,1,0,0,0.4);fb.cap(q.x-c*1.0,q.y-s*1.0,0.35*fade,q.x-c*1.8,q.y-s*1.8,0.6*fade,q.c+1,1,0,0,0.4);}// a wrapped sweet
+      else{const L=0.8*Math.abs(Math.cos(q.a*1.7))+0.3;if(fade<0.4)continue;fb.cap(q.x-c*L,q.y-s*L,0.5,q.x+c*L,q.y+s*L,0.5,q.c+1,1,0,0,0.3);}}// a twirling scrap of confetti
+    composite(fb,BURST_PAINTER,{sAmt:0});});}
 class Cuttle extends Kraken{
   constructor(world,x,y){super(world,x,y);this.kind='cuttle';this.mind=mindFor('cuttle','');this.outline=hex(PAL.cuttle.outline);this.sc=1.45;
     this.finPh=rand(TAU);this.display=0;this.camo=0;this.hunt=0;this.ft=null;this.reelT=0;
@@ -6371,7 +6499,7 @@ class Cuttle extends Kraken{
     this.ashore=false;Pet.prototype.commit.call(this,t,kind);}
   onToyCatch(){}
   canStrike(p){const hd=this.headPos(),d=Math.hypot(p.x-hd.x,p.y-hd.y);return d<16*this.sc&&(p.h<4||(p.inHand&&p.h<12)||(p.play&&p.h<9))&&Math.abs(wrapA(Math.atan2(p.y-this.y,p.x-this.x)-this.ang))<0.7;}
-  startStrike(p){this.tg={t:0,p};this.ft={t:0,p,caught:false};if(!this.preview)SFX.play('swish');}
+  startStrike(p){this.tg={t:0,p};this.ft={t:0,p,caught:false};if(!this.preview)SFX.play(this.sw&&this.sw.snd&&this.sw.snd.swish||'swish');}
   updateStrike(dt){const T=this.tg;if(!T)return 'miss';const p=T.p;T.t+=dt;this.ft.t=T.t;
     if(p.dead||(p.caught&&!this.ft.caught)){this.tg=null;this.ft=null;return 'miss';}
     this.faceToward(p.x,p.y,dt*0.6);const tip=this.ftTip();
@@ -6381,15 +6509,33 @@ class Cuttle extends Kraken{
     return{x:lerp(rx,p.x,k),y:lerp(ry,p.y-p.h,k)};}
   syncHeld(){if(!this.held)return;if(this.reelT>0){const t=this.ftTip();this.held.sx=t.x;this.held.sy=t.y;}else{const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
   startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.ft=null;this.prey=null;
+    if(this.fx==='decoy'&&!this.preview){const[cx,cy]=this.W(-1,0);spawn(this.world,'decoy',cx,cy,{ang:this.ang,sc:this.sc,life:3.4});SFX.play('inkDecoy');}// it leaves an ink double of itself behind
     const w=this.world,a=Math.atan2(this.y-y,this.x-x);// jets backwards, still facing the threat, and inks
-    if(!this.preview){for(let i=0;i<6;i++)spawn(w,'ink',this.x+rand(-3,3),this.y+rand(-3,3),{vx:-Math.cos(a)*rand(2,7)+rand(-3,3),vy:-Math.sin(a)*rand(2,7)+rand(-3,3),r:rand(2,3.2),life:rand(2,3)});SFX.play('bpop');}
+    const V=this.sw,ik=V&&V.ink?(V.inkC??=hex(V.ink)):undefined;// a skin may restyle its ink
+    if(this.fx==='pinata'){this.patchT=7;if(!this.preview){const[c0,c1]=this.W(-1,0),P=[];for(let i=0;i<22;i++){const a=rand(TAU),v=rand(12,34);P.push({x:c0,y:c1,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.8,a:rand(TAU),va:rand(-12,12),c:i%6,k:i<6?1:0});}
+      spawn(this.world,'burst',c0,c1,{pieces:P,life:3.6});SFX.play('candyBurst');}}// it bursts a shower of candy and confetti
+    if(this.fx==='ammonite'){this.hideT=1.6;if(!this.preview){SFX.play('ammoClack');SFX.play('ammoBubble');}}// it pulls right into its shell
+    if(this.fx==='ufo'){this.warp={t:0};const[c0,c1]=this.W(-0.8,0);this.fxp=Array.from({length:14},()=>{const a=rand(TAU),v=rand(10,30);return{x:c0,y:c1,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:rand(0.5,0.9)};});if(!this.preview)SFX.play('ufoWarp');}// it warps away in a streak of sparkles
+    else if(!this.preview&&!(V&&V.noInk)){for(let i=0;i<6;i++)spawn(w,'ink',this.x+rand(-3,3),this.y+rand(-3,3),{vx:-Math.cos(a)*rand(2,7)+rand(-3,3),vy:-Math.sin(a)*rand(2,7)+rand(-3,3),r:rand(2,3.2),life:rand(2,3),col:ik});SFX.play('bpop');}
     this.ang=a+Math.PI;this.vx+=Math.cos(a)*42;this.vy+=Math.sin(a)*42;this.pulse=1;this.flush=1;
     const tx=this.x+Math.cos(a)*45,ty=this.y+Math.sin(a)*45;[this.tx,this.ty]=w.tank==='aqua'?waterSnap(w,tx,ty,0.3):[tx,ty];this.state='flee';this.timer=1.6;}
-  petMe(){const r=Pet.prototype.petMe.call(this);if(r)this.display=Math.min(2,(this.display||0)+0.2);return r;}
+  get fx(){return this.sw&&this.sw.fx;}
+  skinUpd(dt){const fx=this.fx;
+    if(this.fxp){for(const p of this.fxp){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2;p.vy*=1-dt*2;}this.fxp=this.fxp.filter(p=>p.t<p.life);if(!this.fxp.length)this.fxp=null;}
+    if(this.warp){this.warp.t+=dt;if(this.warp.t>0.45)this.warp=null;}
+    if(fx==='pinata'){const g=this.gog||(this.gog={x:0,y:0,vx:0,vy:0}),c=Math.cos(this.ang),sn=Math.sin(this.ang),ax=-(this.vx*c+this.vy*sn)*0.02,ay=-(-this.vx*sn+this.vy*c)*0.02;// googly pupils rattle round as it moves
+      g.vx+=(ax-g.x*30)*dt-g.vx*dt*3;g.vy+=(ay+Math.sin(this.t*7)*0.1-g.y*30)*dt-g.vy*dt*3;g.x=clamp(g.x+g.vx*dt*8,-0.55,0.55);g.y=clamp(g.y+g.vy*dt*8,-0.55,0.55);
+      this.patchT=Math.max(0,(this.patchT||0)-dt);const sh=(this.display||0)>0.4;if(sh&&!this.wasShow&&!this.preview)SFX.play('partyBlower');this.wasShow=sh;}
+    if(fx==='ammonite'){const H=this.hideT||0;this.hideT=Math.max(0,H-dt);const want=this.hideT>0?1:0,was=this.hide||0;this.hide=was+(want-was)*Math.min(1,dt*(want?14:2.2));
+      if(H>0&&this.hideT<=0&&!this.preview)SFX.play('ammoScrape');// creeping back out
+      if(this.hide>0.6&&this.state==='flee')this.shRot=(this.shRot||0)+dt*Math.hypot(this.vx,this.vy)*0.15;else{const r=this.shRot||0,tgt=Math.round(r/TAU)*TAU;this.shRot=r+(tgt-r)*Math.min(1,dt*4);}}// tumbling as it jets inside its shell, then righting itself
+    if(fx==='decoy'){
+      if(!this.preview&&Math.hypot(this.vx,this.vy)>20){this.wispT=(this.wispT||0)-dt;if(this.wispT<=0){this.wispT=0.06;const[bx,by]=this.W(-5.8,rand(-1,1));spawn(this.world,'ink',bx,by,{vx:-this.vx*0.1+rand(-2,2),vy:-this.vy*0.1+rand(-2,2),r:rand(1,1.6),life:rand(0.8,1.3),col:this.sw.inkC??=hex(this.sw.ink)});}}}}// curling ink wisps behind it when it swims fast
+  petMe(){const r=Pet.prototype.petMe.call(this);if(r){this.display=Math.min(2,(this.display||0)+0.2);if(!this.preview&&this.display>0.5&&this.fx==='ufo')SFX.play('ufoWarble');if(!this.preview&&this.fx==='pinata')SFX.play('pinataCrinkle');}return r;}
   update(dt){this.finPh+=dt*(3+this.speed*0.35);this.display=Math.max(0,this.display-dt*0.5);this.reelT=Math.max(0,this.reelT-dt);if(this.reelT<=0&&this.ft&&this.ft.caught)this.ft=null;if(this.ft&&this.ft.ret!=null){this.ft.ret-=dt;if(this.ft.ret<=0)this.ft=null;}
     const hunting=this.state==='hunt'||this.state==='notice'||this.state==='strike';this.camo+=((this.state==='idle'||this.state==='sleeping'?1:0)-this.camo)*Math.min(1,dt*0.6);
     this.hunt=(this.hunt||0)+((hunting?1:0)-(this.hunt||0))*Math.min(1,dt*3);
-    this.ashore=false;this.moist=1;super.update(dt);}
+    this.ashore=false;this.moist=1;super.update(dt);if(this.fx)this.skinUpd(dt);}
   updateTent(dt,dangle){if(!this.arms)return;const sc=this.sc;
     // carry the arms most of the way along with the body, so swimming makes them trail and curl a little but they never get left behind across the head
     const mx=this._tx==null?0:this.x-this._tx,my=this._ty==null?0:this.y-this._ty,da=this._ta==null?0:wrapA(this.ang-this._ta);this._tx=this.x;this._ty=this.y;this._ta=this.ang;
@@ -6409,6 +6555,9 @@ class Cuttle extends Kraken{
         if(!dangle){const la=Math.atan2(ly,lx),rel=wrapA(la-this.ang),lim=1.6;if(Math.abs(rel)>lim){const na=this.ang+Math.sign(rel)*lim;lx=Math.cos(na);ly=Math.sin(na);}}
         const l=Math.hypot(lx,ly)||1;p.x=q.x+lx/l*seg;p.y=q.y+ly/l*seg;}}}
   color(m,q,s,l,x,y){const P=PAL.cuttle,F=this.frame,dx=x+.5-F.x,dy=y+.5-F.y,u=(dx*F.c+dy*F.s)/this.sc,v=(-dx*F.s+dy*F.c)/this.sc;
+    const V=this.sw&&this.sw.paint?this.sw:null;if(V){// skins paint all three of its patterns: kc camouflage at rest, kh the hunting stripes (wave runs head to tail), kd the zebra display
+      const kd=Math.max(clamp((this.display-0.05)/0.45,0,1),clamp((this.flush-0.15)/0.6,0,1)),kh=clamp((this.hunt-0.1)/0.7,0,1),ss=t=>t*t*(3-2*t);
+      const r=V.paint(m,q,u,v,s,l,x,y,this,{kc:this.camo,kd:ss(kd),kh,wave:Math.sin(u*1.3-this.t*7)});if(r!==undefined)return r;}
     switch(m){
       case M.BODY:case M.CLAW2:{// sandy camouflage at rest, passing-cloud stripes when hunting, zebra display when petted or spooked;
         // each pattern fades in and out over the others (chromatophores open gradually) instead of switching
@@ -6421,7 +6570,52 @@ class Cuttle extends Kraken{
       case M.TOE:{if(s>=20)return P.pale[Math.min(3,q+1)];if(s>=10)return P.pale[q];if(hash(x*5,y*3)>0.88)return P.irid[q];return((s|0)%2?P.pale:P.body)[q];}
       case M.EYE:return P.eye[q];case M.PUPIL:return INK;case M.LID:return P.body[q];
     }return INK;}
-  draw(fb0){
+  // ---- the UFO: tentacles dangling under a silver saucer, a ring of lights round its spinning rim, the cuttlefish in a glass dome ----
+  drawUfo(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v);
+    const[f0,f1]=W(0,0);this.frame={x:f0,y:f1,c:Math.cos(this.ang),s:Math.sin(this.ang)};
+    for(let j=0;j<5;j++){const o=(j-2)/2;let u=-4.2,v=o*2.6,a=Math.PI+o*0.35;for(let k=0;k<6;k++){a+=Math.sin(this.t*2.2+j*1.7+k*0.8)*0.22+(this.tCurl||0)*0.05*o;const nu=u+Math.cos(a)*1.25,nv=v+Math.sin(a)*1.25;
+        const[x0,y0]=W(u,v),[x1,y1]=W(nu,nv);fb0.cap(x0,y0,Math.max(0.56,(0.55-k*0.06)*sc),x1,y1,Math.max(0.56,(0.5-k*0.06)*sc),M.TOE,1,0,0,0.5);u=nu;v=nv;}}// thin tentacles dangling and trailing out behind it
+    const[c0,c1]=W(-0.8,0);fb.cap(c0,c1,6.0,c0,c1,6.0,M.BODY,2,0,0,0.3);// the saucer
+    for(let i=0;i<8;i++){const a=i/8*TAU+Math.PI/8,[lx,ly]=W(-0.8+Math.cos(a)*5.3,Math.sin(a)*5.3);fb.cap(lx,ly,0.85,lx,ly,0.85,M.F_GEM,3,0,0,0.9);}// the ring of lights
+    const[h0,h1]=W(-0.4,0);fb.cap(h0,h1,2.0,h0,h1,2.0,M.CLAW2,3,0,0,1.2);// the cuttlefish's head inside the dome
+    for(const sd of[-1,1]){const[e0,e1]=W(0.2,sd*1.15);if(this.eyesClosed||this.blink>0)fb.cap(e0,e1,0.7,e0,e1,0.7,M.LID,4,0,0,1.6);else{fb.cap(e0,e1,0.8,e0,e1,0.8,M.EYE,4,0,0,1.6);const[p0,p1]=W(0.45,sd*1.15);fb.cap(p0,p1,0.36,p0,p1,0.36,M.PUPIL,4,0,0,2.4);}}}
+  // the glass dome over it, the tractor beam, the warp streak and its sparkles
+  ufoExtras(fb){const sc=this.sc,[c0,c1]=this.W(-0.4,0),R=2.65*sc,G=hex('#7ae8f0'),H=hex('#ffffff');
+    for(let y=Math.floor(c1-R);y<=c1+R;y++)for(let x=Math.floor(c0-R);x<=c0+R;x++){const dx=x+.5-c0,dy=y+.5-c1,d=Math.hypot(dx,dy)/R;if(d>1)continue;
+      pmix(fb,x,y,G,d>0.82?0.55:0.22);const hl=Math.hypot(dx+R*0.38,dy+R*0.38)/R;if(hl<0.28)pmix(fb,x,y,H,0.75*(1-hl/0.28));}// tinted glass with a bright reflection
+    if(this.ft){const[s0,s1]=this.W(-0.8,0),tip=this.ftTip(),dx=tip.x-s0,dy=tip.y-s1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,B=hex('#7affc8'),t=this.t;// the tractor beam: a widening cone of light with bands running up it
+      for(let y=Math.floor(Math.min(s1,tip.y)-6);y<=Math.max(s1,tip.y)+6;y++)for(let x=Math.floor(Math.min(s0,tip.x)-6);x<=Math.max(s0,tip.x)+6;x++){const px=x+.5-s0,py=y+.5-s1,pr=px*ux+py*uy,pd=Math.abs(-px*uy+py*ux);if(pr<0||pr>L+2)continue;
+        const w=2.5+pr/L*4;if(pd>w)continue;const band=((pr*0.7+t*14)%2.2)<0.8;pmix(fb,x,y,B,(band?0.6:0.36)*(1-pd/w*0.45));}}
+    const Wp=this.warp;if(Wp){const k=1-Wp.t/0.45,[b0,b1]=this.W(-0.8,0),vx=this.vx,vy=this.vy,vl=Math.hypot(vx,vy)||1;for(let j=-3;j<=3;j++){const ox=-vy/vl*j*1.4,oy=vx/vl*j*1.4,L=(9+Math.abs(j)*-1)*k*1.6;
+        for(let t=0;t<L;t++)pmix(fb,b0+ox-vx/vl*t,b1+oy-vy/vl*t,hex('#c8f4ff'),k*0.7*(1-t/L));}}// a warp streak behind it
+    for(const p of this.fxp||[]){const k=1-p.t/p.life;pmix(fb,p.x,p.y,hex('#b8ffd8'),k);if(k>0.5){pmix(fb,p.x+1,p.y,hex('#4af0a0'),k*0.5);pmix(fb,p.x-1,p.y,hex('#4af0a0'),k*0.5);pmix(fb,p.x,p.y+1,hex('#4af0a0'),k*0.5);pmix(fb,p.x,p.y-1,hex('#4af0a0'),k*0.5);}}}
+  // ---- the ammonite: a big spiral shell behind, its head and arms reaching out of the opening; spooked, it pulls right in ----
+  drawAmmo(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v),hd=this.hide||0,out=1-hd;
+    const[f0,f1]=W(0,0);this.frame={x:f0,y:f1,c:Math.cos(this.ang),s:Math.sin(this.ang)};this.shR=6.6;
+    const hu=3.4-hd*1.8;// the head slides back into the shell's opening
+    if(out>0.05){for(const A of this.arms)if(!A.feed){const N=A.nodes,[ax,ay]=W(hu+1.0,A.off*0.9);let px=ax,py=ay;for(let k=1;k<N.length-1;k++){const qx=lerp(ax,N[k].x,out),qy=lerp(ay,N[k].y,out);fb0.cap(px,py,Math.max(0.56,(0.62-k*0.08)*sc),qx,qy,Math.max(0.56,(0.62-(k+1)*0.08)*sc),M.TOE,6,k,k+1,1.0);px=qx;py=qy;}}// arms reaching out of the shell
+      if(this.ft){const tip=this.ftTip();for(const sd of[-1,1]){const[rx,ry]=W(hu+1,sd*0.5);fb0.cap(rx,ry,0.35*sc,tip.x,tip.y,0.3*sc,M.TOE,3,10,10,1.5);}fb0.cap(tip.x,tip.y,0.75*sc,tip.x,tip.y,0.75*sc,M.TOE,3,20,20,1.6);}
+      else for(const A of this.arms)if(A.feed){const N=A.nodes,[ax,ay]=W(hu+1,A.off*1.2);fb0.cap(ax,ay,0.35*sc,lerp(ax,N[N.length-1].x,out),lerp(ay,N[N.length-1].y,out),0.45*sc,M.TOE,2,20,20,1.2);}
+      fb.cap(...W(hu,0),1.8*out+0.4,...W(hu+1.1,0),1.4*out+0.3,M.CLAW2,6,0,0,0.9);// its head
+      for(const sd of[-1,1]){const[e0,e1]=W(hu-0.1,sd*1.55);if(this.eyesClosed||this.blink>0||hd>0.4)fb.cap(e0,e1,0.9*out,e0,e1,0.9*out,M.LID,7,0,0,1.2);else fb.cap(e0,e1,1.0,e0,e1,1.0,M.EYE,7,0,0,1.2);}}
+    const A=4.9,k=Math.log(2)/TAU,P=[];for(let th=0;;th+=0.22){const rc=A*Math.exp(-k*th);if(rc<0.55)break;const a=th+(this.shRot||0);P.push([-2.4+Math.cos(a)*rc,Math.sin(a)*rc,rc*0.46,th]);}// a coiled tube spiralling inward from the opening
+    for(let i=P.length-2;i>=0;i--){const[u0,v0,r0,t0]=P[i+1],[u1,v1,r1,t1]=P[i];fb.cap(...W(u0,v0),r0,...W(u1,v1),r1,M.SHELLA,2+Math.floor(t1/TAU),t1,t0,0.5);}// outer whorls laid over the inner ones, so each coil is outlined
+    const[o0,o1]=W(P[0][0]+0.3,P[0][1]);this.lip={x:o0,y:o1,r:P[0][2]*0.92*sc};fb.cap(o0,o1,P[0][2]*0.92,o0,o1,P[0][2]*0.92,M.SHELLB,5,0,0,0.6);}// the pearly lip of the opening
+  ammoExtras(fb){if((this.hide||0)>0.4||this.eyesClosed||this.blink>0)return;const E=hex('#120806'),sc=this.sc,c=Math.cos(this.ang),s=Math.sin(this.ang),hu=3.4-(this.hide||0)*1.8;// W-shaped pupils, as ever
+    for(const sd of[-1,1]){const[e0,e1]=this.W(hu-0.1,sd*1.72),nx=-s*sd,ny=c*sd;for(const k of[-1,0,1]){const o=(k===0?0.15:0.5)*sc;pset(fb,e0+c*k*0.7*sc+nx*o,e1+s*k*0.7*sc+ny*o,E);}}}
+  // ---- the piñata: crepe flaps for fins, a crepe-fringed body, curly streamer arms, googly eyes ----
+  drawPinata(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v),fl=1+(this.display||0)*2;
+    const[f0,f1]=W(0,0);this.frame={x:f0,y:f1,c:Math.cos(this.ang),s:Math.sin(this.ang)};
+    const hw=u=>u<-1?lerp(2.0,3.3,(u+5.6)/4.6):lerp(3.3,2.8,(u+1)/3.8);
+    for(const sd of[-1,1])for(let i=0;i<10;i++){const u=-5.2+i*0.78,fa=Math.sin(this.finPh*fl+i*1.1+(sd>0?0.8:0))*0.35,[a0,a1]=W(u,sd*(hw(u)-0.3)),[b0,b1]=W(u-0.5+fa,sd*(hw(u)+1.9));fb.cap(a0,a1,0.55,b0,b1,0.45,M.LIMB,1,i,i,0.3);}// crepe flaps fluttering along its sides
+    const br=1+Math.sin(this.t*1.8)*0.02,[a0,a1]=W(-5.6,0),[b0,b1]=W(-1,0),[c0,c1]=W(2.2,0);fb.cap(a0,a1,2.1*br,b0,b1,3.4*br,M.BODY,2,0,0,0.4);fb.cap(b0,b1,3.4*br,c0,c1,2.5,M.BODY,2,0,0,0.5);
+    const[h0,h1]=W(3.6,0),[h2,h3]=W(4.9,0);fb.cap(h0,h1,1.9,h2,h3,1.5,M.CLAW2,2,0,0,0.9);
+    if(this.patchT>0){const[p0,p1]=W(-2,-1.4),[p2,p3]=W(0,1.4),[p4,p5]=W(0,-1.4),[p6,p7]=W(-2,1.4);fb.cap(p0,p1,0.55,p2,p3,0.55,M.F_EGG,4,0,0,1);fb.cap(p4,p5,0.55,p6,p7,0.55,M.F_EGG,4,0,0,1);}// a tape patch after it burst
+    for(const A of this.arms){const N=A.nodes,fd=A.feed;for(let k=0;k<N.length-1;k++){const p=N[k],q=N[k+1],dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,o0=Math.sin(k*2.1+this.t*4+A.ph)*0.5,o1=Math.sin((k+1)*2.1+this.t*4+A.ph)*0.5;// curly paper streamers
+        fb0.cap(p.x-dy/L*o0,p.y+dx/L*o0,Math.max(0.56,0.42*sc),q.x-dy/L*o1,q.y+dx/L*o1,Math.max(0.56,0.42*sc),M.TOE,3,fd?10:(A.off*3.5+3.5),fd?10:(A.off*3.5+3.5),1.2);}
+      if(fd){const t=N[N.length-1];fb0.cap(t.x,t.y,0.8*sc,t.x,t.y,0.8*sc,M.TOE,3,20,20,1.5);}}
+    for(const sd of[-1,1]){const[e0,e1]=W(3.6,sd*2.2);fb.cap(e0,e1,1.95,e0,e1,1.95,M.EYE,5,0,0,0);if(!(this.eyesClosed||this.blink>0)){const j=this.gog||{x:0,y:0},[q0,q1]=W(3.6+j.x*1.4,sd*2.2+j.y*1.4);fb.cap(q0,q1,0.55,q0,q1,0.55,M.PUPIL,5,0,0,3);}else fb.cap(e0,e1,1.5,e0,e1,1.5,M.LID,5,0,0,2.6);}}// big googly eyes
+  draw(fb0){if(this.fx==='ufo')return this.drawUfo(fb0);if(this.fx==='ammonite')return this.drawAmmo(fb0);if(this.fx==='pinata')return this.drawPinata(fb0);
     // arms and tentacles never go thinner than a pixel, or their tips blink in and out as they sway across pixel centres
     const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,m,...r)=>m===M.TOE?fb0.cap(ax,ay,Math.max(0.56,ar*sc),bx,by,Math.max(0.56,br*sc),m,...r):fb0.cap(ax,ay,ar*sc,bx,by,br*sc,m,...r)};
     // fin skirt: a thin rippling fringe all along both sides of the mantle
@@ -6446,10 +6640,14 @@ class Cuttle extends Kraken{
       else{for(let k=0;k<N.length-1;k++)seg(N,k,0.3,0.28,10,10,1.3);const t=N[N.length-1],u=N[N.length-2];fb.cap(u.x,u.y,0.5,t.x,t.y,0.6,M.TOE,3,20,20,1.4);}}
     for(const A of this.arms)if(!A.feed){const N=A.nodes;for(let k=0;k<N.length-1;k++)seg(N,k,0.5-k*0.07,0.5-(k+1)*0.07,k,k+1,1.2);}
   }
-  drawExtras(fb){const E=hex('#0a0806'),sc=this.sc;// goat-like W-shaped pupils on the outward-facing side eyes
+  drawExtras(fb){if(this.fx==='ufo')return this.ufoExtras(fb);if(this.fx==='ammonite')return this.ammoExtras(fb);if(this.fx==='pinata')return;const E=hex('#0a0806'),sc=this.sc;// goat-like W-shaped pupils on the outward-facing side eyes
     if(!(this.eyesClosed||this.blink>0))for(const sd of[-1,1]){const[e0,e1]=this.W(3.6,sd*2.95),c=Math.cos(this.ang),s=Math.sin(this.ang),nx=-s*sd,ny=c*sd;
       for(const k of[-1,0,1]){const o=(k===0?0.15:0.55)*sc;pset(fb,e0+c*k*0.75*sc+nx*o,e1+s*k*0.75*sc+ny*o,E);}}}
-  glow(){}
+  glow(fb,night){if(this.fx!=='ufo')return;const k=0.25+night*0.9,sc=this.sc,pool=(x,y,R,c,a)=>{for(let yy=Math.floor(y-R);yy<=y+R;yy++)for(let xx=Math.floor(x-R);xx<=x+R;xx++){const d=Math.hypot(xx+.5-x,yy+.5-y)/R;if(d<1){const f=(1-d)*(1-d)*a;padd(fb,xx,yy,(c&255)*f,(c>>8&255)*f,(c>>16&255)*f);}}};
+    const V=this.sw;for(let i=0;i<8;i++){const a=i/8*TAU+Math.PI/8,[lx,ly]=this.W(-0.8+Math.cos(a)*5.3,Math.sin(a)*5.3);const col=V.paint(M.F_GEM,2,-0.8+Math.cos(a)*5.3,Math.sin(a)*5.3,0,0,0,0,this,{kd:clamp(this.display*2,0,1),kh:clamp((this.hunt-0.1)/0.7,0,1),kc:this.camo});
+      if(((col&255)+(col>>8&255)+(col>>16&255))>300)pool(lx,ly,5,col,0.7*k);}// each lit lamp throws its own colour
+    if(night>0.3){const[c0,c1]=this.W(-0.8,0);pool(c0+2,c1+3,9*sc*0.6,hex('#6affc0'),0.22*night);}// a soft glow under the saucer
+    if(this.ft){const t=this.ftTip();pool(t.x,t.y,5,hex('#7affc8'),0.4*k);}}
   statusText(){switch(this.state){case 'idle':return this.camo>0.6?'is hovering, blending in with the sand':'is hovering and rippling its fins';case 'wander':return 'is gliding along on rippling fins';
     case 'hunt':return 'is flashing hypnotic stripes at its prey';case 'strike':return 'shoots out its feeding tentacles!';case 'flee':return 'inked and jetted backwards!';
     case 'petted':return 'is putting on a zebra-stripe display';}return Pet.prototype.statusText.call(this);}
@@ -8520,6 +8718,7 @@ function updateParts(w,dt){
       case 'dust':p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*5;p.vy*=1-dt*5;break;
       case 'spark':p.y-=9*dt;p.x+=Math.sin(p.life*9)*0.15;break;
       case 'note':p.y-=11*dt;p.x+=Math.sin(p.life*7)*0.3;break;
+      case 'burst':for(const q of p.pieces){q.x+=q.vx*dt;q.y+=q.vy*dt;const d=q.k?4:2.2;q.vx*=1-dt*d;q.vy=q.vy*(1-dt*d)+dt*(q.k?10:4);q.a+=q.va*dt*(q.k?0.3:1);}break;
       case 'ink':p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*1.5;p.vy*=1-dt*1.5;p.r+=dt*(p.life>1.5?5:1.2);break;
       case 'spark2':p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*4;p.vy*=1-dt*4;p.vy+=6*dt;break;
     }
@@ -10728,7 +10927,9 @@ function renderPlay(){
     else if(p.type==='dust'&&!p.c)pmix(fb,p.x,p.y,hex('#8a7058'),clamp(p.life/.4,0,1)*0.8);// sand puffs (p.c) are drawn under the critter in THEMES.drawUnder
     else if(p.type==='splash'){pmix(fb,p.x-1,p.y,drop,.6);pmix(fb,p.x+1,p.y,drop,.6);pmix(fb,p.x,p.y-1,drop,.6);}
     else if(p.type==='drop')pdark(fb,p.x+1,p.y+1,.8);
-    else if(p.type==='ink'){const a=clamp(p.life/p.max,0,1)*0.7,r=p.r,IK=hex('#140a1c');for(let yy=Math.floor(p.y-r);yy<=p.y+r;yy++)for(let xx=Math.floor(p.x-r);xx<=p.x+r;xx++){const d=Math.hypot(xx+.5-p.x,yy+.5-p.y)/r;if(d>=1)continue;const f=a*(1-d*d);if(f<0.08&&((xx+yy)&1))continue;pmix(fb,xx,yy,IK,f);}}}
+    else if(p.type==='decoy')drawInkDouble(fb,p,w.t);
+    else if(p.type==='burst')drawBurst(fb,p);
+    else if(p.type==='ink'){const a=clamp(p.life/p.max,0,1)*0.7,r=p.r,IK=p.col||hex('#140a1c');for(let yy=Math.floor(p.y-r);yy<=p.y+r;yy++)for(let xx=Math.floor(p.x-r);xx<=p.x+r;xx++){const d=Math.hypot(xx+.5-p.x,yy+.5-p.y)/r;if(d>=1)continue;const f=a*(1-d*d);if(f<0.08&&((xx+yy)&1))continue;pmix(fb,xx,yy,IK,f);}}}
   drawShrooms(fb,w);
   for(const c of w.coins)drawCoin(fb,c);
   for(const b of w.bubbles)pdark(fb,b.x+1,b.y+1,0.8);
