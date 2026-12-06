@@ -37,6 +37,7 @@ Skins are bought from the swatch row in the Critters menu. Each critter gets one
 - Small costume pieces are fine (a bow, a plume, a cape), and they may have a minor effect of their own: a cape flapping, a plume swaying, a candle flame glowing. Anything bigger, like smoke or steam puffs, belongs to Special.
 - **Costume pieces are the exception, not the default.** Most Vivids should be pattern and colour only. Add a piece only when the theme truly needs it, and never one that already exists as a hat or clothing item in the game (e.g. there's already a Chef hat).
 - **Never remove anything the critter already has.**
+- **The hermit crab's shell is the exception:** it is a borrowed house, not part of its body, so Vivids and Specials may reshape the shell (a can, a ball, a hat, a volcano). The crab itself keeps its shape; the shell keeps roughly its size and place and always has an opening the crab tucks into (the big claw still shuts it). Vivid shells still add no effects.
 
 ### Special
 - The only tier that adds new effects. One epic effect that suits the critter, for example the Amethyst golem's crystals or the Mochi bun's starch puff.
