@@ -4460,7 +4460,7 @@ const SWATCHES={
      if(m===M.BODY)return hash(x*5+2,y*3+1)>0.9?this.La[2]:this.Ba[q];// basalt with ember cracks
      if(m===M.CLAW||m===M.CLAW2)return this.Ob[q];if(m===M.LIMB)return s>3.1&&s<3.9?this.La[2]:this.Ba[Math.max(0,q-1)];if(m===M.TOE)return this.La[Math.max(1,q)];if(m===M.PUPIL)return this.La[3];}},
   // ---- mythic ----
-  {id:'pirate',name:'Pirate ship',tier:'mythic',fx:'pirate',oars:1,hook:1,dot:['#8a5a2a','#d42a2a'],outline:'#1a0e06',
+  {id:'pirate',name:'Pirate ship',tier:'mythic',fx:'pirate',oars:1,hook:1,hatch:1,dot:['#8a5a2a','#d42a2a'],outline:'#1a0e06',
    // the crab is a pirate captain (red bandana, eyepatch, a gold hook for its small claw) standing in the bow hatch of its own little galleon, rowing it along with four oars.
    // Planked deck with a gold rail, cannons run out, two masts with storybook sails, a jolly roger, a stern lantern. Spooked, it fires a broadside and dives below deck
    Wd:ramp('#3a200e','#5e3618','#8a5a2a','#b08048'),Dk:ramp('#6a4a2a','#9a7244','#c49a62','#e0c08a'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Rd:ramp('#6a0a12','#a8141e','#d42a2a','#ff7a6a'),
@@ -4482,11 +4482,12 @@ const SWATCHES={
      {let px=tp[0],py=tp[1],a=Math.atan2(-sn,-c)+Math.sin(t*6)*0.25*(1-fill*0.6);for(let k=0;k<3;k++){a+=Math.sin(t*7+k*1.3)*0.3;const qx=px+Math.cos(a)*1.7*sc,qy=py+Math.sin(a)*0.6*sc-0.3*sc;fb.cap(px,py,0.9*sc,qx,qy,0.85*sc,M.F_LEAF,8,k,k,0.5);px=qx;py=qy;}}// the jolly roger
      {const[l0,l1]=W(-10.9,0.3);this.lant={x:l0,y:l1-2.4*sc};fb.cap(l0,l1-1*sc,0.3*sc,l0,l1-2*sc,0.3*sc,M.LOG,5,0,0,0.6);fb.cap(l0,l1-2.4*sc,0.65*sc,l0,l1-2.4*sc,0.65*sc,M.STAR,6,0,0,1);}// the stern lantern
      if(tk<0.35){const el=1-tk/0.35;// the captain's bandana and eyepatch
-       const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,5,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,5,0,0,1.2);}
-       const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,6,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,6,0,0,1.5);}},// the patch and its strap
+       const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,13,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,13,0,0,1.2);}
+       const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,14,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,14,0,0,1.5);}},// the patch and its strap
    paint(m,q,s,l,x,y,f){
      if(m===M.SHELLA){const d=f.mouthAt(x,y);if(d<1)return d>0.75?this.Gd[q]:mixc(this.Wd[0],hex('#080402'),0.5);// the bow hatch, gold-edged
        const al=Math.abs(l);if(al>0.84)return al>0.93?this.Gd[q]:this.Wd[Math.max(0,q-1)];const pl=Math.floor((l+1)*5),seam=((s*1.3+pl*0.37)%1)<0.06;return seam?this.Wd[1]:this.Dk[(pl&1)?q:Math.max(0,q-1)];}
+     if(m===M.SHELLB)return((Math.floor((x+y)/2))&1)?this.Wd[q]:this.Wd[Math.max(0,q-1)];// the hatch cover, shut
      if(m===M.LOG)return this.Wd[q];if(m===M.F_MEAL)return this.Wd[Math.max(0,q-1)];if(m===M.F_GEM)return this.Ir[q];if(m===M.STAR)return this.Gd[q];if(m===M.LID)return hex('#141420');
      if(m===M.F_EGG)return((x+y*2)%4===0&&q>0)?hex('#fff4ec'):this.Rd[q];// a red bandana with white dots
      if(m===M.F_PETAL){const C=f.sailC,sc=f.sc;if(C){const dx=(x+.5-C.x)/sc,dy=(y+.5-C.y)/sc;// a dark sail with a big white skull and crossbones
@@ -5012,7 +5013,12 @@ class Crab extends Pet{
   get fx(){return this.sw&&this.sw.fx;}
   crater(){const sc=this.sc,C=this.crC;return C?{x:C.x,y:C.y}:{x:this.x,y:this.y};}
   // where its borrowed house opens: shells paint a dark mouth with a rim there, so the crab's back half disappears inside
-  setMouth(u,v,r){const[x,y]=this.W(u,v);this.mo={x,y,r:r*this.sc};}
+  setMouth(u,v,r){if(this.tuck<0.5){this.mo=null;return;}const[x,y]=this.W(u,v);this.mo={x,y,r:r*this.sc};}
+  // tucked in: its doorway, shut by its big claw (or a ship's hatch cover), all on the front of the house
+  drawDoor(fb,W,sc){const D=this.mo;if(!D)return;const a=this.ang+Math.PI/2,px=Math.cos(a),py=Math.sin(a),fx=Math.cos(this.ang),fy=Math.sin(this.ang),R=D.r;
+    if(this.sw.hatch){fb.box(D.x,D.y,R*0.72,R*0.72,this.ang,M.SHELLB,10,0,1,0.6,0.8);return;}
+    fb.cap(D.x-px*R*0.55,D.y-py*R*0.55,R*0.42,D.x+px*R*0.05,D.y+py*R*0.05,R*0.4,M.CLAW,10,0,0,0.6);// the claw's palm across the doorway
+    for(const f of[-1,1])fb.cap(D.x+px*R*0.05+fx*f*R*0.13,D.y+py*R*0.05+fy*f*R*0.13,R*0.26,D.x+px*R*0.6+fx*f*R*0.06,D.y+py*R*0.6+fy*f*R*0.06,R*0.14,M.CLAW,10,0,0,0.8);}// its two fingers pinched shut
   mouthAt(x,y){const M=this.mo;return M?Math.hypot(x+.5-M.x,y+.5-M.y)/M.r:9;}
   skinUpd(dt){const fx=this.fx;
     if(fx==='pirate')this.pirateUpd(dt);
@@ -5099,20 +5105,23 @@ class Crab extends Pet{
     const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)};
     const tk=this.tuck,bx=-tk*3.2,W=(a,b)=>this.W(a,b),door=clamp((tk-0.3)/0.5,0,1);this.bx=bx;
     const c=Math.cos(this.ang),s=Math.sin(this.ang);
+    // a skin's borrowed house: while out, the whole crab sits on top of it; once tucked in, the crab is gone and the house shows its door shut
+    const HV=this.sw,house=!!(HV&&HV.shell),hid=house&&tk>=0.5,lift=house&&!hid?8:0,fbL=lift?{cap:(ax,ay,ar,bx,by,br,m,cl,...r)=>fb.cap(ax,ay,ar,bx,by,br,m,cl+lift,...r)}:fb;
     // walking legs: knees always forward so the four legs read as a tidy fan (a ship rows with oars instead)
-    const SW=this.sw;if(!(SW&&SW.oars))for(const L of this.legs){
+    const SW=this.sw;if(!(SW&&SW.oars)&&!hid)for(const L of this.legs){
       const oy=-this.h;
       const[kx,ky,ex,ey]=ik2(L.ax,L.ay+oy,L.fx,L.fy-L.lift*1.0+oy,3.6*sc,4.4*sc,-L.side);
       fb.cap(L.ax,L.ay+oy,.95,kx,ky,.8,M.LIMB,1,0,3.6);fb.cap(kx,ky,.75,ex,ey,.45,M.LIMB,1,3.6,8);
       const tdx=ex-kx,tdy=ey-ky,tl=Math.hypot(tdx,tdy)||1;fb.cap(ex-tdx/tl*1.2*sc,ey-tdy/tl*1.2*sc,.5,ex,ey,.35,M.TOE,1,0,0,1);
     }
+    if(!hid){
     // carapace + head
-    let[a1,b1]=W(bx-1.0,0),[a2,b2]=W(bx+2.4,0);fb.cap(a1,b1,2.3,a2,b2,1.8,M.BODY,2);
-    [a1,b1]=W(bx+3.6,0);fb.cap(a1,b1,1.3,a1,b1,1.3,M.BODY,2);
+    let[a1,b1]=W(bx-1.0,0),[a2,b2]=W(bx+2.4,0);fbL.cap(a1,b1,2.3,a2,b2,1.8,M.BODY,2);
+    [a1,b1]=W(bx+3.6,0);fbL.cap(a1,b1,1.3,a1,b1,1.3,M.BODY,2);
     // eye stalks
     if(tk<0.35){const el=1-tk/0.35;
       for(const sd of[-1,1]){const[e0x,e0y]=W(bx+3.2,sd*0.8),[e1x,e1y]=W(bx+3.2+1.7*el,sd*(0.8+0.8*el));
-        fb.cap(e0x,e0y,.45,e1x,e1y,.45,M.BODY,4);fb.cap(e1x,e1y,.8,e1x,e1y,.8,M.PUPIL,4,0,0,1);}}
+        fbL.cap(e0x,e0y,.45,e1x,e1y,.45,M.BODY,4);fbL.cap(e1x,e1y,.8,e1x,e1y,.8,M.PUPIL,4,0,0,1);}}
     // pincers held forward; big one on the left folds across the shell mouth as a door when hiding
     const m=this.mouthScreen();
     for(const sd of[-1,1]){const big=sd<0;
@@ -5125,18 +5134,19 @@ class Crab extends Pet{
         if(this.state==='chew'){const k=Math.sin(Math.PI*(this.chewPh%1));base=[lerp(base[0],m.x-c*1.5*sc,k*0.8),lerp(base[1],m.y-s*1.5*sc,k*0.8)];dir+=k*0.6;}}
       const al=Math.hypot(base[0]-shx,base[1]-shy)/sc;
       const[ex,ey,bx2,by2]=ik2(shx,shy,base[0],base[1],Math.max(1.2,al*0.6)*sc,Math.max(1.2,al*0.6)*sc,sd);
-      fb.cap(shx,shy,.8,ex,ey,.8,M.CLAW,cls,0,0,0.6);fb.cap(ex,ey,.8,bx2,by2,.9,M.CLAW,cls,0,0,0.6);
+      fbL.cap(shx,shy,.8,ex,ey,.8,M.CLAW,cls,0,0,0.6);fbL.cap(ex,ey,.8,bx2,by2,.9,M.CLAW,cls,0,0,0.6);
       const pl=(big?2.6:1.8),pr=big?2.0:1.3,dx=Math.cos(dir),dy=Math.sin(dir),tx=bx2+dx*pl*sc,ty=by2+dy*pl*sc;
-      if(!big&&SW&&SW.hook){fb.cap(bx2,by2,0.75,tx,ty,0.55,M.STAR,cls,0,0,1.2);const nx=-dy,ny=dx;let px=tx,py=ty;for(let k=1;k<=5;k++){const a=k/5*Math.PI*1.15,hx=tx+(dx*Math.sin(a)*1.0+nx*(1-Math.cos(a))*0.9)*sc,hy=ty+(dy*Math.sin(a)*1.0+ny*(1-Math.cos(a))*0.9)*sc;fb.cap(px,py,0.4,hx,hy,0.36-k*0.03,M.STAR,cls,0,0,1.3);px=hx;py=hy;}continue;}// a gold hook for a hand
-      fb.cap(bx2,by2,pr*0.85,tx,ty,pr,M.CLAW,cls,0,0,1.2);
+      if(!big&&SW&&SW.hook){fbL.cap(bx2,by2,0.75,tx,ty,0.55,M.STAR,cls,0,0,1.2);const nx=-dy,ny=dx;let px=tx,py=ty;for(let k=1;k<=5;k++){const a=k/5*Math.PI*1.15,hx=tx+(dx*Math.sin(a)*1.0+nx*(1-Math.cos(a))*0.9)*sc,hy=ty+(dy*Math.sin(a)*1.0+ny*(1-Math.cos(a))*0.9)*sc;fbL.cap(px,py,0.4,hx,hy,0.36-k*0.03,M.STAR,cls,0,0,1.3);px=hx;py=hy;}continue;}// a gold hook for a hand
+      fbL.cap(bx2,by2,pr*0.85,tx,ty,pr,M.CLAW,cls,0,0,1.2);
       const fl=(big?2.5:1.7)*sc,open=this.state==='chew'?0.35+0.35*Math.abs(Math.cos(Math.PI*(this.chewPh%1))):(this.reach>0&&this.reach<1?0.8:0.42+0.08*Math.sin(this.t*1.7+sd));
       const shut=big&&door>0.5,op=shut?0.08:open,fl2=shut?fl*0.7:fl;
       for(const f of[-1,1]){const fa=dir+f*op*0.5,fx=tx+Math.cos(fa)*fl2,fy=ty+Math.sin(fa)*fl2;
-        fb.cap(tx+Math.cos(fa)*pr*0.3*sc,ty+Math.sin(fa)*pr*0.3*sc,pr*0.42,fx,fy,.32,M.CLAW,cls,0,0,1.4);
-        if(!shut)fb.cap(fx-Math.cos(fa)*0.9*sc,fy-Math.sin(fa)*0.9*sc,.36,fx,fy,.3,M.TOE,cls,0,0,1.8);}
+        fbL.cap(tx+Math.cos(fa)*pr*0.3*sc,ty+Math.sin(fa)*pr*0.3*sc,pr*0.42,fx,fy,.32,M.CLAW,cls,0,0,1.4);
+        if(!shut)fbL.cap(fx-Math.cos(fa)*0.9*sc,fy-Math.sin(fa)*0.9*sc,.36,fx,fy,.3,M.TOE,cls,0,0,1.8);}
+    }
     }
     // shell: a curved cone, mouth at the front, spire trailing back, banded along its length
-    const V=this.sw;if(V&&V.shell){V.shell.call(this,fb0,W,sc);return;}// a skin's own borrowed house
+    if(house){this.mo=null;HV.shell.call(this,fb0,W,sc);if(hid)this.drawDoor(fb0,W,sc);return;}// a skin's own borrowed house
     const[A0,A1]=W(-4.4,0),[M0,M1]=W(-8.4,0.4),[T0,T1]=W(-12.0,1.3);
     fb.cap(A0,A1,4.4,M0,M1,3.2,M.SHELLA,3,0,4);fb.cap(M0,M1,3.2,T0,T1,1.1,M.SHELLA,3,4,8);
   }
