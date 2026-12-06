@@ -4460,40 +4460,45 @@ const SWATCHES={
      if(m===M.BODY)return hash(x*5+2,y*3+1)>0.9?this.La[2]:this.Ba[q];// basalt with ember cracks
      if(m===M.CLAW||m===M.CLAW2)return this.Ob[q];if(m===M.LIMB)return s>3.1&&s<3.9?this.La[2]:this.Ba[Math.max(0,q-1)];if(m===M.TOE)return this.La[Math.max(1,q)];if(m===M.PUPIL)return this.La[3];}},
   // ---- mythic ----
-  {id:'pirate',name:'Pirate ship',tier:'mythic',fx:'pirate',oars:1,hook:1,hatch:1,dot:['#8a5a2a','#d42a2a'],outline:'#1a0e06',
-   // the crab is a pirate captain (red bandana, eyepatch, a gold hook for its small claw) standing in the bow hatch of its own little galleon, rowing it along with four oars.
-   // Planked deck with a gold rail, cannons run out, two masts with storybook sails, a jolly roger, a stern lantern. Spooked, it fires a broadside and dives below deck
-   Wd:ramp('#3a200e','#5e3618','#8a5a2a','#b08048'),Dk:ramp('#6a4a2a','#9a7244','#c49a62','#e0c08a'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Rd:ramp('#6a0a12','#a8141e','#d42a2a','#ff7a6a'),
-   Cv:ramp('#9a8a6a','#cdbd98','#f2e6c8','#fffaec'),Bn:ramp('#a8a4a0','#d8d4cc','#f4f0e8','#ffffff'),Ir:ramp('#16161c','#262630','#3a3a46','#5a5a68'),Fl:ramp('#14141e','#1e1e2a','#2c2c3a','#40404e'),
-   shell(fb,W,sc){const t=this.t,tk=this.tuck,roll=Math.sin(t*5.5)*0.9*tk+Math.sin(t*1.3)*0.15,fill=this.sailF||0,c=Math.cos(this.ang),sn=Math.sin(this.ang),bx=this.bx||0;
-     const H=[[-0.2,0,1.2,0],[-1.6,0,2.7,1.6],[-4.0,0.1,3.6,4.4],[-7.2,0.2,3.6,8.2],[-10.2,0.3,3.0,11.6]];
-     for(let i=0;i<H.length-1;i++){const[u0,v0,r0]=H[i],[u1,v1,r1]=H[i+1],[a0,a1]=W(u0,v0),[b0,b1]=W(u1,v1);fb.cap(a0,a1+2.0*sc,r0*0.92*sc,b0,b1+2.0*sc,r1*0.92*sc,M.F_MEAL,3,0,0,0);}// the dark hull side below the deck
-     const ow=this.rowPh||0,mv=Math.min(1,this.speed/10)*(1-tk);
-     for(const sd of[-1,1])for(const[u,ph]of[[-3.8,0],[-6.8,0.6]]){const a=Math.sin(ow+ph)*0.55*mv,lift=Math.max(0,Math.cos(ow+ph))*mv,L=5.4*(1-tk*0.6),[p0,p1]=W(u,sd*3.1),dx=c*(-Math.sin(a))+(-sn)*sd*Math.cos(a),dy=sn*(-Math.sin(a))+c*sd*Math.cos(a);// four oars sweeping as it rows
-       const ex=p0+dx*L*sc,ey=p1+dy*L*sc+1.2*sc-lift*1.6*sc;fb.cap(p0,p1+1.2*sc,0.32*sc,ex,ey,0.32*sc,M.LOG,2,0,0,0.4);fb.cap(ex-dx*1.4*sc,ey-dy*1.4*sc,0.55*sc,ex+dx*0.3*sc,ey+dy*0.3*sc,0.7*sc,M.F_MEAL,2,0,0,0.5);}
-     for(let i=0;i<H.length-1;i++){const[u0,v0,r0,s0]=H[i],[u1,v1,r1,s1]=H[i+1],[a0,a1]=W(u0,v0),[b0,b1]=W(u1,v1);fb.cap(a0,a1,r0*sc,b0,b1,r1*sc,M.SHELLA,3,s0,s1,0.3);}// the planked deck, bow to stern
-     this.setMouth(-1.0,0,2.3);// the bow hatch the captain stands in
-     for(const sd of[-1,1])for(const u of[-4.4,-6.4,-8.4]){const[c0,c1]=W(u,sd*3.5),[d0,d1]=W(u,sd*4.6);fb.cap(c0,c1+1.0*sc,0.55*sc,d0,d1+1.0*sc,0.45*sc,M.F_GEM,4,0,0,0.6);}// cannons run out
-     const mast=(u,hw,Ht,big)=>{const[b0,b1]=W(u,0),sw=roll*1.2,top=[b0+sw,b1-Ht*sc];fb.cap(b0,b1,0.5*sc,top[0],top[1],0.38*sc,M.LOG,5,0,0,0.6);
-       const rows=big?5:4,bil=(0.5+fill*1.8)*sc;if(big)this.sailC={x:b0+sw*0.6+c*bil*0.9,y:b1-Ht*0.62*sc+sn*bil*0.9};for(let r=0;r<rows;r++){const h=(Ht*0.34+r*(Ht*0.56/(rows-1)))*sc,k=1-Math.abs(r-(rows-1)/2)/((rows-1)/2)*0.35,cx=b0+sw*(h/(Ht*sc))+c*bil*k,cy=b1-h+sn*bil*k,st=r;
-         fb.cap(cx-hw*sc*k,cy,1.1*sc,cx+hw*sc*k,cy,1.1*sc,M.F_PETAL,6,st,st,0.6+r*0.05);}
-       const yt=b1-Ht*0.96*sc;fb.cap(b0+sw-(hw+0.6)*sc,yt,0.3*sc,b0+sw+(hw+0.6)*sc,yt,0.3*sc,M.LOG,7,0,0,0.8);return top;};
-     mast(-6.2,3.6,10.5,1);{const[m0,m1]=W(-9.4,0);fb.cap(m0,m1,0.4*sc,m0+roll*1.2,m1-7*sc,0.3*sc,M.LOG,5,0,0,0.6);}const tp=(()=>{const[m0,m1]=W(-9.4,0);return[m0+roll*1.2,m1-7*sc];})();// one big sail; a flagpole aft
-     {let px=tp[0],py=tp[1],a=Math.atan2(-sn,-c)+Math.sin(t*6)*0.25*(1-fill*0.6);for(let k=0;k<3;k++){a+=Math.sin(t*7+k*1.3)*0.3;const qx=px+Math.cos(a)*1.7*sc,qy=py+Math.sin(a)*0.6*sc-0.3*sc;fb.cap(px,py,0.9*sc,qx,qy,0.85*sc,M.F_LEAF,8,k,k,0.5);px=qx;py=qy;}}// the jolly roger
-     {const[l0,l1]=W(-10.9,0.3);this.lant={x:l0,y:l1-2.4*sc};fb.cap(l0,l1-1*sc,0.3*sc,l0,l1-2*sc,0.3*sc,M.LOG,5,0,0,0.6);fb.cap(l0,l1-2.4*sc,0.65*sc,l0,l1-2.4*sc,0.65*sc,M.STAR,6,0,0,1);}// the stern lantern
-     if(tk<0.35){const el=1-tk/0.35;// the captain's bandana and eyepatch
-       const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,13,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,13,0,0,1.2);}
-       const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,14,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,14,0,0,1.5);}},// the patch and its strap
-   paint(m,q,s,l,x,y,f){
-     if(m===M.SHELLA){const d=f.mouthAt(x,y);if(d<1)return d>0.75?this.Gd[q]:mixc(this.Wd[0],hex('#080402'),0.5);// the bow hatch, gold-edged
-       const al=Math.abs(l);if(al>0.84)return al>0.93?this.Gd[q]:this.Wd[Math.max(0,q-1)];const pl=Math.floor((l+1)*5),seam=((s*1.3+pl*0.37)%1)<0.06;return seam?this.Wd[1]:this.Dk[(pl&1)?q:Math.max(0,q-1)];}
-     if(m===M.SHELLB)return((Math.floor((x+y)/2))&1)?this.Wd[q]:this.Wd[Math.max(0,q-1)];// the hatch cover, shut
-     if(m===M.LOG)return this.Wd[q];if(m===M.F_MEAL)return this.Wd[Math.max(0,q-1)];if(m===M.F_GEM)return this.Ir[q];if(m===M.STAR)return this.Gd[q];if(m===M.LID)return hex('#141420');
-     if(m===M.F_EGG)return((x+y*2)%4===0&&q>0)?hex('#fff4ec'):this.Rd[q];// a red bandana with white dots
-     if(m===M.F_PETAL){const C=f.sailC,sc=f.sc;if(C){const dx=(x+.5-C.x)/sc,dy=(y+.5-C.y)/sc;// a dark sail with a big white skull and crossbones
-         const sk=(dx/1.25)**2+((dy+0.5)/1.1)**2<1,eye=Math.hypot(Math.abs(dx)-0.48,dy+0.55)<0.36,bone=Math.abs(dx)<2.1&&(Math.abs(dy-0.95-dx*0.42)<0.26||Math.abs(dy-0.95+dx*0.42)<0.26);
-         if((sk&&!eye)||bone)return this.Bn[Math.max(1,q)];}return this.Fl[clamp(q+((s|0)%2?0:-1),0,3)];}
-     if(m===M.F_LEAF)return s===1&&q>1?hex('#f2f2ee'):this.Fl[q];}}],
+  {id:'pirate',name:'Pirate ship',tier:'mythic',fx:'pirate',oars:1,hook:1,hatch:1,dot:['#6a3a1a','#f2e6c8'],outline:'#1a0e06',
+   // the crab is a pirate captain (red bandana, eyepatch, a gold hook) at the bow of its own storybook galleon, drawn side-on and turned to face the way it is going:
+   // a curved hull with a tall stern castle and lit stern windows, a gold rail, a row of gunports, a red wale, planked sides, a bowsprit and jib,
+   // three masts with billowing course sails and topsails on yards, a crow's nest, a jolly roger and pennants, rigging, a stern lantern.
+   // Spooked: a broadside from its gunports, and it dives below and shuts the hatch
+   Wd:ramp('#2e1a0c','#4a2a14','#6e4220','#94602e'),Dk:ramp('#5a3a1e','#7e5430','#a87446','#cc9a64'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Rd:ramp('#5a0a10','#8a141c','#c02428','#e85a50'),
+   Cv:ramp('#a8987a','#d4c6a4','#f2e8cc','#fffbee'),Ir:ramp('#121218','#1e1e26','#2e2e38','#4a4a56'),Fl:ramp('#121218','#1c1c26','#2a2a36','#3e3e4a'),
+   shell(fb,W,sc){const t=this.t,tk=this.tuck,fill=this.sailF||0,f=Math.cos(this.ang)>=0?1:-1,k=sc*0.8,[ox,oy0]=W(-0.6,0),oy=oy0+1.6*sc,
+       rr=(Math.sin(t*5.5)*0.09*tk+Math.sin(t*1.3)*0.02),cr=Math.cos(rr),sr=Math.sin(rr),S=(X,Y)=>{const a=X*f,b=Y-4;return[ox+(a*cr-b*sr)*k,oy+(a*sr+b*cr+4)*k];};// ship space: X toward the bow, Y down; rocking about the keel
+     this.ship={ox,oy,f,k,rr};const poly=(pts,m,cl,bias=0,bev=1.2)=>{const Q=pts.map(([X,Y])=>S(X,Y)),[a0,a1]=S(-16,0),[b0,b1]=S(5,0);fb.poly(Q,m,cl,a0,a1,b0,b1,bias,bev);},
+       cap=(X0,Y0,r0,X1,Y1,r1,m,cl,b=0.5)=>{const[a0,a1]=S(X0,Y0),[b0,b1]=S(X1,Y1);fb.cap(a0,a1,r0*k,b0,b1,r1*k,m,cl,0,0,b);};
+     poly([[3.5,-1.0],[4.6,0.6],[3.6,3.0],[1.2,5.0],[-4,6.0],[-10,5.8],[-14.2,4.4],[-15.6,1.2],[-16.2,-4.4],[-10.4,-4.4],[-10.4,-0.2],[-2,0.2]],M.SHELLA,3,0.4,1.4);// the hull and stern castle
+     cap(3.4,-1.2,0.45,10,-4.6,0.28,M.LOG,3);// the bowsprit
+     const bil=(0.5+fill*1.6),sail=(X,y0,y1,w,cl)=>{const b=bil*(y1-y0)/6;poly([[X-w,y0],[X+w,y0],[X+w+b*0.6,(y0+y1)/2],[X+w+b*0.3,y1],[X+b*0.5,y1+0.6+b*0.15],[X-w+b*0.3,y1],[X-w+b*0.6,(y0+y1)/2]],M.F_PETAL,cl,0.4,1.6);cap(X-w-0.5,y0,0.28,X+w+0.5,y0,0.28,M.LOG,cl+1,0.8);};// a billowing square sail on its yard
+     const masts=[[0.6,-18,[[-15.5,-11,2.6],[-10,-5.5,3.4]]],[-5.0,-22,[[-19,-14,3.2],[-12.5,-6,4.2]]],[-11.6,-17,[[-15,-12,2.0],[-10.8,-7,2.8]]]];
+     for(const[X,top,sl]of masts){cap(X,X===-11.6?-4.4:0,0.42,X,top,0.3,M.LOG,4);for(const[y0,y1,w]of sl)sail(X,y0,y1,w,5);}// three masts, each with a course sail and a topsail
+     poly([[0.9,-16],[9.6,-4.8],[3.0,-4.2]],M.F_PETAL,5,0.3,1.2);// the jib out to the bowsprit
+     cap(-6.6,-19.8,0.4,-3.4,-19.8,0.4,M.LOG,6,0.9);// the crow's nest
+     {const ph=t*6,P=[];for(let i=0;i<=4;i++){const X=-5-i*1.2,w=Math.sin(ph+i*0.9)*0.5*(i/4);P.push([X,-24.6+w]);}const B=P.slice().reverse().map(([X,Y])=>[X,Y+2.8]);poly(P.concat(B),M.F_LEAF,7,0.3,0.8);this.flagC=S(-7.2,-23.2);}// the jolly roger at the main top
+     for(const[X,top]of[[0.6,-18],[-11.6,-17]]){let px=X,py=top;for(let i=0;i<3;i++){const nx=px-1.1,ny=py+Math.sin(t*7+i+X)*0.35;cap(px,py,0.32-i*0.07,nx,ny,0.26-i*0.07,M.F_SEED,7,0.6);px=nx;py=ny;}}// red pennants
+     {const[l0,l1]=S(-16.6,-5.4);this.lant={x:l0,y:l1};cap(-16.6,-5.4,0.7,-16.6,-5.4,0.7,M.STAR,6,1);}// the stern lantern
+     const rg=this.rig=[];const L=(X0,Y0,X1,Y1)=>{const[a0,a1]=S(X0,Y0),[b0,b1]=S(X1,Y1);rg.push([a0,a1,b0,b1]);};
+     L(0.6,-18,10,-4.6);L(-11.6,-17,-16.4,-4.4);// the forestay out to the bowsprit and the backstay to the stern
+     {const[h0,h1]=S(1.6,-1.6);this.mo=tk>=0.5?{x:h0,y:h1,r:1.4*k}:null;}// the bow hatch it dives into
+     if(tk<0.35){const el=1-tk/0.35,bx=this.bx||0;const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,13,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,13,0,0,1.2);}
+       const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,14,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,14,0,0,1.5);}},// the captain's bandana and eyepatch
+   paint(m,q,s,l,x,y,f){const T=f.ship;
+     if(m===M.SHELLA&&T){const a=(x+.5-T.ox)/T.k,b=(y+.5-T.oy)/T.k+4,X=(a*Math.cos(T.rr)+b*Math.sin(T.rr))*T.f,Y=(-a*Math.sin(T.rr)+b*Math.cos(T.rr))-4;// back into ship space
+       const deck=X>-10.4?lerp(-0.2,-1.0,clamp((X+2)/5.5,0,1))*(X>-2?1:0)+(X<=-2?lerp(-0.2,0.2,(X+10.4)/8.4):0):-4.4;
+       if(Y<deck+0.75)return this.Gd[Math.min(3,q+1)];// the gold-capped rail
+       if(X<-10.4){if(Y>-3.2&&Y<-1.8&&((X+16)%1.5)<0.95&&X>-15.4)return this.Gd[3];if(Math.abs(Y+0.9)<0.3)return this.Gd[1];}// lit stern windows and a trim line on the castle
+       if(Y>1.2&&Y<2.5&&X>-9.5&&X<2.4){const pp=((X+20)%2.6);if(pp<1.3)return pp<0.25||pp>1.05||Y<1.45||Y>2.25?this.Gd[1]:this.Ir[0];}// a row of gunports, brass-rimmed
+       if(Y>2.9&&Y<3.8)return Y<3.1?this.Gd[1]:this.Rd[q];// a red wale with a gold edge
+       return((Y+30)%0.95)<0.22?this.Wd[0]:(Y>4.6?this.Wd[Math.max(0,q-1)]:this.Wd[q]);}// planked sides, darker toward the keel
+     if(m===M.F_PETAL)return this.Cv[Math.max(1,q)];// cream canvas, shaded by its billow
+     if(m===M.F_LEAF){const C=f.flagC;if(C){const dx=(x+.5-C[0])/T.k*T.f,dy=(y+.5-C[1])/T.k;if((dx*dx/1.0+((dy+0.2)**2)/0.8<0.55&&!(Math.hypot(Math.abs(dx)-0.35,dy+0.25)<0.22))||(Math.abs(dy-0.6-dx*0.5)<0.18||Math.abs(dy-0.6+dx*0.5)<0.18)&&Math.abs(dx)<1)return hex('#f2f2ee');}return this.Fl[q];}// the jolly roger's skull and crossbones
+     if(m===M.SHELLB)return((x+y)&1)?this.Wd[1]:this.Wd[3];if(m===M.F_SEED)return this.Rd[Math.max(1,q)];
+     if(m===M.LOG)return this.Wd[Math.min(3,q+1)];if(m===M.F_GEM)return this.Ir[q];if(m===M.STAR)return this.Gd[q];if(m===M.LID)return hex('#141420');
+     if(m===M.F_EGG)return((x+y*2)%4===0&&q>0)?hex('#fff4ec'):this.Rd[Math.min(3,q+1)];}}],
 
  millipede:[
   {id:'bumblebee',name:'Bumblebee',price:40,dot:['#141210','#f0c818'],pal:{milli:{band:ramp('#6a5004','#b48c0a','#f0c818','#ffe878'),leg:ramp('#6a5a2a','#a08a44','#d0b866','#f0dc94')}}},
@@ -5028,16 +5033,17 @@ class Crab extends Pet{
       const L=this.lava||[];for(const b of L){b.t+=dt;if(b.h>0||b.vh>0){b.vh-=150*dt;b.h=Math.max(0,b.h+b.vh*dt);b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.h<=0){b.vh=0;if(!b.land){b.land=1;if(!this.preview&&!this.sizzled){this.sizzled=1;SFX.play('lavaSizzle');}}}}}// lava blobs arc out, land and cool
       this.lava=L.filter(b=>b.t<4.2);}}
   // the pirate ship: sails fill as it moves (snapping full), a bell when it sets off, timbers creaking as it rocks, a wake on water, cannon smoke
-  pirateUpd(dt){this.rowPh=(this.rowPh||0)+dt*(2+this.speed*0.4);const bs=this.bs;if(bs){bs.t+=dt;while(bs.n<3&&bs.t>=bs.n*0.16){this.fireGun(bs.side,[-4.4,-6.4,-8.4][bs.n]);bs.n++;}if(bs.t>0.6)this.bs=null;}// a broadside, gun by gun
+  pirateUpd(dt){this.rowPh=(this.rowPh||0)+dt*(2+this.speed*0.4);const bs=this.bs;if(bs){bs.t+=dt;while(bs.n<3&&bs.t>=bs.n*0.16){this.fireGun(bs.side,bs.n);bs.n++;}if(bs.t>0.6)this.bs=null;}// a broadside, gun by gun
     const mv=this.speed>4&&this.tuck<0.3,want=mv?Math.min(1,this.speed/16):0,was=this.sailF||0;this.sailF=was+(want-was)*Math.min(1,dt*3);
     if(!this.preview){if(want>0.5&&!this.sailUp){this.sailUp=1;SFX.play('sailSnap');if(Math.random()<0.4)SFX.play('shipBell');}if(want<0.2)this.sailUp=0;
       if(this.tuck>0.5){this.crT=(this.crT||0)-dt;if(this.crT<=0){this.crT=1.4;SFX.play('timberCreak');}}
       if(this.swim>0.5&&mv){this.wkT=(this.wkT||0)-dt;if(this.wkT<=0){this.wkT=0.25;const[x,y]=this.Wg(-14.6,0);this.world.ripples.push({x,y,age:0,s:0.5});}}}
     const B=this.boom||[];for(const p of B){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2;p.vy=p.vy*(1-dt*2)-dt*3;p.r+=dt*2;}this.boom=B.filter(p=>p.t<p.life);}
   broadside(){this.bs={t:0,n:0,side:Math.random()<0.5?-1:1};}
-  fireGun(sd,u){const[x,y0]=this.W(u,sd*5.0),y=y0+1.0*this.sc,c=Math.cos(this.ang),s=Math.sin(this.ang),nx=-s*sd,ny=c*sd,B=this.boom||(this.boom=[]);
-    B.push({x,y,vx:0,vy:0,r:4,t:0,life:0.2,flash:1});for(let i=0;i<10;i++)B.push({x,y,vx:nx*rand(14,34)+rand(-6,6),vy:ny*rand(14,34)+rand(-6,6),r:rand(2.2,3.4),t:0,life:rand(1.3,2.0)});if(!this.preview)SFX.play('cannonBoom');}
-  pirateExtras(fb){for(const p of this.boom||[]){const k=1-p.t/p.life,R=p.r;for(let y=Math.floor(p.y-R);y<=p.y+R;y++)for(let x=Math.floor(p.x-R);x<=p.x+R;x++){const d=Math.hypot(x+.5-p.x,y+.5-p.y)/R;if(d<1)pmix(fb,x,y,p.flash?hex('#fff0a0'):mixc(hex('#6a6670'),hex('#d8d4dc'),clamp(0.6-(x-p.x+y-p.y)/(R*3),0,1)),k*(p.flash?0.95:0.7)*(1-d*d));}}}
+  fireGun(sd,i){const T=this.ship;if(!T)return;const X=1.0-i*3.4,x=T.ox+X*T.f*T.k,y=T.oy+1.9*T.k,B=this.boom||(this.boom=[]);// smoke billows out of a gunport toward us
+    B.push({x,y,vx:0,vy:0,r:3.5,t:0,life:0.2,flash:1});for(let j=0;j<8;j++)B.push({x,y,vx:rand(-10,10)+T.f*rand(-4,8),vy:rand(10,26),r:rand(2,3.2),t:0,life:rand(1.3,2.0)});if(!this.preview)SFX.play('cannonBoom');}
+  pirateExtras(fb){if(this.rig&&this.tuck<0.98){const R=hex('#5a3a1e');for(const[x0,y0,x1,y1]of this.rig)line(fb,x0,y0,x1,y1,R);}// the rigging
+    for(const p of this.boom||[]){const k=1-p.t/p.life,R=p.r;for(let y=Math.floor(p.y-R);y<=p.y+R;y++)for(let x=Math.floor(p.x-R);x<=p.x+R;x++){const d=Math.hypot(x+.5-p.x,y+.5-p.y)/R;if(d<1)pmix(fb,x,y,p.flash?hex('#fff0a0'):mixc(hex('#6a6670'),hex('#d8d4dc'),clamp(0.6-(x-p.x+y-p.y)/(R*3),0,1)),k*(p.flash?0.95:0.7)*(1-d*d));}}}
   erupt(){const k=this.crater(),L=this.lava||(this.lava=[]);this.sizzled=0;for(let i=0;i<12;i++){const a=rand(TAU),v=rand(10,30);L.push({x:k.x,y:k.y+2,h:2,vh:rand(45,75),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7,t:0,r:rand(0.8,1.4)});}
     const S=this.smoke||(this.smoke=[]);for(let i=0;i<8;i++)S.push({x:k.x+rand(-2,2),y:k.y,vx:rand(-8,8),vy:-rand(10,18),r:rand(2,3),t:0,life:rand(1.6,2.6),ash:1});if(!this.preview){SFX.play('lavaErupt');SFX.play('lavaRumble');}}
   retreat(dur){this.state='hiding';this.hideT=dur||rand(3,6);this.tg=null;this.prey=null;this.speed=0;if(!this.preview)SFX.play('tok');}
