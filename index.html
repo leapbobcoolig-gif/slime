@@ -4397,43 +4397,47 @@ const SWATCHES={
   {id:'blue',name:'Blue',price:60,dot:['#3a6ac8','#f2e6c8'],outline:'#040a1a',pal:{crab:{body:ramp('#0e1e4a','#1a3a80','#3a6ac8','#7aa4f0'),claw:ramp('#142a5e','#24489a','#4a7ad8','#94bcff'),leg:ramp('#0a1430','#142852','#22407a','#3a5ea4'),tip:ramp('#04060e','#0a0e1c','#141a2e','#222a44'),shA:ramp('#1a3a2a','#2e6044','#4a8a5e','#7ab888'),shB:ramp('#3a2a0e','#6a4a1a','#9a702e','#c8a050')}}},
   // ---- vivids: each paints its shell, body, legs and claws; the shell keeps its shape ----
   {id:'soda',name:'Soda can',tier:'vivid',dot:['#e0202a','#d8dce2'],outline:'#2a0606',ant:'#c8ccd4',
-   shell(fb,W,sc){const[c0,c1]=W(-7.9,0.25);fb.box(c0,c1,4.3*sc,3.3*sc,this.ang,M.SHELLA,3,8,0,0.3,2.8*sc);// a can lying on its side, open end at the front
-     const[t0,t1]=W(-3.7,-1.7),[t2,t3]=W(-3.2,-2.3);fb.cap(t0,t1,0.55*sc,t2,t3,0.45*sc,M.SHELLB,4,0,0,1);},// its ring-pull
+   shell(fb,W,sc){const[c0,c1]=W(-5.4,0.25);fb.box(c0,c1,4.4*sc,3.3*sc,this.ang,M.SHELLA,3,8,0,0.3,2.8*sc);// a can lying on its side
+     const[e0,e1]=W(-1.2,0.25);fb.cap(e0,e1,3.25*sc,e0,e1,3.25*sc,M.SHELLB,3,0,0,0.6);this.setMouth(-1.2,0.25,3.25);// its open end, facing forward
+     const[t0,t1]=W(-1.0,-2.6),[t2,t3]=W(-0.4,-3.3);fb.cap(t0,t1,0.55*sc,t2,t3,0.45*sc,M.F_GEM,4,0,0,1);},// the ring-pull, bent up
    // real hermit crabs sometimes move into cans: a fizzy-pop can with a white swoosh, silver rims and printed bubbles; a fizzy-orange crab
    R:ramp('#6a080e','#a8121a','#e0202a','#ff6a62'),Sv:ramp('#5a5e68','#9aa0aa','#d8dce2','#ffffff'),O:ramp('#7a2a04','#c0500a','#ff8a1a','#ffc07a'),Wt:ramp('#b8b4b0','#e4e0dc','#fbf9f6','#ffffff'),
-   paint(m,q,s,l,x,y,f){if(m===M.SHELLB)return this.Sv[q];if(m===M.SHELLA){const hl=l>-0.6&&l<-0.3;if(s<0.55||s>7.45)return this.Sv[Math.min(3,q+(hl?1:0))];// silver rims at both ends
+   paint(m,q,s,l,x,y,f){if(m===M.F_GEM)return this.Sv[q];if(m===M.SHELLB){const d=f.mouthAt(x,y);return d>0.78?this.Sv[d>0.9?Math.max(0,q-1):q]:d>0.66?this.R[0]:mixc(this.R[0],hex('#120404'),0.6);}// the open end: a silver rim round a dark mouth
+     if(m===M.SHELLA){const hl=l>-0.6&&l<-0.3;if(s<0.55||s>7.45)return this.Sv[Math.min(3,q+(hl?1:0))];// silver rims at both ends
        if(Math.abs(l-0.4*Math.sin(s*0.7+0.9))<0.2&&s>1.2&&s<6.8)return this.Wt[Math.max(2,q)];// the white swoosh
        if(hl)return this.R[3];// the shine down the can
        if(s>5.2&&s<7&&l>0.2&&hash(Math.floor(s*2.5),Math.floor(l*4)+9)>0.6)return this.Wt[3];// printed fizz bubbles
        return this.R[q];}
      if(m===M.BODY)return this.O[q];if(m===M.CLAW||m===M.CLAW2)return this.O[q===3?3:Math.min(3,q+1)>2?2:q];if(m===M.LIMB)return s>3.1&&s<3.9?this.Sv[q]:this.O[Math.max(0,q-1)];if(m===M.TOE)return this.Sv[Math.max(0,q-1)];}},
   {id:'disco',name:'Disco ball',tier:'vivid',dot:['#c8ccd8','#9a4ad8'],outline:'#1a0a2a',ant:'#ff8ad8',
-   shell(fb,W,sc){const[c0,c1]=W(-7.6,0.3);this.shC={x:c0,y:c1,r:4.8*sc};fb.cap(c0,c1,4.8*sc,c0,c1,4.8*sc,M.SHELLA,3,0,0,0.3);},// a round mirror ball
+   shell(fb,W,sc){const[c0,c1]=W(-5.2,0.3);this.shC={x:c0,y:c1,r:4.9*sc};fb.cap(c0,c1,4.9*sc,c0,c1,4.9*sc,M.SHELLA,3,0,0,0.3);this.setMouth(-1.3,0.3,2.9);},// a round mirror ball with a hole in the front
    // a mirror-ball shell of silver and pastel tiles; a glittery purple crab with chrome claws
    Sv:ramp('#4a4e5e','#8a90a2','#c8ccd8','#ffffff'),Pu:ramp('#2a0a4a','#4e1a7a','#7a32b0','#b070e8'),Gr:hex('#22202c'),
    Tn:['#ff9ad8','#8ad8ff','#c8a0ff','#9affc8','#ffe08a'].map(hex),
-   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const C=f.shC||{x:0,y:0,r:1},nx=clamp((x+.5-C.x)/C.r,-0.99,0.99),ny=clamp((y+.5-C.y)/C.r,-0.99,0.99),la=Math.asin(ny),lo=Math.asin(clamp(nx/Math.max(0.15,Math.cos(la)),-1,1));// tiles laid over a sphere
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const dm=f.mouthAt(x,y);if(dm<1)return dm>0.8?this.Sv[1]:mixc(this.Pu[0],hex('#08040c'),0.5);// its doorway: a dark hole with a silver rim
+       const C=f.shC||{x:0,y:0,r:1},nx=clamp((x+.5-C.x)/C.r,-0.99,0.99),ny=clamp((y+.5-C.y)/C.r,-0.99,0.99),la=Math.asin(ny),lo=Math.asin(clamp(nx/Math.max(0.15,Math.cos(la)),-1,1));// tiles laid over a sphere
        const a=la/0.42,b=lo/0.42,ia=Math.floor(a),ib=Math.floor(b+(ia&1)*0.5),fa=a-ia,fbb=b+(ia&1)*0.5-ib;if(fa<0.26||fbb<0.26)return hex('#24222e');// dark grout between square mirror tiles
        const h=hash(ia*7+3,ib*11+1),lit=-(nx+ny)*0.45+Math.sqrt(Math.max(0,1-nx*nx-ny*ny))*0.6+(h-0.5)*0.5;// each tile tilted a little differently
        if(lit>0.5&&h>0.55||h>0.93)return hex('#ffffff');if(h<0.24)return this.Tn[Math.floor(h*41)%5];// bright flashes toward the light, a few coloured reflections
-       return this.Sv[clamp(Math.floor(lit*3.2+0.6),0,3)];}// some tiles reflect pastel colours
+       return this.Sv[clamp(Math.floor(lit*3.2+1.2),1,3)];}// some tiles reflect pastel colours
      if(m===M.BODY)return hash(x*3+1,y*5)>0.88?this.Pu[3]:this.Pu[q];// glitter
      if(m===M.CLAW||m===M.CLAW2)return this.Sv[q];if(m===M.LIMB)return s>3.1&&s<3.9?this.Sv[q]:this.Pu[Math.max(0,q-1)];if(m===M.TOE)return this.Sv[q];}},
   {id:'beachball',name:'Beach ball',tier:'vivid',dot:['#e8302a','#2a7ae8'],outline:'#141a2a',ant:'#ffd23a',
-   shell(fb,W,sc){const[c0,c1]=W(-7.6,0.3);this.shC={x:c0,y:c1,r:4.8*sc};fb.cap(c0,c1,4.8*sc,c0,c1,4.8*sc,M.SHELLA,3,0,0,0.3);},// a round beach ball
+   shell(fb,W,sc){const[c0,c1]=W(-5.2,0.3);this.shC={x:c0,y:c1,r:4.9*sc};fb.cap(c0,c1,4.9*sc,c0,c1,4.9*sc,M.SHELLA,3,0,0,0.3);this.setMouth(-1.3,0.3,2.9);},// a round beach ball with a hole in the front
    // a beach-ball shell in red, yellow, blue and white panels with a white cap; a sunny crab with lifeguard-red claws and beach-towel legs
    Pn:[ramp('#6a0a0a','#b01a1a','#e8302a','#ff8070'),ramp('#7a5a04','#c8960a','#ffd23a','#fff08a'),ramp('#0a2a6a','#1a4aa8','#2a7ae8','#8ab8ff'),ramp('#a8a8b0','#dcdce2','#f8f8fa','#ffffff')],
    O:ramp('#7a3a08','#c06a14','#f8a02a','#ffd27a'),
-   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const C=f.shC||{x:0,y:0,r:1},nx=(x+.5-C.x)/C.r+0.3,ny=(y+.5-C.y)/C.r+0.35,d=Math.hypot(nx,ny);if(d<0.24)return d<0.08?this.Pn[3][0]:this.Pn[3][q];// a white cap at the pole, with its valve
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const dm=f.mouthAt(x,y);if(dm<1)return dm>0.8?this.Pn[3][Math.max(1,q)]:hex('#14101a');// its doorway: a dark hole with a white rim
+       const C=f.shC||{x:0,y:0,r:1},nx=(x+.5-C.x)/C.r+0.3,ny=(y+.5-C.y)/C.r+0.35,d=Math.hypot(nx,ny);if(d<0.24)return d<0.08?this.Pn[3][0]:this.Pn[3][q];// a white cap at the pole, with its valve
        const k=Math.floor((Math.atan2(ny,nx)+Math.PI)/TAU*6)%6;return this.Pn[[0,3,2,3,1,3][k]][q];}// red, blue and yellow panels with white between, meeting at the pole
      if(m===M.BODY)return this.O[q];if(m===M.CLAW||m===M.CLAW2)return this.Pn[0][q];if(m===M.LIMB)return(Math.floor(s*1.2)%2?this.Pn[0]:this.Pn[3])[q];if(m===M.TOE)return this.Pn[2][q];}},
   {id:'wizard',name:"Wizard's hat",tier:'vivid',dot:['#1e2a6a','#ecc440'],outline:'#0a0c24',ant:'#ecc440',
-   shell(fb,W,sc){const P=[[-4.6,0,3.6,0],[-7.2,0.2,2.5,2.6],[-9.8,0.5,1.5,5.2],[-11.6,0.9,0.85,7.0],[-12.6,2.0,0.55,7.6],[-12.9,3.2,0.35,8]];// a cone tapering back to a crooked tip
+   shell(fb,W,sc){const P=[[-2.6,0,3.5,0],[-5.4,0.2,2.5,2.6],[-8.0,0.5,1.5,5.2],[-9.8,0.9,0.85,7.0],[-10.8,2.0,0.55,7.6],[-11.1,3.2,0.35,8]];// a cone tapering back to a crooked tip
      for(let i=0;i<P.length-1;i++){const[u0,v0,r0,s0]=P[i],[u1,v1,r1,s1]=P[i+1],[a0,a1]=W(u0,v0),[b0,b1]=W(u1,v1);fb.cap(a0,a1,r0*sc,b0,b1,r1*sc,M.SHELLA,3,s0,s1,0.3);}
-     const[r0,r1]=W(-4.2,-5.2),[r2,r3]=W(-4.2,5.2);fb.cap(r0,r1,1.0*sc,r2,r3,1.0*sc,M.SHELLB,4,0,0,0.4);},// the brim, seen edge-on
+     const[r0,r1]=W(-1.2,0);fb.cap(r0,r1,4.4*sc,r0,r1,4.4*sc,M.SHELLB,3,0,0,0.2);this.setMouth(-1.2,0,4.4);},// the brim round its open end, the hat's dark inside its doorway
    // its spiral shell is a starry wizard's hat: midnight blue with gold stars and crescent moons and a gold band; a purple-robed crab with silver claws
    B:ramp('#0e1438','#1a2460','#2a3a8a','#4a5ab8'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Pu:ramp('#2a0e3a','#4a1a62','#6e2e8e','#9a54b8'),Sv:ramp('#5a6070','#9aa2b2','#d2dae6','#ffffff'),
-   paint(m,q,s,l,x,y,f){if(m===M.SHELLB)return this.B[Math.max(0,q-1)];if(m===M.SHELLA){if(s<0.6)return this.Gd[q];// a gold band above the brim
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLB){const d=f.mouthAt(x,y);return d>0.92?this.Gd[q]:d>0.64?this.B[q]:mixc(this.B[0],hex('#04040c'),0.55);}if(m===M.SHELLA){if(s<0.6)return this.Gd[q];// a gold band above the brim
        const cs=Math.floor(s/1.3),cl=Math.floor((l+1)*2.2),h=hash(cs*5+2,cl*9+4),ox=s/1.3-cs-0.5,oy=(l+1)*2.2-cl-0.5;
        if(h>0.5){if(h>0.82){const d1=Math.hypot(ox,oy),d2=Math.hypot(ox-0.14,oy-0.1);if(d1<0.32&&d2>0.28)return this.Gd[3];}// a crescent moon
          else{const a=Math.atan2(oy,ox),r=Math.hypot(ox,oy);if(r<0.3*(0.45+0.55*Math.abs(Math.cos(a*2.5))))return this.Gd[Math.min(3,q+1)];}}// a gold star
@@ -4444,10 +4448,11 @@ const SWATCHES={
    // a basalt crab with ember cracks, obsidian claws and glowing eyes, living in a smoking volcano: a mound with lava rivers and a bubbling crater that lights the ground.
    // Spooked, it ducks inside and the volcano erupts
    Ba:ramp('#141010','#262020','#3c3430','#5a4c44'),La:ramp('#8a1806','#d8400a','#ff8a1a','#ffe070'),Ob:ramp('#08080e','#14141e','#262838','#4a5068'),
-   shell(fb,W,sc){const[c0,c1]=W(-7.6,0.3);this.shC={x:c0,y:c1-1.2*sc,r:5.0*sc};fb.cap(c0,c1,5.0*sc,c0,c1-1.4*sc,4.3*sc,M.SHELLA,3,0,0,0.3);// the mound
-     const[k0,k1]=W(-7.9,0.3);this.crC={x:k0,y:k1-2.2*sc,r:1.9*sc};fb.cap(k0,k1-2.2*sc,1.9*sc,k0,k1-2.2*sc,1.9*sc,M.SHELLB,4,0,0,0.2);},// the crater on top
+   shell(fb,W,sc){const[c0,c1]=W(-5.6,0.3);this.shC={x:c0,y:c1-1.4*sc,r:5.4*sc};fb.cap(c0,c1,5.4*sc,c0,c1-1.8*sc,4.4*sc,M.SHELLA,3,0,0,0.3);this.setMouth(-1.1,0.4,2.9);// the mound, with a cave at its foot where the crab lives
+     const[k0,k1]=W(-6.0,0.3);this.crC={x:k0,y:k1-3.0*sc,r:1.9*sc};fb.cap(k0,k1-3.0*sc,1.9*sc,k0,k1-3.0*sc,1.9*sc,M.SHELLB,4,0,0,0.2);},// the crater up top
    paint(m,q,s,l,x,y,f){const t=f.t,pulse=0.5+0.5*Math.sin(t*2.6);
-     if(m===M.SHELLA){const C=f.shC,dx=(x+.5-C.x)/C.r,dy=(y+.5-C.y)/C.r,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+     if(m===M.SHELLA){const dm=f.mouthAt(x,y);if(dm<1)return dm>0.78?this.La[pulse>0.5?1:0]:mixc(this.La[0],hex('#0a0404'),0.65);// the cave mouth, its rim lit by lava from within
+       const C=f.shC,dx=(x+.5-C.x)/C.r,dy=(y+.5-C.y)/C.r,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
        for(const ak of[0.6,2.5,4.4]){const w=wrapA(a-ak-Math.sin(d*7+ak)*0.22);if(d>0.28&&Math.abs(w)<0.16*(1.25-d))return this.La[d<0.55?3:pulse>0.5?2:1];}// lava rivers running down its sides
        if(((d*5)%1)<0.13)return this.Ba[Math.max(0,q-1)];return hash(x*3+1,y*5)>0.9?this.Ba[Math.min(3,q+1)]:this.Ba[q];}// strata rings and rough rock
      if(m===M.SHELLB){const C=f.crC,d=Math.hypot(x+.5-C.x,y+.5-C.y)/C.r;if(d>0.62)return this.Ba[d>0.85?1:2];// the crater's rim
@@ -4455,30 +4460,38 @@ const SWATCHES={
      if(m===M.BODY)return hash(x*5+2,y*3+1)>0.9?this.La[2]:this.Ba[q];// basalt with ember cracks
      if(m===M.CLAW||m===M.CLAW2)return this.Ob[q];if(m===M.LIMB)return s>3.1&&s<3.9?this.La[2]:this.Ba[Math.max(0,q-1)];if(m===M.TOE)return this.La[Math.max(1,q)];if(m===M.PUPIL)return this.La[3];}},
   // ---- mythic ----
-  {id:'pirate',name:'Pirate ship',tier:'mythic',fx:'pirate',dot:['#8a5a2a','#f2e6c8'],outline:'#1a0e06',
-   // its shell is a little galleon: a planked hull with a gold-trimmed rail, cannons along both sides, two masts with canvas sails that fill as it scuttles,
-   // a jolly roger at the stern and a lantern that glows at night. The crab is the captain at the bow; spooked, it dives below deck, a cannon fires and the ship rocks
-   Wd:ramp('#3a200e','#5e3618','#8a5a2a','#b08048'),Dk:ramp('#6a4a2a','#9a7244','#c49a62','#e0c08a'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),
-   Cv:ramp('#9a8a6a','#cdbd98','#f2e6c8','#fffaec'),Ir:ramp('#16161c','#262630','#3a3a46','#5a5a68'),Fl:ramp('#14141e','#1e1e2a','#2c2c3a','#40404e'),
-   shell(fb,W,sc){const t=this.t,tk=this.tuck,roll=Math.sin(t*5.5)*0.9*tk+Math.sin(t*1.3)*0.15,fill=this.sailF||0,c=Math.cos(this.ang),sn=Math.sin(this.ang),nx=1,ny=0;// rolling as it hides, a gentle sway otherwise; sails always face us, like a storybook ship
-     const H=[[-2.0,0,0.9,0],[-3.6,0,2.8,1.6],[-6.4,0.1,4.1,4.4],[-10.2,0.2,4.1,8.2],[-13.6,0.3,3.5,11.6]];
-     for(let i=0;i<H.length-1;i++){const[u0,v0,r0]=H[i],[u1,v1,r1]=H[i+1],[a0,a1]=W(u0,v0),[b0,b1]=W(u1,v1);fb.cap(a0,a1+2.2*sc,r0*0.92*sc,b0,b1+2.2*sc,r1*0.92*sc,M.F_MEAL,2,0,0,0);}// the dark hull side below the deck
+  {id:'pirate',name:'Pirate ship',tier:'mythic',fx:'pirate',oars:1,hook:1,dot:['#8a5a2a','#d42a2a'],outline:'#1a0e06',
+   // the crab is a pirate captain (red bandana, eyepatch, a gold hook for its small claw) standing in the bow hatch of its own little galleon, rowing it along with four oars.
+   // Planked deck with a gold rail, cannons run out, two masts with storybook sails, a jolly roger, a stern lantern. Spooked, it fires a broadside and dives below deck
+   Wd:ramp('#3a200e','#5e3618','#8a5a2a','#b08048'),Dk:ramp('#6a4a2a','#9a7244','#c49a62','#e0c08a'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Rd:ramp('#6a0a12','#a8141e','#d42a2a','#ff7a6a'),
+   Cv:ramp('#9a8a6a','#cdbd98','#f2e6c8','#fffaec'),Bn:ramp('#a8a4a0','#d8d4cc','#f4f0e8','#ffffff'),Ir:ramp('#16161c','#262630','#3a3a46','#5a5a68'),Fl:ramp('#14141e','#1e1e2a','#2c2c3a','#40404e'),
+   shell(fb,W,sc){const t=this.t,tk=this.tuck,roll=Math.sin(t*5.5)*0.9*tk+Math.sin(t*1.3)*0.15,fill=this.sailF||0,c=Math.cos(this.ang),sn=Math.sin(this.ang),bx=this.bx||0;
+     const H=[[-0.2,0,1.2,0],[-1.6,0,2.7,1.6],[-4.0,0.1,3.6,4.4],[-7.2,0.2,3.6,8.2],[-10.2,0.3,3.0,11.6]];
+     for(let i=0;i<H.length-1;i++){const[u0,v0,r0]=H[i],[u1,v1,r1]=H[i+1],[a0,a1]=W(u0,v0),[b0,b1]=W(u1,v1);fb.cap(a0,a1+2.0*sc,r0*0.92*sc,b0,b1+2.0*sc,r1*0.92*sc,M.F_MEAL,3,0,0,0);}// the dark hull side below the deck
+     const ow=this.rowPh||0,mv=Math.min(1,this.speed/10)*(1-tk);
+     for(const sd of[-1,1])for(const[u,ph]of[[-3.8,0],[-6.8,0.6]]){const a=Math.sin(ow+ph)*0.55*mv,lift=Math.max(0,Math.cos(ow+ph))*mv,L=5.4*(1-tk*0.6),[p0,p1]=W(u,sd*3.1),dx=c*(-Math.sin(a))+(-sn)*sd*Math.cos(a),dy=sn*(-Math.sin(a))+c*sd*Math.cos(a);// four oars sweeping as it rows
+       const ex=p0+dx*L*sc,ey=p1+dy*L*sc+1.2*sc-lift*1.6*sc;fb.cap(p0,p1+1.2*sc,0.32*sc,ex,ey,0.32*sc,M.LOG,2,0,0,0.4);fb.cap(ex-dx*1.4*sc,ey-dy*1.4*sc,0.55*sc,ex+dx*0.3*sc,ey+dy*0.3*sc,0.7*sc,M.F_MEAL,2,0,0,0.5);}
      for(let i=0;i<H.length-1;i++){const[u0,v0,r0,s0]=H[i],[u1,v1,r1,s1]=H[i+1],[a0,a1]=W(u0,v0),[b0,b1]=W(u1,v1);fb.cap(a0,a1,r0*sc,b0,b1,r1*sc,M.SHELLA,3,s0,s1,0.3);}// the planked deck, bow to stern
-     for(const sd of[-1,1])for(const u of[-6.0,-8.6,-11.2]){const[c0,c1]=W(u,sd*4.0),[d0,d1]=W(u,sd*5.4);fb.cap(c0,c1+1.2*sc,0.55*sc,d0,d1+1.2*sc,0.45*sc,M.F_GEM,4,0,0,0.6);}// cannons run out through the gunports
-     {const[h0,h1]=W(-4.6,0);fb.box(h0,h1,0.95*sc,1.0*sc,this.ang,M.SHELLB,4,0,1,0.2);}// the hatch it dives through
-     const mast=(u,hw,Ht,big)=>{const[b0,b1]=W(u,0),sw=roll*1.2,top=[b0+sw,b1-Ht*sc];fb.cap(b0,b1,0.5*sc,top[0],top[1],0.38*sc,M.LOG,5,0,0,0.6);// the mast standing up from the deck
-       const rows=big?5:4,bil=(0.5+fill*1.8)*sc;for(let r=0;r<rows;r++){const h=(Ht*0.34+r*(Ht*0.56/(rows-1)))*sc,k=1-Math.abs(r-(rows-1)/2)/((rows-1)/2)*0.35,cx=b0+sw*(h/(Ht*sc))+c*bil*k,cy=b1-h+sn*bil*k;// a sail billowing forward as it fills
-         fb.cap(cx-nx*hw*sc*k,cy-ny*hw*sc,1.1*sc,cx+nx*hw*sc*k,cy+ny*hw*sc,1.1*sc,M.F_PETAL,6,big&&r===2?9:r,big&&r===2?9:r,0.6+r*0.05);}
-       const yt=b1-Ht*0.96*sc;fb.cap(b0+sw-(hw+0.6)*sc,yt,0.3*sc,b0+sw+(hw+0.6)*sc,yt,0.3*sc,M.LOG,7,0,0,0.8);return top;};// the yard across the top of the sail
-     mast(-6.8,4.2,13,1);const tp=mast(-10.9,3.0,10,0);
-     {let px=tp[0],py=tp[1],a=Math.atan2(-sn,-c)+Math.sin(t*6)*0.25*(1-fill*0.6);for(let k=0;k<3;k++){a+=Math.sin(t*7+k*1.3)*0.3;const qx=px+Math.cos(a)*1.7*sc,qy=py+Math.sin(a)*0.6*sc-0.3*sc;fb.cap(px,py,0.9*sc,qx,qy,0.85*sc,M.F_LEAF,8,k,k,0.5);px=qx;py=qy;}}// the jolly roger flying from the masthead
-     {const[l0,l1]=W(-14.4,0.3);this.lant={x:l0,y:l1-2*sc};fb.cap(l0,l1-1*sc,0.3*sc,l0,l1-2*sc,0.3*sc,M.LOG,5,0,0,0.6);fb.cap(l0,l1-2.4*sc,0.65*sc,l0,l1-2.4*sc,0.65*sc,M.STAR,6,0,0,1);}},// the stern lantern on its post
+     this.setMouth(-1.0,0,2.3);// the bow hatch the captain stands in
+     for(const sd of[-1,1])for(const u of[-4.4,-6.4,-8.4]){const[c0,c1]=W(u,sd*3.5),[d0,d1]=W(u,sd*4.6);fb.cap(c0,c1+1.0*sc,0.55*sc,d0,d1+1.0*sc,0.45*sc,M.F_GEM,4,0,0,0.6);}// cannons run out
+     const mast=(u,hw,Ht,big)=>{const[b0,b1]=W(u,0),sw=roll*1.2,top=[b0+sw,b1-Ht*sc];fb.cap(b0,b1,0.5*sc,top[0],top[1],0.38*sc,M.LOG,5,0,0,0.6);
+       const rows=big?5:4,bil=(0.5+fill*1.8)*sc;if(big)this.sailC={x:b0+sw*0.6+c*bil*0.9,y:b1-Ht*0.62*sc+sn*bil*0.9};for(let r=0;r<rows;r++){const h=(Ht*0.34+r*(Ht*0.56/(rows-1)))*sc,k=1-Math.abs(r-(rows-1)/2)/((rows-1)/2)*0.35,cx=b0+sw*(h/(Ht*sc))+c*bil*k,cy=b1-h+sn*bil*k,st=r;
+         fb.cap(cx-hw*sc*k,cy,1.1*sc,cx+hw*sc*k,cy,1.1*sc,M.F_PETAL,6,st,st,0.6+r*0.05);}
+       const yt=b1-Ht*0.96*sc;fb.cap(b0+sw-(hw+0.6)*sc,yt,0.3*sc,b0+sw+(hw+0.6)*sc,yt,0.3*sc,M.LOG,7,0,0,0.8);return top;};
+     mast(-6.2,3.6,10.5,1);{const[m0,m1]=W(-9.4,0);fb.cap(m0,m1,0.4*sc,m0+roll*1.2,m1-7*sc,0.3*sc,M.LOG,5,0,0,0.6);}const tp=(()=>{const[m0,m1]=W(-9.4,0);return[m0+roll*1.2,m1-7*sc];})();// one big sail; a flagpole aft
+     {let px=tp[0],py=tp[1],a=Math.atan2(-sn,-c)+Math.sin(t*6)*0.25*(1-fill*0.6);for(let k=0;k<3;k++){a+=Math.sin(t*7+k*1.3)*0.3;const qx=px+Math.cos(a)*1.7*sc,qy=py+Math.sin(a)*0.6*sc-0.3*sc;fb.cap(px,py,0.9*sc,qx,qy,0.85*sc,M.F_LEAF,8,k,k,0.5);px=qx;py=qy;}}// the jolly roger
+     {const[l0,l1]=W(-10.9,0.3);this.lant={x:l0,y:l1-2.4*sc};fb.cap(l0,l1-1*sc,0.3*sc,l0,l1-2*sc,0.3*sc,M.LOG,5,0,0,0.6);fb.cap(l0,l1-2.4*sc,0.65*sc,l0,l1-2.4*sc,0.65*sc,M.STAR,6,0,0,1);}// the stern lantern
+     if(tk<0.35){const el=1-tk/0.35;// the captain's bandana and eyepatch
+       const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,5,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,5,0,0,1.2);}
+       const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,6,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,6,0,0,1.5);}},// the patch and its strap
    paint(m,q,s,l,x,y,f){
-     if(m===M.SHELLA){const al=Math.abs(l);if(al>0.84)return al>0.93?this.Gd[q]:this.Wd[Math.max(0,q-1)];// a dark rail with a gold trim
-       const pl=Math.floor((l+1)*5),seam=((s*1.3+pl*0.37)%1)<0.06;return seam?this.Wd[1]:this.Dk[(pl&1)?q:Math.max(0,q-1)];}// deck planks
-     if(m===M.SHELLB)return((Math.floor(x/1)+Math.floor(y/1))&1)?this.Wd[0]:this.Wd[2];// the hatch grating
-     if(m===M.LOG)return this.Wd[q];if(m===M.F_MEAL)return this.Wd[Math.max(0,q-1)];if(m===M.F_GEM)return this.Ir[q];if(m===M.STAR)return this.Gd[3];
-     if(m===M.F_PETAL){if(s===9)return[hex('#6a0a12'),hex('#a8141e'),hex('#d42a2a'),hex('#ff7a6a')][q];return this.Cv[clamp(q+((s|0)%2?0:-1),0,3)];}// canvas, its panels catching the light in turn; a red stripe across the mainsail
+     if(m===M.SHELLA){const d=f.mouthAt(x,y);if(d<1)return d>0.75?this.Gd[q]:mixc(this.Wd[0],hex('#080402'),0.5);// the bow hatch, gold-edged
+       const al=Math.abs(l);if(al>0.84)return al>0.93?this.Gd[q]:this.Wd[Math.max(0,q-1)];const pl=Math.floor((l+1)*5),seam=((s*1.3+pl*0.37)%1)<0.06;return seam?this.Wd[1]:this.Dk[(pl&1)?q:Math.max(0,q-1)];}
+     if(m===M.LOG)return this.Wd[q];if(m===M.F_MEAL)return this.Wd[Math.max(0,q-1)];if(m===M.F_GEM)return this.Ir[q];if(m===M.STAR)return this.Gd[q];if(m===M.LID)return hex('#141420');
+     if(m===M.F_EGG)return((x+y*2)%4===0&&q>0)?hex('#fff4ec'):this.Rd[q];// a red bandana with white dots
+     if(m===M.F_PETAL){const C=f.sailC,sc=f.sc;if(C){const dx=(x+.5-C.x)/sc,dy=(y+.5-C.y)/sc;// a dark sail with a big white skull and crossbones
+         const sk=(dx/1.25)**2+((dy+0.5)/1.1)**2<1,eye=Math.hypot(Math.abs(dx)-0.48,dy+0.55)<0.36,bone=Math.abs(dx)<2.1&&(Math.abs(dy-0.95-dx*0.42)<0.26||Math.abs(dy-0.95+dx*0.42)<0.26);
+         if((sk&&!eye)||bone)return this.Bn[Math.max(1,q)];}return this.Fl[clamp(q+((s|0)%2?0:-1),0,3)];}
      if(m===M.F_LEAF)return s===1&&q>1?hex('#f2f2ee'):this.Fl[q];}}],
 
  millipede:[
@@ -4997,7 +5010,10 @@ class Crab extends Pet{
     return null;
   }
   get fx(){return this.sw&&this.sw.fx;}
-  crater(){const sc=this.sc,[k0,k1]=this.W(-7.9,0.3);return{x:k0,y:k1-2.2*sc};}
+  crater(){const sc=this.sc,C=this.crC;return C?{x:C.x,y:C.y}:{x:this.x,y:this.y};}
+  // where its borrowed house opens: shells paint a dark mouth with a rim there, so the crab's back half disappears inside
+  setMouth(u,v,r){const[x,y]=this.W(u,v);this.mo={x,y,r:r*this.sc};}
+  mouthAt(x,y){const M=this.mo;return M?Math.hypot(x+.5-M.x,y+.5-M.y)/M.r:9;}
   skinUpd(dt){const fx=this.fx;
     if(fx==='pirate')this.pirateUpd(dt);
     if(fx==='volcano'){const S=this.smoke||(this.smoke=[]),k=this.crater();// smoke curling up from the crater (none under water)
@@ -5006,12 +5022,14 @@ class Crab extends Pet{
       const L=this.lava||[];for(const b of L){b.t+=dt;if(b.h>0||b.vh>0){b.vh-=150*dt;b.h=Math.max(0,b.h+b.vh*dt);b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.h<=0){b.vh=0;if(!b.land){b.land=1;if(!this.preview&&!this.sizzled){this.sizzled=1;SFX.play('lavaSizzle');}}}}}// lava blobs arc out, land and cool
       this.lava=L.filter(b=>b.t<4.2);}}
   // the pirate ship: sails fill as it moves (snapping full), a bell when it sets off, timbers creaking as it rocks, a wake on water, cannon smoke
-  pirateUpd(dt){const mv=this.speed>4&&this.tuck<0.3,want=mv?Math.min(1,this.speed/16):0,was=this.sailF||0;this.sailF=was+(want-was)*Math.min(1,dt*3);
+  pirateUpd(dt){this.rowPh=(this.rowPh||0)+dt*(2+this.speed*0.4);const bs=this.bs;if(bs){bs.t+=dt;while(bs.n<3&&bs.t>=bs.n*0.16){this.fireGun(bs.side,[-4.4,-6.4,-8.4][bs.n]);bs.n++;}if(bs.t>0.6)this.bs=null;}// a broadside, gun by gun
+    const mv=this.speed>4&&this.tuck<0.3,want=mv?Math.min(1,this.speed/16):0,was=this.sailF||0;this.sailF=was+(want-was)*Math.min(1,dt*3);
     if(!this.preview){if(want>0.5&&!this.sailUp){this.sailUp=1;SFX.play('sailSnap');if(Math.random()<0.4)SFX.play('shipBell');}if(want<0.2)this.sailUp=0;
       if(this.tuck>0.5){this.crT=(this.crT||0)-dt;if(this.crT<=0){this.crT=1.4;SFX.play('timberCreak');}}
       if(this.swim>0.5&&mv){this.wkT=(this.wkT||0)-dt;if(this.wkT<=0){this.wkT=0.25;const[x,y]=this.Wg(-14.6,0);this.world.ripples.push({x,y,age:0,s:0.5});}}}
     const B=this.boom||[];for(const p of B){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2;p.vy=p.vy*(1-dt*2)-dt*3;p.r+=dt*2;}this.boom=B.filter(p=>p.t<p.life);}
-  broadside(){const sd=Math.random()<0.5?-1:1,[x,y]=this.W(-8.6,sd*5.8),c=Math.cos(this.ang),s=Math.sin(this.ang),nx=-s*sd,ny=c*sd,B=this.boom||(this.boom=[]);
+  broadside(){this.bs={t:0,n:0,side:Math.random()<0.5?-1:1};}
+  fireGun(sd,u){const[x,y0]=this.W(u,sd*5.0),y=y0+1.0*this.sc,c=Math.cos(this.ang),s=Math.sin(this.ang),nx=-s*sd,ny=c*sd,B=this.boom||(this.boom=[]);
     B.push({x,y,vx:0,vy:0,r:4,t:0,life:0.2,flash:1});for(let i=0;i<10;i++)B.push({x,y,vx:nx*rand(14,34)+rand(-6,6),vy:ny*rand(14,34)+rand(-6,6),r:rand(2.2,3.4),t:0,life:rand(1.3,2.0)});if(!this.preview)SFX.play('cannonBoom');}
   pirateExtras(fb){for(const p of this.boom||[]){const k=1-p.t/p.life,R=p.r;for(let y=Math.floor(p.y-R);y<=p.y+R;y++)for(let x=Math.floor(p.x-R);x<=p.x+R;x++){const d=Math.hypot(x+.5-p.x,y+.5-p.y)/R;if(d<1)pmix(fb,x,y,p.flash?hex('#fff0a0'):mixc(hex('#6a6670'),hex('#d8d4dc'),clamp(0.6-(x-p.x+y-p.y)/(R*3),0,1)),k*(p.flash?0.95:0.7)*(1-d*d));}}}
   erupt(){const k=this.crater(),L=this.lava||(this.lava=[]);this.sizzled=0;for(let i=0;i<12;i++){const a=rand(TAU),v=rand(10,30);L.push({x:k.x,y:k.y+2,h:2,vh:rand(45,75),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7,t:0,r:rand(0.8,1.4)});}
@@ -5081,8 +5099,8 @@ class Crab extends Pet{
     const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)};
     const tk=this.tuck,bx=-tk*3.2,W=(a,b)=>this.W(a,b),door=clamp((tk-0.3)/0.5,0,1);this.bx=bx;
     const c=Math.cos(this.ang),s=Math.sin(this.ang);
-    // walking legs: knees always forward so the four legs read as a tidy fan
-    for(const L of this.legs){
+    // walking legs: knees always forward so the four legs read as a tidy fan (a ship rows with oars instead)
+    const SW=this.sw;if(!(SW&&SW.oars))for(const L of this.legs){
       const oy=-this.h;
       const[kx,ky,ex,ey]=ik2(L.ax,L.ay+oy,L.fx,L.fy-L.lift*1.0+oy,3.6*sc,4.4*sc,-L.side);
       fb.cap(L.ax,L.ay+oy,.95,kx,ky,.8,M.LIMB,1,0,3.6);fb.cap(kx,ky,.75,ex,ey,.45,M.LIMB,1,3.6,8);
@@ -5109,6 +5127,7 @@ class Crab extends Pet{
       const[ex,ey,bx2,by2]=ik2(shx,shy,base[0],base[1],Math.max(1.2,al*0.6)*sc,Math.max(1.2,al*0.6)*sc,sd);
       fb.cap(shx,shy,.8,ex,ey,.8,M.CLAW,cls,0,0,0.6);fb.cap(ex,ey,.8,bx2,by2,.9,M.CLAW,cls,0,0,0.6);
       const pl=(big?2.6:1.8),pr=big?2.0:1.3,dx=Math.cos(dir),dy=Math.sin(dir),tx=bx2+dx*pl*sc,ty=by2+dy*pl*sc;
+      if(!big&&SW&&SW.hook){fb.cap(bx2,by2,0.75,tx,ty,0.55,M.STAR,cls,0,0,1.2);const nx=-dy,ny=dx;let px=tx,py=ty;for(let k=1;k<=5;k++){const a=k/5*Math.PI*1.15,hx=tx+(dx*Math.sin(a)*1.0+nx*(1-Math.cos(a))*0.9)*sc,hy=ty+(dy*Math.sin(a)*1.0+ny*(1-Math.cos(a))*0.9)*sc;fb.cap(px,py,0.4,hx,hy,0.36-k*0.03,M.STAR,cls,0,0,1.3);px=hx;py=hy;}continue;}// a gold hook for a hand
       fb.cap(bx2,by2,pr*0.85,tx,ty,pr,M.CLAW,cls,0,0,1.2);
       const fl=(big?2.5:1.7)*sc,open=this.state==='chew'?0.35+0.35*Math.abs(Math.cos(Math.PI*(this.chewPh%1))):(this.reach>0&&this.reach<1?0.8:0.42+0.08*Math.sin(this.t*1.7+sd));
       const shut=big&&door>0.5,op=shut?0.08:open,fl2=shut?fl*0.7:fl;
