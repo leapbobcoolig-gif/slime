@@ -4387,7 +4387,42 @@ const SWATCHES={
   {id:'purple',name:'Purple pincher',price:40,dot:['#8a3aa8','#cc5a26'],pal:{crab:{claw:ramp('#2e0a3a','#561a6e','#8a3aa8','#c07ae0'),tip:ramp('#100616','#1e0a28','#30123e','#461c58'),shA:ramp('#6a5a6a','#a898a8','#dccce0','#f8f0fa'),shB:ramp('#2e0e3a','#521e66','#7a3a92','#a868c0')}}},
   {id:'strawberry',name:'Strawberry',price:40,dot:['#e8303a','#ffe0e0'],outline:'#1a0204',pal:{crab:{body:ramp('#5a0a0e','#9a1a20','#d8303a','#ff7a7a'),claw:ramp('#6a0a10','#b01a24','#e8303a','#ff8a8a'),leg:ramp('#3a0608','#6a0e12','#9a1a20','#c8383a'),shA:ramp('#a87a5e','#dcae8e','#f8d6bc','#fff2e4'),shB:ramp('#8a3a3a','#c45a5a','#ec8a84','#ffbcb4')}}},
   {id:'ecuadorian',name:'Ecuadorian',price:40,dot:['#d4d0c4','#5a5a62'],outline:'#141418',pal:{crab:{body:ramp('#5e5c58','#8e8a82','#c4c0b4','#eeeae0'),claw:ramp('#6a6660','#9c988e','#d4d0c4','#f8f6ee'),leg:ramp('#2a2a30','#3e3e46','#5a5a62','#7a7a84'),tip:ramp('#0e0e12','#18181e','#26262e','#363640'),shA:ramp('#8a8a84','#c4c4bc','#ecece4','#ffffff'),shB:ramp('#08080a','#121216','#1e1e24','#2c2c34')}}},
-  {id:'blue',name:'Blue',price:60,dot:['#3a6ac8','#f2e6c8'],outline:'#040a1a',pal:{crab:{body:ramp('#0e1e4a','#1a3a80','#3a6ac8','#7aa4f0'),claw:ramp('#142a5e','#24489a','#4a7ad8','#94bcff'),leg:ramp('#0a1430','#142852','#22407a','#3a5ea4'),tip:ramp('#04060e','#0a0e1c','#141a2e','#222a44'),shA:ramp('#1a3a2a','#2e6044','#4a8a5e','#7ab888'),shB:ramp('#3a2a0e','#6a4a1a','#9a702e','#c8a050')}}}],
+  {id:'blue',name:'Blue',price:60,dot:['#3a6ac8','#f2e6c8'],outline:'#040a1a',pal:{crab:{body:ramp('#0e1e4a','#1a3a80','#3a6ac8','#7aa4f0'),claw:ramp('#142a5e','#24489a','#4a7ad8','#94bcff'),leg:ramp('#0a1430','#142852','#22407a','#3a5ea4'),tip:ramp('#04060e','#0a0e1c','#141a2e','#222a44'),shA:ramp('#1a3a2a','#2e6044','#4a8a5e','#7ab888'),shB:ramp('#3a2a0e','#6a4a1a','#9a702e','#c8a050')}}},
+  // ---- vivids: each paints its shell, body, legs and claws; the shell keeps its shape ----
+  {id:'soda',name:'Soda can',tier:'vivid',dot:['#e0202a','#d8dce2'],outline:'#2a0606',ant:'#c8ccd4',
+   // real hermit crabs sometimes move into cans: a fizzy-pop can with a white swoosh, silver rims and printed bubbles; a fizzy-orange crab
+   R:ramp('#6a080e','#a8121a','#e0202a','#ff6a62'),Sv:ramp('#5a5e68','#9aa0aa','#d8dce2','#ffffff'),O:ramp('#7a2a04','#c0500a','#ff8a1a','#ffc07a'),Wt:ramp('#b8b4b0','#e4e0dc','#fbf9f6','#ffffff'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){if(s>0.06&&s<0.45||s>7.4)return this.Sv[s>7.7?Math.max(0,q-1):q];// silver rims at both ends
+       if(Math.abs(l-0.5*Math.sin(s*0.75+0.6))<0.3)return this.Wt[q];// the white swoosh
+       if(s>4.8&&hash(Math.floor(s*3),Math.floor(l*5)+9)>0.82)return this.Wt[Math.min(3,q+1)];// printed fizz bubbles
+       return this.R[q];}
+     if(m===M.BODY)return this.O[q];if(m===M.CLAW||m===M.CLAW2)return this.O[q===3?3:Math.min(3,q+1)>2?2:q];if(m===M.LIMB)return s>3.1&&s<3.9?this.Sv[q]:this.O[Math.max(0,q-1)];if(m===M.TOE)return this.Sv[Math.max(0,q-1)];}},
+  {id:'disco',name:'Disco ball',tier:'vivid',dot:['#c8ccd8','#9a4ad8'],outline:'#1a0a2a',ant:'#ff8ad8',
+   // a mirror-ball shell of silver and pastel tiles; a glittery purple crab with chrome claws
+   Sv:ramp('#4a4e5e','#8a90a2','#c8ccd8','#ffffff'),Pu:ramp('#2a0a4a','#4e1a7a','#7a32b0','#b070e8'),Gr:hex('#22202c'),
+   Tn:['#ff9ad8','#8ad8ff','#c8a0ff','#9affc8','#ffe08a'].map(hex),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){const ap=s<0.06,a=ap?x/2.2+y*0.15:s*1.15,b=ap?y/2.2:(l+1)*2.2,ia=Math.floor(a),ib=Math.floor(b+(ia&1)*0.5),fa=a-ia,fbb=b+(ia&1)*0.5-ib;
+       if(fa<0.1||fbb<0.09)return this.Sv[0];// the grout between mirror tiles
+       const h=hash(ia*7+3,ib*11+1),base=this.Sv[clamp(q+(h>0.6?1:0),1,3)];if(h>0.9)return hex('#ffffff');// a tile catching the light
+       return h<0.45?mixc(base,this.Tn[Math.floor(h*11)%5],0.45):base;}// some tiles reflect pastel colours
+     if(m===M.BODY)return hash(x*3+1,y*5)>0.88?this.Pu[3]:this.Pu[q];// glitter
+     if(m===M.CLAW||m===M.CLAW2)return this.Sv[q];if(m===M.LIMB)return s>3.1&&s<3.9?this.Sv[q]:this.Pu[Math.max(0,q-1)];if(m===M.TOE)return this.Sv[q];}},
+  {id:'beachball',name:'Beach ball',tier:'vivid',dot:['#e8302a','#2a7ae8'],outline:'#141a2a',ant:'#ffd23a',
+   // a beach-ball shell in red, yellow, blue and white panels with a white cap; a sunny crab with lifeguard-red claws and beach-towel legs
+   Pn:[ramp('#6a0a0a','#b01a1a','#e8302a','#ff8070'),ramp('#7a5a04','#c8960a','#ffd23a','#fff08a'),ramp('#0a2a6a','#1a4aa8','#2a7ae8','#8ab8ff'),ramp('#a8a8b0','#dcdce2','#f8f8fa','#ffffff')],
+   O:ramp('#7a3a08','#c06a14','#f8a02a','#ffd27a'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){if(s>6.6)return this.Pn[3][q];const p=Math.floor((l+1)*1.9);return this.Pn[[0,1,2,3][((p%4)+4)%4]][q];}// wide panels meeting at a white cap
+     if(m===M.BODY)return this.O[q];if(m===M.CLAW||m===M.CLAW2)return this.Pn[0][q];if(m===M.LIMB)return(Math.floor(s*1.2)%2?this.Pn[0]:this.Pn[3])[q];if(m===M.TOE)return this.Pn[2][q];}},
+  {id:'wizard',name:"Wizard's hat",tier:'vivid',dot:['#1e2a6a','#ecc440'],outline:'#0a0c24',ant:'#ecc440',
+   // its spiral shell is a starry wizard's hat: midnight blue with gold stars and crescent moons and a gold band; a purple-robed crab with silver claws
+   B:ramp('#0e1438','#1a2460','#2a3a8a','#4a5ab8'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Pu:ramp('#2a0e3a','#4a1a62','#6e2e8e','#9a54b8'),Sv:ramp('#5a6070','#9aa2b2','#d2dae6','#ffffff'),
+   paint(m,q,s,l,x,y,f){if(m===M.SHELLA){if(s>0.06&&s<0.5)return this.Gd[q];// a gold band round the brim
+       const cs=Math.floor(s/1.3),cl=Math.floor((l+1)*2.2),h=hash(cs*5+2,cl*9+4),ox=s/1.3-cs-0.5,oy=(l+1)*2.2-cl-0.5;
+       if(h>0.5){if(h>0.82){const d1=Math.hypot(ox,oy),d2=Math.hypot(ox-0.14,oy-0.1);if(d1<0.32&&d2>0.28)return this.Gd[3];}// a crescent moon
+         else{const a=Math.atan2(oy,ox),r=Math.hypot(ox,oy);if(r<0.3*(0.45+0.55*Math.abs(Math.cos(a*2.5))))return this.Gd[Math.min(3,q+1)];}}// a gold star
+       return this.B[q];}
+     if(m===M.BODY)return this.Pu[q];if(m===M.CLAW||m===M.CLAW2)return this.Sv[q];if(m===M.LIMB)return s>3.1&&s<3.9?this.Gd[q]:this.Pu[Math.max(0,q-1)];if(m===M.TOE)return this.Gd[q];}}],
+
  millipede:[
   {id:'bumblebee',name:'Bumblebee',price:40,dot:['#141210','#f0c818'],pal:{milli:{band:ramp('#6a5004','#b48c0a','#f0c818','#ffe878'),leg:ramp('#6a5a2a','#a08a44','#d0b866','#f0dc94')}}},
   {id:'ivory',name:'Ivory',price:60,dot:['#f2ead8','#c8b490'],outline:'#2a2014',pal:{milli:{body:ramp('#8a8070','#c0b6a0','#e6dcc6','#fffbf0'),band:ramp('#9a8a6a','#c8b490','#e6d6b4','#fff4dc'),leg:ramp('#a89a80','#d4c8ae','#f0e8d4','#ffffff')}}},
@@ -4861,7 +4896,7 @@ class Crab extends Pet{
     this.legs=[];for(let k=0;k<4;k++)this.legs.push({front:k<2,side:k%2?1:-1,fx:0,fy:0,sx:0,sy:0,st:0,dur:.12,stepping:false,lift:0,ax:0,ay:0,rx:0,ry:0});
     this.updateLegs(0,false);for(const L of this.legs){L.fx=L.rx;L.fy=L.ry;}
   }
-  color(m,q,s,l,x,y){const P=PAL.crab;
+  color(m,q,s,l,x,y){const P=PAL.crab,V=this.sw&&this.sw.paint?this.sw:null;if(V){const r=V.paint(m,q,s,l,x,y,this);if(r!==undefined)return m===M.SHELLA&&s<0.06&&!V.fx?mixc(r,hex('#000000'),0.28):r;}// the open mouth of a shell reads a shade deeper// skins paint the shell (s along it from the mouth, l across), body, legs and claws
     switch(m){
       case M.BODY:return P.body[q];
       case M.LIMB:return s>3.1&&s<3.9?P.tip[Math.min(3,q+1)]:P.leg[q];
@@ -5006,7 +5041,7 @@ class Crab extends Pet{
     fb.cap(A0,A1,4.4,M0,M1,3.2,M.SHELLA,3,0,4);fb.cap(M0,M1,3.2,T0,T1,1.1,M.SHELLA,3,4,8);
   }
   drawExtras(fb){// antennae as fine pixel lines
-    if(this.tuck>0.35)return;const L=4.6*this.sc*(1-this.tuck/0.35),col=hex('#c87848');
+    if(this.tuck>0.35)return;const L=4.6*this.sc*(1-this.tuck/0.35),V=this.sw,col=V&&V.ant?(V.antC??=hex(V.ant)):hex('#c87848');
     for(const sd of[-1,1]){const[x0,y0]=this.W(this.bx+3.9,sd*0.4);
       const a=this.ang+sd*(0.3+Math.sin(this.t*2.3+sd)*0.12)+this.antLag*0.7;
       const mx=x0+Math.cos(a)*L*0.5+Math.cos(a+sd*1.57)*Math.sin(this.t*3+sd)*0.5,my=y0+Math.sin(a)*L*0.5+Math.sin(a+sd*1.57)*Math.sin(this.t*3+sd)*0.5;
