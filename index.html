@@ -1834,6 +1834,12 @@ const SFX=(()=>{
     // honey bee: a sticky plip as a drop lands; robo drone: servo beeps, a laser scan, a light-show arpeggio; beehive: an angry swarm, the bees coming home, the hive's thud
     honeyPlip:()=>{tone(700,0.08,{to:1200,gain:0.022});noise(0.05,{filter:'lowpass',freq:900,gain:0.02});},
     droneBeep:()=>{tone(1800,0.06,{type:'square',gain:0.018});tone(2400,0.06,{type:'square',gain:0.018,delay:0.08});},
+    shuriken:()=>{for(let i=0;i<3;i++)noise(0.05,{filter:'bandpass',freq:3200+i*500,q:3,gain:0.03,delay:i*0.06});tone(4200,0.05,{type:'triangle',gain:0.012,delay:0.3});},
+    ninjaPoof:()=>{noise(0.4,{filter:'lowpass',freq:900,gain:0.08});tone(240,0.22,{to:80,gain:0.022});},
+    ninjaShing:()=>{noise(0.06,{filter:'highpass',freq:5000,gain:0.03});tone(2600,0.55,{to:2560,gain:0.028});tone(3900,0.4,{gain:0.012,delay:0.01});},
+    chainThrow:()=>{noise(0.14,{filter:'bandpass',freq:2600,q:2,gain:0.035});for(let i=0;i<3;i++)tone(3000+i*400,0.03,{type:'triangle',gain:0.02,delay:0.05+i*0.04});},
+    glitchBlip:()=>{for(let i=0;i<4;i++)tone([880,1760,660,1320][i]*(0.9+Math.random()*0.2),0.03,{type:'square',gain:0.016,delay:i*0.035});},
+    glitchCrash:()=>{noise(0.32,{filter:'bandpass',freq:1800,q:0.7,gain:0.05});for(let i=0;i<6;i++)tone(200+Math.random()*1800,0.04,{type:'square',gain:0.018,delay:i*0.045});tone(90,0.3,{type:'sawtooth',to:45,gain:0.025});},
     droneScan:()=>{tone(600,0.6,{type:'sawtooth',to:2400,gain:0.02,vib:[12,40]});noise(0.5,{filter:'highpass',freq:6000,gain:0.012});},
     droneShow:()=>{[523,659,784,1047,784,1319].forEach((f,i)=>tone(f,0.12,{type:'square',gain:0.014,delay:i*0.09}));},
     hiveAngry:()=>{noise(0.8,{freq:300,to:700,q:3,gain:0.06});tone(140,0.8,{type:'sawtooth',to:180,gain:0.03,vib:[22,12]});},
@@ -1945,7 +1951,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={shuriken:0.35,ninjaPoof:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -3750,7 +3756,85 @@ const SWATCHES={
   chameleon:[
     {id:'highblue',name:'High-blue',price:40,dot:['#2a8ab0','#e8c828'],pal:{cham:{body:ramp('#0e3044','#185a7a','#2a8ab0','#6ac4e4'),band:ramp('#6a5a08','#b4980e','#e8c828','#fff07a'),exBody:ramp('#0a2a5a','#16509a','#2a80d8','#7ab8ff'),exBand:ramp('#7a3a06','#c8620e','#f49024','#ffc46a')}}},
     {id:'sunset',name:'Sunset',price:40,dot:['#d07a24','#c8301e'],pal:{cham:{body:ramp('#5a2a08','#9a4a12','#d07a24','#f4b060'),band:ramp('#4a0a0a','#8a1a14','#c8301e','#f06a4a'),exBody:ramp('#6a3a06','#b4660e','#ec9a20','#ffd06a'),exBand:ramp('#5a0a1a','#a01a30','#e0304a','#ff7a8a'),stripe:ramp('#7a6a3a','#b8a868','#e6dca0','#fffbe0')}}},
-    {id:'translucent',name:'Translucent',price:60,dot:['#acd4a6','#a8d4c0'],outline:'#14241a',pal:{cham:{body:ramp('#4a6a4a','#7aa47a','#acd4a6','#e2fadc'),band:ramp('#4a6a5a','#78a490','#a8d4c0','#dcfaee'),dark:ramp('#3a4a3a','#5a6e5a','#7e947e','#a6bca6')}}}],
+    {id:'translucent',name:'Translucent',price:60,dot:['#acd4a6','#a8d4c0'],outline:'#14241a',pal:{cham:{body:ramp('#4a6a4a','#7aa47a','#acd4a6','#e2fadc'),band:ramp('#4a6a5a','#78a490','#a8d4c0','#dcfaee'),dark:ramp('#3a4a3a','#5a6e5a','#7e947e','#a6bca6')}}},
+    // ---- vivids: each restyles its colour change too (calm, excited, scared, sleepy) ----
+    {id:'traffic',name:'Traffic light',tier:'vivid',dot:['#f2c418','#2a2d38'],outline:'#3a2a04',
+     H:ramp('#7a5a04','#c4960a','#f2c418','#fff07a'),K:ramp('#1a1c26','#2a2d3a','#3e4252','#5a6072'),Wt:ramp('#9aa0a8','#c8ccd2','#e8ecf0','#ffffff'),
+     L:[[ramp('#20101a','#2c141e','#3a1a24','#4a222c'),ramp('#a01010','#e02a1a','#ff5a3a','#ffc0a8')],[ramp('#201a14','#2c2218','#3a2c1e','#4a3824'),ramp('#b84a04','#f07a10','#ffa030','#ffe0a8')],[ramp('#101e18','#16281e','#1e3426','#284230'),ramp('#0a8a3a','#1ad05a','#5af08a','#d0ffd8')]],
+     paint(m,q,s,l,x,y,f){const md=f.mood,on=[md.dark*(1-md.pale),md.ex*(1-md.dark)*(1-md.pale),(1-md.ex)*(1-md.dark)*(1-md.pale)],dim=1-md.pale*0.25-md.dark*0.15,H=q2=>md.pale>0.05||md.dark>0.05?mixc(this.H[q2],this.K[q2],1-dim):this.H[q2];
+       if(m===M.BODY){const al=Math.abs(l),R=chamR(f,s);
+         if(s<4.6)return al<0.32&&s>1.2?H(q):this.K[q];// a dark visor hood for a face, a yellow crest
+         for(let i=0;i<3;i++){const c=6.4+i*3.9,d=Math.hypot(s-c,l*R);if(d<1.6+on[i]*0.35){const w=on[i],L=this.L[i];if(w>0.5&&d<0.75&&s<c&&l<0)return mixc(L[1][3],hex('#ffffff'),0.6);return mixc(L[0][Math.min(q,2)],L[1][q],w);}if(d<2.05)return this.K[Math.max(0,q-1)];}// three big round lenses in dark hoods: red, amber, green
+         if(s>4.6&&s<16.3&&al*R<2.2)return this.K[Math.min(3,q+1)];// on a dark face plate down its back
+         if(s>f.len-3.2)return this.K[q];// a dark tail tip
+         return H(q);}
+       if(m===M.LIMB)return H(Math.max(0,q-1));if(m===M.TOE)return this.K[q];if(m===M.EYE)return H(q);if(m===M.LID)return this.K[q];}},
+    {id:'moodring',name:'Mood ring',tier:'vivid',dot:['#1aa096','#e8c040'],outline:'#0a2224',
+     G:ramp('#6a4a0a','#b08414','#e8c040','#fff0a0'),
+     calm:{A:ramp('#0a3a3a','#106a64','#1aa096','#5ad8c8'),B:ramp('#1a5a4a','#2a9070','#4ac89a','#a8f6d6')},
+     ex:{A:ramp('#2a0a5a','#4a1a9a','#7a3ad8','#b88aff'),B:ramp('#0a2a6a','#1a4aaa','#2a7ae8','#8ac0ff')},
+     dark:{A:ramp('#14121c','#22202c','#32303e','#4a4858'),B:ramp('#5a3a06','#9a640e','#d89a20','#ffd06a')},
+     pale:{A:ramp('#3a3a42','#5a5a64','#80808c','#b0b0bc'),B:ramp('#4a4640','#706a62','#9a948a','#ccc6bc')},
+     paint(m,q,s,l,x,y,f){const C=chamMix(f,this);
+       if(m===M.BODY){const al=Math.abs(l);
+         if(al>0.5&&al<0.66&&s>4.5&&s<f.len*0.5)return this.G[q];// a fine gold line along each side, like the ring's band
+         if(s>16.5&&((s-16.5)%3.2)<0.55)return this.G[q];// gold rings round the tail
+         if(s<4.6&&al<0.12)return this.G[Math.min(3,q+1)];// a gold ridge down the crest
+         const w=Math.sin(s*0.55+2.0*Math.sin(l*2.0+s*0.3));// the liquid-crystal swirl
+         if(q===3&&l<-0.15&&l>-0.5&&s>4.6&&s<16)return mixc(C.B[3],hex('#ffffff'),0.5);// the polished dome's shine
+         return(Math.abs(w-0.15)<0.14?C.B[Math.min(3,q+1)]:w>0.15?C.B[q]:C.A[q]);}
+       if(m===M.LIMB)return C.A[q];if(m===M.TOE)return this.G[q];if(m===M.EYE)return this.G[q];if(m===M.LID)return C.A[q];}},
+    {id:'crayon',name:'Crayon',tier:'vivid',dot:['#3aba3a','#1e4a1e'],outline:'#1e2440',
+     P:ramp('#b8ae96','#dcd2bc','#f2ead6','#fffaf0'),
+     // a whole wax crayon: the head is the sharpened tip, a paper wrapper round its middle, the tail the blunt end. Each mood is a different crayon
+     calm:{A:ramp('#1a6a22','#2aa034','#4ccc4a','#a0f08e'),W:ramp('#0e3414','#16481c','#1e5c26','#2a7032')},
+     ex:{A:ramp('#a03406','#e0600e','#ff8a2a','#ffc888'),W:ramp('#4a1606','#66200a','#822c10','#9a3a18')},
+     dark:{A:ramp('#4a2c1a','#6a4228','#8e5c38','#b88250'),W:ramp('#1e140e','#2a1c14','#38261a','#463222')},
+     pale:{A:ramp('#5a7aaa','#86a8d6','#b0d0f2','#e0f0ff'),W:ramp('#2c3c5a','#3a4c6e','#4a5e84','#5c7298')},
+     paint(m,q,s,l,x,y,f){const C=chamMix(f,this),al=Math.abs(l),R=chamR(f,s),L=f.len,w0=5.0,w1=14.2;
+       const wax=()=>{if(l<-0.18&&l>-0.5)return C.A[3];if(l>0.62)return C.A[0];return C.A[hash(Math.floor(s*1.5),3)>0.8?Math.max(1,q-1):Math.max(1,q)];};// glossy wax: a long shine down one side
+       if(m===M.BODY){
+         if(s<4.6)return C.A[[1,3,2,3,1,0][clamp(Math.floor((l+1)*3),0,5)]];// the sharpened tip, cut in facets
+         if(s<w0||s>w1)return wax();// bare wax either side of the wrapper
+         const wv=0.25*Math.sin(l*5.5);
+         for(const c of[w0+0.8,w1-0.8])if(Math.abs(s-c-wv)<0.5)return this.P[q>1?3:2];// wavy printed lines at both ends of the wrapper
+         const mid=(w0+w1)/2;if(((s-mid)/1.1)**2+(l*R/1.0)**2<1)return C.A[3];// a small bright oval on the label// the paper label, with a line of print
+         return C.W[clamp(q,1,3)];}// a matte paper wrapper, a deeper shade than the wax
+       if(m===M.LIMB)return C.A[clamp(q,1,3)];if(m===M.TOE)return C.A[1];if(m===M.EYE)return C.A[q];if(m===M.LID)return C.A[1];}},
+    {id:'thermal',name:'Thermal camera',tier:'vivid',dot:['#f47c14','#5a0a8a'],outline:'#140a3a',
+     I:['#080830','#1c0a5a','#4a0a8a','#8a1480','#c82c50','#ec5c1c','#f8980e','#fcd23a','#fff4b0'].map(hex),
+     paint(m,q,s,l,x,y,f){const md=f.mood,al=Math.abs(l);let T;
+       if(m===M.BODY){T=s<4.6?0.66-al*0.15:s<16.5?0.64-al*al*0.22:0.56-(s-16.5)/13*0.4;if(al>0.5&&al<0.72&&s>4.5&&s<f.len*0.5)T-=0.07;if(s>=4.6&&s<16.5&&(Math.floor((s-4.6)/3.2)&1))T-=0.04;}// warm core, cooling toward its edges and down the tail
+       else if(m===M.LIMB)T=0.4;else if(m===M.TOE)T=0.22;else if(m===M.EYE)T=0.86;else if(m===M.LID)T=0.6;else if(m===M.TONGUE)T=0.93;else return;
+       T+=0.26*md.ex-0.32*md.dark-0.2*md.pale+(q-1.5)*0.035;// excited runs hot, scared goes cold, asleep cools down
+       return this.I[clamp(Math.floor(T*9),0,8)];}},
+    // ---- special ----
+    {id:'glitch',name:'Glitch',tier:'special',fx:'glitch',dot:['#5af03a','#ff2aa8'],outline:'#08281a',
+     // a corrupted-file chameleon: digital lime with cyan bands in a dither, scanlines and stuck pixels; its colour changes happen as glitches
+     calm:{A:ramp('#127a2a','#1eb03a','#5af03a','#c0ff8a'),B:ramp('#0a5a7a','#0e8ab0','#1ad0e8','#a0f8ff')},
+     ex:{A:ramp('#7a0a5a','#c0148a','#ff2aa8','#ffa0e0'),B:ramp('#0a4a8a','#1a7ad8','#3ac0ff','#c0ecff')},
+     dark:{A:ramp('#1a1c22','#2c2f38','#454956','#686e7e'),B:ramp('#5a0a0a','#a01414','#e8282a','#ff9a8a')},
+     pale:{A:ramp('#1a2244','#2a3666','#3e4e8a','#6a7cb4'),B:ramp('#2a1a44','#422a6a','#5e3e90','#8a6ab8')},
+     paint(m,q,s,l,x,y,f){const C=chamMix(f,this),sl=(y&1)?Math.max(0,q-1):q,al=Math.abs(l);// scanlines: every other row a shade darker
+       if(m===M.BODY){if(hash(x*13+Math.floor(f.t*3),y*7+1)>0.985)return hex('#ffffff');// a stuck pixel, now and then
+         if(al>0.48&&al<0.72&&s>4.5&&s<f.len*0.5)return C.B[Math.min(3,sl+1)];
+         const band=s>=4.6&&(Math.floor((s-4.6)/3.2)&1);return band?((x+y)&1?C.B:C.A)[sl]:C.A[sl];}// the bands in a pixel dither
+       if(m===M.LIMB)return C.A[sl];if(m===M.TOE)return C.B[sl];if(m===M.EYE)return C.B[Math.min(3,sl+1)];if(m===M.LID)return C.A[sl];}},
+    // ---- mythic ----
+    {id:'ninja',name:'Ninja',tier:'mythic',fx:'ninja',dot:['#2e3660','#d42a2a'],outline:'#0e1026',snd:{thwip:'chainThrow'},
+     // an indigo-wrapped shinobi: masked face with just its eyes showing (still changing colour with its mood), a red headband with long fluttering tails,
+     // a katana across its back, a tail wrapped like a sword grip, tabi feet. Its tongue becomes a chain with a blade; startled, it vanishes in a smoke bomb
+     S:ramp('#1e2448','#2e3668','#44508e','#6672b2'),Wr:ramp('#4a5478','#6a76a0','#94a0c6','#c0c8e6'),Rd:ramp('#5a0a12','#9a161e','#d42a2a','#ff7a6a'),
+     Lq:ramp('#26121a','#3a1c26','#542a34','#743c44'),Gd:ramp('#6a4a0a','#b08414','#e8c040','#fff0a0'),St:ramp('#566070','#98a2b0','#d2dae4','#ffffff'),Cr:ramp('#8a7a5a','#c4b48a','#e8dcb8','#fff8e4'),
+     paint(m,q,s,l,x,y,f){const al=Math.abs(l);
+       if(m===M.BODY){
+         if(s<4.6){if(s>3.5)return this.Rd[q];if(s>1.7&&al>0.28)return f.cr.body[q];return this.S[q];}// masked snout, a slit of skin round the eyes, the headband
+         if(s>16.4)return((s*1.15+l*1.3)%1.5)<0.42?this.Wr[q]:this.S[q];// the tail wrapped like a sword grip
+         if(Math.abs(s-12.2)<0.55)return this.Wr[Math.max(0,q-1)];// a sash
+         if(Math.abs((s-4.6)-(l+1)*2.4)<0.4&&s<11)return this.S[Math.min(3,q+1)];// a crossed wrap over the chest
+         return this.S[q];}
+       if(m===M.LIMB)return this.S[q];if(m===M.TOE)return this.Wr[Math.min(3,q+1)];if(m===M.EYE)return f.cr.body[q];if(m===M.LID)return this.S[q];
+       if(m===M.CLAW)return this.Rd[q];if(m===M.SHELLA)return this.Lq[q];if(m===M.SHELLB)return((x+y)&1)?this.Cr[Math.min(3,q+1)]:this.S[q];if(m===M.F_GEM||m===M.TONGUE)return this.St[q];if(m===M.STAR)return this.Gd[q];}}],
   dragon:[
     {id:'red',name:'Red',price:40,dot:['#d05a30','#e64a20'],pal:{dragon:{base:ramp('#5a1e10','#9a361c','#d05a30','#f4946a'),orange:ramp('#6a1408','#b02a10','#e64a20','#ff8a5a'),light:ramp('#8a5040','#c88068','#f0b49a','#ffe0d0')}}},
     {id:'citrus',name:'Citrus',price:40,dot:['#e8c030','#f4a624'],pal:{dragon:{base:ramp('#6a5008','#b08a14','#e8c030','#fff07a'),orange:ramp('#7a4a06','#c8780e','#f4a624','#ffd06a'),light:ramp('#8a8040','#c8bc6a','#f0e6a0','#fffbd8')}}},
@@ -5079,6 +5163,10 @@ class GSnail extends Walker{
 // =====================================================================
 //  Veiled chameleon: rocking leaf-walk, spiral tail, turret eyes, ballistic tongue, mood colours.
 // =====================================================================
+// a chameleon skin's own mood looks (calm, ex, dark = scared, pale = sleepy), blended the same way as its normal colours
+function chamMix(f,V){if(f.vc&&f._mt===f.t&&f._mv===V)return f.vc;const m=f.mood,mx=(a,b,t)=>t<=0.001||!b?a:a.map((c,i)=>mixc(c,b[i],t)),o={};
+  for(const k in V.calm){let r=mx(V.calm[k],V.ex[k],m.ex);r=mx(r,V.pale[k],m.pale);r=mx(r,V.dark[k],m.dark);o[k]=r;}f._mt=f.t;f._mv=V;return f.vc=o;}
+const chamR=(f,s)=>f.radiusAt(clamp(s/((f.n-1)*f.seg),0,1));
 class Chameleon extends Walker{
   constructor(world,x,y){
     super(world,'chameleon',x,y);this.curl=1;this.curlDir=Math.random()<0.5?1:-1;
@@ -5091,7 +5179,8 @@ class Chameleon extends Walker{
     body=mix(body,P.dark,m.dark);band=mix(band,P.dark,m.dark*0.85);
     this.cr={body,band,stripe:mix(P.stripe,P.dark,m.dark*0.6)};
   }
-  color(m,q,s,l,x,y){const C=this.cr;
+  color(m,q,s,l,x,y){const V=this.sw&&this.sw.paint?this.sw:null;if(V){const r=V.paint(m,q,s,l,x,y,this);if(r!==undefined)return r;}// skins paint their own pattern; this.mood says how calm, excited, scared or sleepy it is
+    const C=this.cr;
     switch(m){
       case M.BODY:{
         if(Math.abs(l)>0.48&&Math.abs(l)<0.72&&s>4.5&&s<this.len*0.5)return C.stripe[q];
@@ -5117,7 +5206,7 @@ class Chameleon extends Walker{
   canStrike(p){const m=this.mouthScreen(),d=Math.hypot(p.x-m.x,p.y-p.h-m.y),hd=this.pts[0];
     return d<27&&p.h<20&&Math.abs(wrapA(Math.atan2(p.y-hd.y,p.x-hd.x)-this.ang))<0.32;}
   startStrike(p){const miss=Math.random()<(p.h>2?0.2:0.06),m=this.mouthScreen();
-    this.tg={t:0,p,caught:false,tx:m.x,ty:m.y,ox:miss?rand(-6,6):0,oy:miss?rand(-6,6):0,fx:null,fy:null};if(!this.preview)SFX.play('thwip');}
+    this.tg={t:0,p,caught:false,tx:m.x,ty:m.y,ox:miss?rand(-6,6):0,oy:miss?rand(-6,6):0,fx:null,fy:null};if(!this.preview)SFX.play(this.sw&&this.sw.snd&&this.sw.snd.thwip||'thwip');}
   updateStrike(dt){
     const T=this.tg;if(!T)return 'miss';T.t+=dt;this.stop(dt);const m=this.mouthScreen(),p=T.p;
     const OUT=0.09,HOLD=0.05,IN=0.2,ps={x:p.x+T.ox,y:p.y-p.h+T.oy};
@@ -5141,14 +5230,57 @@ class Chameleon extends Walker{
       if(this.prey&&(st==='hunt'||st==='strike')){const hd=this.pts[0];this.eyeN[i]=clamp(wrapA(Math.atan2(this.prey.y-hd.y,this.prey.x-hd.x)-this.headAng),-1.6,1.6);}
       else if(this.eyeT[i]<=0){this.eyeT[i]=rand(0.5,2.2);this.eyeN[i]=rand(-1.7,1.7);}
       this.eyeA[i]+=(this.eyeN[i]-this.eyeA[i])*Math.min(1,dt*8);}
+    if(this.fx)this.skinUpd(dt);
   }
+  get fx(){return this.sw&&this.sw.fx;}
+  draw(fb){if(this.fx==='ninja'){for(const q of this.stars||[])for(let i=0;i<4;i++){const a=q.a+i*Math.PI/2;fb.cap(q.x,q.y,0.85,q.x+Math.cos(a)*2.5,q.y+Math.sin(a)*2.5,0.22,M.F_GEM,3,0,0,0.5);}// stars spin as they fly, then stick in the ground
+      if(this.nj&&!this.nj.moved)return;super.draw(fb);this.drawNinja(fb,-this.h);return;}super.draw(fb);}
+  // the ninja's kit: a katana across its back with the hilt over its shoulder, and the headband's knot and long tails streaming behind its head
+  drawNinja(fb,oy){const P=(s,o)=>{const e=this.pointAt(s);return{x:e.x-e.fy*o*e.r,y:e.y+e.fx*o*e.r+oy,fx:e.fx,fy:e.fy};};
+    const a=P(15.2,0.85),b=P(6.4,-0.85),dx=b.x-a.x,dy=b.y-a.y,dl=Math.hypot(dx,dy)||1,hx=b.fx*0.55+b.fy*0.85,hy=b.fy*0.55-b.fx*0.85,hl=Math.hypot(hx,hy),ux=hx/hl,uy=hy/hl;// the hilt pokes out over its shoulder
+    fb.cap(a.x-ux*1.5,a.y-uy*1.5,0.7,b.x,b.y,0.85,M.SHELLA,4,0,0,0.6);fb.cap(b.x,b.y,1.15,b.x,b.y,1.15,M.STAR,5,0,0,0.9);fb.cap(b.x+ux*0.7,b.y+uy*0.7,0.68,b.x+ux*4.6,b.y+uy*4.6,0.62,M.SHELLB,5,0,0,0.8);fb.cap(b.x+ux*4.9,b.y+uy*4.9,0.6,b.x+ux*4.9,b.y+uy*4.9,0.6,M.STAR,5,0,0,0.9);// lacquered scabbard, gold guard, wrapped hilt and pommel
+    const sd=this.curlDir||1,k=P(4.0,0.85*sd),sp=Math.min(1,this.speed/12);
+    for(const j of[0,1]){let px=k.x,py=k.y,ang=Math.atan2(-k.fy,-k.fx)-sd*(0.75+j*0.45)*(1-sp*0.5);// trailing back from the knot, flapping in the breeze and streaming out as it runs
+      for(let i=0;i<5;i++){ang+=Math.sin(this.t*(7+sp*6)+i*1.3+j*2)*(0.22+sp*0.12)+sd*0.1;const nx=px+Math.cos(ang)*2.1,ny=py+Math.sin(ang)*2.1;fb.cap(px,py,0.75-i*0.07,nx,ny,0.68-i*0.07,M.CLAW,4,0,0,0.5);px=nx;py=ny;}}
+    fb.cap(k.x,k.y,0.85,k.x,k.y,0.85,M.CLAW,4,0,0,0.8);}
+  startle(x,y){super.startle(x,y);if(this.fx==='ninja'&&this.state==='flee'&&!this.nj){const h=this.pts[0],k=0.7;// a smoke bomb: gone in a puff, then back a good way off
+      this.nj={t:0,dx:(this.tx-h.x)*k,dy:(this.ty-h.y)*k,moved:false};this.puff(h.x,h.y-this.h,9);if(!this.preview)SFX.play('ninjaPoof');}}
+  puff(x,y,n){const S=this.smoke||(this.smoke=[]);for(let i=0;i<n;i++){const a=rand(TAU),v=rand(6,16);S.push({x:x+rand(-2,2),y:y+rand(-2,2),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7-4,r:rand(1.6,3),t:0,life:rand(0.7,1.2)});}}
+  skinUpd(dt){const fx=this.fx;
+    if(this.smoke){for(const p of this.smoke){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*3;p.vy=p.vy*(1-dt*3)-dt*3;p.r+=dt*2.2;}this.smoke=this.smoke.filter(p=>p.t<p.life);if(!this.smoke.length)this.smoke=null;}
+    if(fx==='ninja'){const S=this.stars||(this.stars=[]);if(this.state==='dance'){this.starT=(this.starT||0)-dt;if(this.starT<=0&&S.length<6){this.starT=0.75;const m=this.mouthScreen(),a=this.headAng+rand(-0.7,0.7);// its dance: a flourish of throwing stars
+          S.push({x:m.x,y:m.y+this.h,vx:Math.cos(a)*70,vy:Math.sin(a)*70,t:0,a:0});if(!this.preview)SFX.play('shuriken');}}
+      for(const q of S){q.t+=dt;if(q.t<0.32){q.x+=q.vx*dt;q.y+=q.vy*dt;q.a+=dt*30;}}this.stars=S.filter(q=>q.t<2.6);}
+    if(fx==='ninja'&&this.nj){const N=this.nj;N.t+=dt;if(!N.moved&&N.t>=0.3){N.moved=true;for(const q of this.pts){q.x+=N.dx;q.y+=N.dy;q.px=q.x;q.py=q.y;}
+        for(const L of this.legs)for(const[a,b]of[['ax','ay'],['rx','ry'],['fx','fy'],['sx','sy']]){L[a]+=N.dx;L[b]+=N.dy;}const h=this.pts[0];this.puff(h.x,h.y-this.h,5);if(!this.preview)SFX.play('ninjaShing');}
+      if(N.t>0.6)this.nj=null;}
+    if(fx==='glitch'){const g=this.gl||(this.gl={k:0,next:rand(2,5),dom:'calm',seed:0}),m=this.mood,dom=m.dark>0.5?'dark':m.pale>0.5?'pale':m.ex>0.5?'ex':'calm';
+      if(this.state!=='sleeping'){g.next-=dt;if(g.next<=0){g.next=rand(2.5,6);g.k=Math.max(g.k,0.45);if(!this.preview)SFX.play('glitchBlip');}}// small glitches now and then
+      if(dom!==g.dom){g.dom=dom;g.k=Math.max(g.k,dom==='dark'?1:0.75);if(!this.preview)SFX.play(dom==='dark'?'glitchCrash':'glitchBlip');}// every colour change comes as a glitch; a fright crashes it
+      g.k=Math.max(0,g.k-dt*(g.k>0.6?1.4:2.4));g.seed=Math.floor(this.t*18);}}
+  // smoke-bomb puffs: soft grey-violet balls, lit from the top left, thinning as they spread
+  drawSmoke(fb){for(const p of this.smoke){const k=1-p.t/p.life,R=p.r;for(let y=Math.floor(p.y-R);y<=p.y+R;y++)for(let x=Math.floor(p.x-R);x<=p.x+R;x++){const dx=x+.5-p.x,dy=y+.5-p.y,d=Math.hypot(dx,dy)/R;if(d>1)continue;
+      const lit=clamp(0.55-(dx+dy)/(R*2.4),0,1);pmix(fb,x,y,mixc(hex('#5a5670'),hex('#d8d4e6'),lit),Math.min(0.85,k*1.3)*(1-d*d*0.6));}}}
+  // the glitch: an RGB split round its edges, and in a burst, torn rows slid sideways and scrambled blocks
+  drawExtras(fb){if(this.smoke)this.drawSmoke(fb);if(this.fx!=='glitch')return;const g=this.gl||{k:0,seed:0},W=fb.w,H=fb.h,mat=fb.mat,px=fb.px,k=g.k;if(fb.bx1<0)return;
+    const x0=Math.max(0,fb.bx0-4),x1=Math.min(W-1,fb.bx1+4),y0=Math.max(0,fb.by0-2),y1=Math.min(H-1,fb.by1+2),rnd=(a,b)=>hash(g.seed*7+a,b*13+3),on=i=>mat[i]!==0;
+    const near=(x,y)=>on(y*W+x)||(x>0&&on(y*W+x-1))||(x<W-1&&on(y*W+x+1))||(y>0&&on(y*W+x-W))||(y<H-1&&on(y*W+x+W));
+    const off=2+Math.round(k*2),a=0.3+k*0.45,R=hex('#ff2a5a'),Cy=hex('#2af0ff');
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(near(x,y))continue;// colour fringes just outside the outline, red on one side and cyan on the other
+      if(x+off<=x1&&on(y*W+x+off))pmix(fb,x,y,R,a);else if(x-off>=x0&&on(y*W+x-off))pmix(fb,x,y,Cy,a);}
+    if(k<0.2)return;
+    const n=1+Math.floor(k*3);for(let j=0;j<n;j++){const ry=y0+Math.floor(rnd(j,1)*(y1-y0+1)),rh=1+Math.floor(rnd(j,2)*2.5),sh=Math.round((rnd(j,3)-0.5)*2*(1+k*3));if(!sh)continue;// torn rows slid sideways
+      for(let y=ry;y<Math.min(y1+1,ry+rh);y++){const row=px.slice(y*W+x0,y*W+x1+1);for(let x=x0;x<=x1;x++){const sx=x-sh;if(sx>=x0&&sx<=x1)px[y*W+x]=row[sx-x0];}}}
+    const P=['#ff2aa8','#2af0ff','#5af03a','#ffffff','#ffe02a'].map(hex),nb=Math.floor(k*5);for(let j=0;j<nb;j++){const bx=x0+Math.floor(rnd(j,5)*(x1-x0)),by=y0+Math.floor(rnd(j,6)*(y1-y0)),c=P[Math.floor(rnd(j,7)*5)];// scrambled blocks
+      for(let y=by;y<by+2;y++)for(let x=bx;x<bx+3;x++)if(x<=x1&&y<=y1&&on(y*W+x))px[y*W+x]=c;}}
   drawEyes(fb,oy){
     const sp=this.sp,e=this.pointAt(sp.eyeS),px=-e.fy,py=e.fx,closed=this.eyesClosed||this.blink>0;
     [-1,1].forEach((sd,i)=>{const ex=e.x+px*sd*e.r*sp.eyeOut,ey=e.y+py*sd*e.r*sp.eyeOut+oy;
       fb.cap(ex,ey,sp.eyeR,ex,ey,sp.eyeR,M.EYE,3);
       if(!closed){const a=this.headAng+this.eyeA[i],qx=ex+Math.cos(a)*0.9,qy=ey+Math.sin(a)*0.9;fb.cap(qx,qy,.55,qx,qy,.55,M.PUPIL,3,0,0,2);}});
   }
-  drawTongue(fb,oy){
+  drawTongue(fb,oy){if(this.fx==='ninja'){if(!this.tg)return;const m=this.mouthScreen(),T=this.tg,dx=T.tx-m.x,dy=T.ty-m.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;// a chain with a blade on the end
+      for(let t=0.8;t<d;t+=1.7)fb.cap(m.x+ux*t,m.y+uy*t,0.5,m.x+ux*t,m.y+uy*t,0.5,M.F_GEM,5,0,0,0.8);fb.cap(T.tx-ux*0.6,T.ty-uy*0.6,1.0,T.tx+ux*2.2,T.ty+uy*2.2,0.25,M.F_GEM,5,0,0,1);return;}
     if(!this.tg)return;const m=this.mouthScreen(),T=this.tg;
     fb.cap(m.x,m.y,.75,T.tx,T.ty,.8,M.TONGUE,5);fb.cap(T.tx,T.ty,1.7,T.tx,T.ty,1.7,M.TONGUE,5);
   }
