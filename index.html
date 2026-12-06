@@ -4271,7 +4271,7 @@ const SWATCHES={
      if(m===M.TOE){if(s>=20)return this.G[q];return((Math.floor(s*2))%2)?this.R[q]:this.Cr[q];}// candy-rope arms
      if(m===M.EYE)return this.Cr[q];if(m===M.LID)return this.R[q];}},
   // ---- special ----
-  {id:'magician',name:'Stage magician',tier:'special',fx:'decoy',dot:['#3a1a5e','#ecc440'],outline:'#120618',ink:'#2a1040',dbl:'magic',
+  {id:'magician',name:'Stage magician',tier:'special',fx:'decoy',noInk:1,dot:['#3a1a5e','#ecc440'],outline:'#120618',ink:'#2a1040',
    // a stage magician: midnight-purple velvet scattered with gold stars, a fin skirt like a cape with a red lining, white-gloved arms, and a wand for feeding tentacles.
    // Its trick: spooked, it vanishes in a puff, leaving a purple ink double behind that goes poof into a flurry of playing cards
    Pu:ramp('#140a24','#26143e','#3a1a5e','#5a2e86'),Rd:ramp('#4a0a14','#7a1222','#b0203a','#e0505e'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Gl:ramp('#a8a4b0','#d8d6e0','#f6f4fa','#ffffff'),Wd:ramp('#08070a','#141218','#24222a','#3a3842'),
@@ -4286,7 +4286,7 @@ const SWATCHES={
      if(m===M.EYE)return this.Gd[q];if(m===M.LID)return this.Pu[q];}},
   // ---- mythics ----
   {id:'ufo',name:'UFO',tier:'mythic',fx:'ufo',sc:1.35,noInk:1,dot:['#b8c4d0','#4af0a0'],outline:'#0c1420',snd:{swish:'ufoBeam'},
-   // a flying saucer: a silver disc with a spinning rim and a ring of chasing lights, a glass dome with the cuttlefish inside looking out, tentacles dangling underneath.
+   // a flying saucer: a silver disc with a spinning rim and a ring of chasing lights, a glass dome with the cuttlefish inside at the controls.
    // Its strike is a tractor beam, and spooked it warps away instead of inking
    Mt:ramp('#3e4a5c','#6e7e94','#aebccc','#eef4fa'),Dk:ramp('#161e2a','#242e3e','#364256','#4e5c72'),Sk:ramp('#1e4a34','#2e7048','#46a064','#86d898'),
    Tn:ramp('#1a3a2e','#2a5a44','#3e8060','#6ab48a'),Ey:ramp('#2a1a3a','#4a2e6a','#7a4aa8','#c8a0ff'),
@@ -6456,7 +6456,7 @@ class Kraken extends Pet{
 // it lives in the world's particles so it stays where it was left, then goes poof into a flurry of playing cards
 const INK_DOUBLE={outline:hex('#120618'),seam:0,Ik:ramp('#120820','#22103a','#3a1a5e','#6a3e9a'),Gd:hex('#ffe680'),
   color(m,q,s,l,x,y){if(m===2)return hex('#ecc440');if(hash(x*7+Math.floor(this.t*5),y*3)>0.96)return this.Gd;return vnoise(x*0.35+this.t*0.6,y*0.35)>0.62?this.Ik[2]:this.Ik[Math.max(0,q-1)];}};// purple ink with gold glints
-function drawInkDouble(fb,D,wt){const t=D.max-D.life,c=Math.cos(D.ang),sn=Math.sin(D.ang),k=0,sc=D.sc*(1+t*0.05);INK_DOUBLE.t=wt;if(t>1.6)return;
+function drawInkDouble(fb,D,wt){const t=D.max-D.life,c=Math.cos(D.ang),sn=Math.sin(D.ang),k=0,sc=D.sc*(1+t*0.03);INK_DOUBLE.t=wt;if(t>3.3)return;const fade=Math.min(1,t/0.25,(3.3-t)/0.35);
   const P=(u,v)=>[D.x+(u*c-v*sn)*sc,D.y+(u*sn+v*c)*sc],cap=(u0,v0,r0,u1,v1,r1,m=1)=>{const[a0,a1]=P(u0,v0),[b0,b1]=P(u1,v1);fb.cap(a0,a1,r0*sc,b0,b1,r1*sc,m,1,0,0,0.4);};
   freshLayer(fb,()=>{if(k<1){const g=1-k*0.75;
       cap(-5.6,0,2.0*g,-1,0,3.3*g);cap(-1,0,3.3*g,2.2,0,2.4*g);cap(3.6,0,1.9*g,4.9,0,1.4*g);
@@ -6464,16 +6464,23 @@ function drawInkDouble(fb,D,wt){const t=D.max-D.life,c=Math.cos(D.ang),sn=Math.s
       for(const sd of[-1,1])cap(3.5,sd*2.45,0.75*g,3.5,sd*2.45,0.75*g,2);}
     if(k>0)for(let i=0;i<12;i++){const a=i/12*TAU+D.ang,d=(2.5+k*7)*(0.6+hash(i,7)*0.6),r=Math.max(0,(1.6-k*1.2)*(0.7+hash(i,3)*0.6)*(1-Math.max(0,t-2.6)/0.8));// breaking up into drifting wisps
       if(r>0.35){const x=D.x+Math.cos(a)*d*0.9-c*k*3,y=D.y+Math.sin(a)*d*0.6-sn*k*3;fb.cap(x,y,r*sc*0.7,x+Math.cos(a+1.4)*k*2,y+Math.sin(a+1.4)*k*2,r*sc*0.4,1,1,0,0,0.4);}}
-    composite(fb,INK_DOUBLE,{sAmt:0});});}
+    compositeFade(fb,INK_DOUBLE,fade);});}
+// composite a fresh layer at partial strength, so effects fade out instead of popping
+let FADEBUF=null;function compositeFade(fb,painter,a){if(a>=0.99)return composite(fb,painter,{sAmt:0});if(fb.bx1<0||a<=0.01)return;const W=fb.w,x0=Math.max(0,fb.bx0-1),x1=Math.min(W-1,fb.bx1+1),y0=Math.max(0,fb.by0-1),y1=Math.min(fb.h-1,fb.by1+1),T=FADEBUF&&FADEBUF.length===fb.px.length?FADEBUF:(FADEBUF=new Uint32Array(fb.px.length)),px=fb.px;
+  for(let y=y0;y<=y1;y++){const o=y*W;T.set(px.subarray(o+x0,o+x1+1),o+x0);}composite(fb,painter,{sAmt:0,out:T});for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*W+x;if(T[i]!==px[i])px[i]=mixc(px[i],T[i],a);}}
+// a magic puff: purple smoke ringed with gold sparkles
+function drawMagicPuff(fb,p){const t=p.max-p.life,k=p.life/p.max,R=2+t*22;for(let i=0;i<10;i++){const a=i/10*TAU+t*2,d=R*(0.6+hash(i,3)*0.5),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d*0.8;
+    for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++){const r=Math.hypot(xx,yy);if(r<2.4)pmix(fb,x+xx,y+yy,hex('#8a5ac0'),k*0.5*(1-r/2.4));}
+    const g=hex('#ffe680');pmix(fb,x,y-3,g,k);pmix(fb,x+1,y-3,g,k*0.5);pmix(fb,x-1,y-3,g,k*0.5);pmix(fb,x,y-2,g,k*0.5);pmix(fb,x,y-4,g,k*0.5);}}
 // the piñata's burst: confetti twirling down and wrapped sweets scattering, a flash ring when it pops
 const BURST_PAINTER={outline:hex('#2a0a2a'),seam:0,C:['#ff4a9a','#ff8a2a','#ffd23a','#5ad84a','#3ac8e0','#9a6aff'].map(c=>{const h=hex(c);return[mixc(h,hex('#2a0a2a'),0.5),mixc(h,hex('#2a0a2a'),0.2),h,mixc(h,hex('#ffffff'),0.5)];}),color(m,q){if(m===7)return[hex('#a8a4b0'),hex('#d8d6e0'),hex('#f6f4fa'),hex('#ffffff')][q];if(m===8)return hex('#d01828');if(m===9)return hex('#141218');return this.C[(m-1)%6][q];}};
-function drawBurst(fb,p){const t=p.max-p.life,fade=Math.min(1,p.life/0.8);
-  if(t<0.25){const R=2+t*40,k=1-t/0.25;for(let i=0;i<40;i++){const a=i/40*TAU;pmix(fb,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R*0.8,hex('#fff4d0'),k*0.7);}}
+function drawBurst(fb,p){const t=p.max-p.life,fade=Math.min(1,p.life/1.4);
+  if(t<0.25&&!p.cards){const R=2+t*40,k=1-t/0.25;for(let i=0;i<40;i++){const a=i/40*TAU;pmix(fb,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R*0.8,hex('#fff4d0'),k*0.7);}}
   freshLayer(fb,()=>{for(const q of p.pieces){const c=Math.cos(q.a),s=Math.sin(q.a);
-      if(q.k){const r=1.0*fade;if(r<0.3)continue;fb.cap(q.x,q.y,r,q.x,q.y,r,q.c+1,2,0,0,0.6);fb.cap(q.x+c*1.0,q.y+s*1.0,0.35*fade,q.x+c*1.8,q.y+s*1.8,0.6*fade,q.c+1,1,0,0,0.4);fb.cap(q.x-c*1.0,q.y-s*1.0,0.35*fade,q.x-c*1.8,q.y-s*1.8,0.6*fade,q.c+1,1,0,0,0.4);}// a wrapped sweet
-      else if(q.card){const L=1.1*Math.abs(Math.cos(q.a*1.3))+0.35;if(fade<0.35)continue;fb.cap(q.x-c*L,q.y-s*L,0.85,q.x+c*L,q.y+s*L,0.85,7,2,0,0,0.3);fb.cap(q.x,q.y,0.38,q.x,q.y,0.38,q.c?8:9,3,0,0,1);}// a twirling playing card with a red or black pip
-      else{const L=0.8*Math.abs(Math.cos(q.a*1.7))+0.3;if(fade<0.4)continue;fb.cap(q.x-c*L,q.y-s*L,0.5,q.x+c*L,q.y+s*L,0.5,q.c+1,1,0,0,0.3);}}// a twirling scrap of confetti
-    composite(fb,BURST_PAINTER,{sAmt:0});});}
+      if(q.k){fb.cap(q.x,q.y,1.0,q.x,q.y,1.0,q.c+1,2,0,0,0.6);fb.cap(q.x+c*1.0,q.y+s*1.0,0.35,q.x+c*1.8,q.y+s*1.8,0.6,q.c+1,1,0,0,0.4);fb.cap(q.x-c*1.0,q.y-s*1.0,0.35,q.x-c*1.8,q.y-s*1.8,0.6,q.c+1,1,0,0,0.4);}// a wrapped sweet
+      else if(q.card){const L=1.1*Math.abs(Math.cos(q.a*1.3))+0.35;fb.cap(q.x-c*L,q.y-s*L,0.85,q.x+c*L,q.y+s*L,0.85,7,2,0,0,0.3);fb.cap(q.x,q.y,0.38,q.x,q.y,0.38,q.c?8:9,3,0,0,1);}// a twirling playing card with a red or black pip
+      else{const L=0.8*Math.abs(Math.cos(q.a*1.7))+0.3;fb.cap(q.x-c*L,q.y-s*L,0.5,q.x+c*L,q.y+s*L,0.5,q.c+1,1,0,0,0.3);}}// a twirling scrap of confetti
+    compositeFade(fb,BURST_PAINTER,fade);});}
 class Cuttle extends Kraken{
   constructor(world,x,y){super(world,x,y);this.kind='cuttle';this.mind=mindFor('cuttle','');this.outline=hex(PAL.cuttle.outline);this.sc=1.45;
     this.finPh=rand(TAU);this.display=0;this.camo=0;this.hunt=0;this.ft=null;this.reelT=0;
@@ -6511,15 +6518,16 @@ class Cuttle extends Kraken{
     return{x:lerp(rx,p.x,k),y:lerp(ry,p.y-p.h,k)};}
   syncHeld(){if(!this.held)return;if(this.reelT>0){const t=this.ftTip();this.held.sx=t.x;this.held.sy=t.y;}else{const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
   startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.ft=null;this.prey=null;
-    if(this.fx==='decoy'&&!this.preview){const[cx,cy]=this.W(-1,0);spawn(this.world,'decoy',cx,cy,{ang:this.ang,sc:this.sc,life:1.8});spawn(this.world,'magic',cx,cy,{life:0.6});SFX.play('magicPoof');}// now you see it: a puff, and a purple ink double left behind
+    const pre={x:this.x,y:this.y,ang:this.ang};if(this.fx==='decoy'&&!this.preview){const[cx,cy]=this.W(-1,0);spawn(this.world,'decoy',cx,cy,{ang:this.ang,sc:this.sc,life:3.6,own:this});spawn(this.world,'magic',cx,cy,{life:0.6,own:this});SFX.play('magicPoof');}// now you see it: a puff, and a purple ink double left behind
     const w=this.world,a=Math.atan2(this.y-y,this.x-x);// jets backwards, still facing the threat, and inks
     const V=this.sw,ik=V&&V.ink?(V.inkC??=hex(V.ink)):undefined;// a skin may restyle its ink
     if(this.fx==='pinata'){this.patchT=7;if(!this.preview){const[c0,c1]=this.W(-1,0),P=[];for(let i=0;i<22;i++){const a=rand(TAU),v=rand(12,34);P.push({x:c0,y:c1,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.8,a:rand(TAU),va:rand(-12,12),c:i%6,k:i<6?1:0});}
-      spawn(this.world,'burst',c0,c1,{pieces:P,life:3.6});SFX.play('candyBurst');}}// it bursts a shower of candy and confetti
+      spawn(this.world,'burst',c0,c1,{pieces:P,life:4.5,own:this});SFX.play('candyBurst');}}// it bursts a shower of candy and confetti
     if(this.fx==='ammonite'){this.hideT=1.6;if(!this.preview){SFX.play('ammoClack');SFX.play('ammoBubble');}}// it pulls right into its shell
     if(this.fx==='ufo'){this.warp={t:0};const[c0,c1]=this.W(-0.8,0);this.fxp=Array.from({length:14},()=>{const a=rand(TAU),v=rand(10,30);return{x:c0,y:c1,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:rand(0.5,0.9)};});if(!this.preview)SFX.play('ufoWarp');}// it warps away in a streak of sparkles
     else if(!this.preview&&!(V&&V.noInk)){for(let i=0;i<6;i++)spawn(w,'ink',this.x+rand(-3,3),this.y+rand(-3,3),{vx:-Math.cos(a)*rand(2,7)+rand(-3,3),vy:-Math.sin(a)*rand(2,7)+rand(-3,3),r:rand(2,3.2),life:rand(2,3),col:ik});SFX.play('bpop');}
     this.ang=a+Math.PI;this.vx+=Math.cos(a)*42;this.vy+=Math.sin(a)*42;this.pulse=1;this.flush=1;
+    if(this.fx==='decoy'){this.ang=pre.ang;this.vx=this.vy=0;this.pulse=0;const d=50;this.mg={t:0,dx:Math.cos(a)*d,dy:Math.sin(a)*d,moved:false};}// …now you don't: it vanishes, to reappear a good way off
     const tx=this.x+Math.cos(a)*45,ty=this.y+Math.sin(a)*45;[this.tx,this.ty]=w.tank==='aqua'?waterSnap(w,tx,ty,0.3):[tx,ty];this.state='flee';this.timer=1.6;}
   get fx(){return this.sw&&this.sw.fx;}
   skinUpd(dt){const fx=this.fx;
@@ -6531,6 +6539,10 @@ class Cuttle extends Kraken{
     if(fx==='ammonite'){const H=this.hideT||0;this.hideT=Math.max(0,H-dt);const want=this.hideT>0?1:0,was=this.hide||0;this.hide=was+(want-was)*Math.min(1,dt*(want?14:2.2));
       if(H>0&&this.hideT<=0&&!this.preview)SFX.play('ammoScrape');// creeping back out
       if(this.hide>0.6&&this.state==='flee')this.shRot=(this.shRot||0)+dt*Math.hypot(this.vx,this.vy)*0.15;else{const r=this.shRot||0,tgt=Math.round(r/TAU)*TAU;this.shRot=r+(tgt-r)*Math.min(1,dt*4);}}// tumbling as it jets inside its shell, then righting itself
+    if(this.mg){const G=this.mg;G.t+=dt;this.vx=this.vy=0;if(!G.moved&&G.t>=0.45){G.moved=true;const w=this.world;let nx=this.x+G.dx,ny=this.y+G.dy;if(w.tank==='aqua')[nx,ny]=waterSnap(w,nx,ny,0.3);else{const B=w.bounds;nx=clamp(nx,B.x0+8,B.x1-8);ny=clamp(ny,B.y0+8,B.y1-8);}
+        const ddx=nx-this.x,ddy=ny-this.y;this.x=nx;this.y=ny;this.pts[0].x=nx;this.pts[0].y=ny;for(const A of this.arms)for(const q of A.nodes){q.x+=ddx;q.y+=ddy;}this._tx=null;
+        if(!this.preview){const[cx,cy]=this.W(-1,0);spawn(w,'magic',cx,cy,{life:0.6,own:this});SFX.play('magicPoof');}}// …and there it is, ta-da
+      if(G.t>0.8)this.mg=null;}
     if(fx==='decoy'){
       if(!this.preview&&Math.hypot(this.vx,this.vy)>20){this.wispT=(this.wispT||0)-dt;if(this.wispT<=0){this.wispT=0.06;const[bx,by]=this.W(-5.8,rand(-1,1));spawn(this.world,'ink',bx,by,{vx:-this.vx*0.1+rand(-2,2),vy:-this.vy*0.1+rand(-2,2),r:rand(1,1.6),life:rand(0.8,1.3),col:this.sw.inkC??=hex(this.sw.ink)});}}}}// curling ink wisps behind it when it swims fast
   petMe(){const r=Pet.prototype.petMe.call(this);if(r){this.display=Math.min(2,(this.display||0)+0.2);if(!this.preview&&this.display>0.5&&this.fx==='ufo')SFX.play('ufoWarble');if(!this.preview&&this.fx==='pinata')SFX.play('pinataCrinkle');}return r;}
@@ -6572,11 +6584,9 @@ class Cuttle extends Kraken{
       case M.TOE:{if(s>=20)return P.pale[Math.min(3,q+1)];if(s>=10)return P.pale[q];if(hash(x*5,y*3)>0.88)return P.irid[q];return((s|0)%2?P.pale:P.body)[q];}
       case M.EYE:return P.eye[q];case M.PUPIL:return INK;case M.LID:return P.body[q];
     }return INK;}
-  // ---- the UFO: tentacles dangling under a silver saucer, a ring of lights round its spinning rim, the cuttlefish in a glass dome ----
+  // ---- the UFO: a silver saucer, a ring of lights round its spinning rim, the cuttlefish at the controls in a glass dome ----
   drawUfo(fb0){const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,...r)=>fb0.cap(ax,ay,ar*sc,bx,by,br*sc,...r)},W=(u,v)=>this.W(u,v);
     const[f0,f1]=W(0,0);this.frame={x:f0,y:f1,c:Math.cos(this.ang),s:Math.sin(this.ang)};
-    for(let j=0;j<5;j++){const o=(j-2)/2;let u=-4.2,v=o*2.6,a=Math.PI+o*0.35;for(let k=0;k<6;k++){a+=Math.sin(this.t*2.2+j*1.7+k*0.8)*0.22+(this.tCurl||0)*0.05*o;const nu=u+Math.cos(a)*1.25,nv=v+Math.sin(a)*1.25;
-        const[x0,y0]=W(u,v),[x1,y1]=W(nu,nv);fb0.cap(x0,y0,Math.max(0.56,(0.55-k*0.06)*sc),x1,y1,Math.max(0.56,(0.5-k*0.06)*sc),M.TOE,1,0,0,0.5);u=nu;v=nv;}}// thin tentacles dangling and trailing out behind it
     const[c0,c1]=W(-0.8,0);fb.cap(c0,c1,6.0,c0,c1,6.0,M.BODY,2,0,0,0.3);// the saucer
     for(let i=0;i<8;i++){const a=i/8*TAU+Math.PI/8,[lx,ly]=W(-0.8+Math.cos(a)*5.3,Math.sin(a)*5.3);fb.cap(lx,ly,0.85,lx,ly,0.85,M.F_GEM,3,0,0,0.9);}// the ring of lights
     const[h0,h1]=W(-0.4,0);fb.cap(h0,h1,2.0,h0,h1,2.0,M.CLAW2,3,0,0,1.2);// the cuttlefish's head inside the dome
@@ -6613,11 +6623,14 @@ class Cuttle extends Kraken{
     const br=1+Math.sin(this.t*1.8)*0.02,[a0,a1]=W(-5.6,0),[b0,b1]=W(-1,0),[c0,c1]=W(2.2,0);fb.cap(a0,a1,2.1*br,b0,b1,3.4*br,M.BODY,2,0,0,0.4);fb.cap(b0,b1,3.4*br,c0,c1,2.5,M.BODY,2,0,0,0.5);
     const[h0,h1]=W(3.6,0),[h2,h3]=W(4.9,0);fb.cap(h0,h1,1.9,h2,h3,1.5,M.CLAW2,2,0,0,0.9);
     if(this.patchT>0){const[p0,p1]=W(-2,-1.4),[p2,p3]=W(0,1.4),[p4,p5]=W(0,-1.4),[p6,p7]=W(-2,1.4);fb.cap(p0,p1,0.55,p2,p3,0.55,M.F_EGG,4,0,0,1);fb.cap(p4,p5,0.55,p6,p7,0.55,M.F_EGG,4,0,0,1);}// a tape patch after it burst
-    for(const A of this.arms){const N=A.nodes,fd=A.feed;for(let k=0;k<N.length-1;k++){const p=N[k],q=N[k+1],dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,o0=Math.sin(k*2.1+this.t*4+A.ph)*0.5,o1=Math.sin((k+1)*2.1+this.t*4+A.ph)*0.5;// curly paper streamers
+    for(const A of this.arms){const N=A.nodes,fd=A.feed;if(fd&&this.ft)continue;for(let k=0;k<N.length-1;k++){const p=N[k],q=N[k+1],dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,o0=Math.sin(k*2.1+this.t*4+A.ph)*0.5,o1=Math.sin((k+1)*2.1+this.t*4+A.ph)*0.5;// curly paper streamers
         fb0.cap(p.x-dy/L*o0,p.y+dx/L*o0,Math.max(0.56,0.42*sc),q.x-dy/L*o1,q.y+dx/L*o1,Math.max(0.56,0.42*sc),M.TOE,3,fd?10:(A.off*3.5+3.5),fd?10:(A.off*3.5+3.5),1.2);}
       if(fd){const t=N[N.length-1];fb0.cap(t.x,t.y,0.8*sc,t.x,t.y,0.8*sc,M.TOE,3,20,20,1.5);}}
+    if(this.ft){const tip=this.ftTip();for(const sd of[-1,1]){const[rx,ry]=W(5.0,sd*0.9),dx=tip.x-rx,dy=tip.y-ry,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;let qx=rx,qy=ry;// two curly streamers shoot out to grab it
+        for(let k=1;k<=7;k++){const f=k/7,o=Math.sin(f*Math.PI*3+this.t*12)*0.8*(1-f*0.6)+sd*Math.sin(Math.PI*f)*1.2,x=rx+dx*f+nx*o,y=ry+dy*f+ny*o;fb0.cap(qx,qy,Math.max(0.56,0.42*sc),x,y,Math.max(0.56,0.42*sc),M.TOE,3,10,10,1.3);qx=x;qy=y;}}
+      fb0.cap(tip.x,tip.y,0.85*sc,tip.x,tip.y,0.85*sc,M.TOE,3,20,20,1.6);}
     for(const sd of[-1,1]){const[e0,e1]=W(3.6,sd*2.2);fb.cap(e0,e1,1.95,e0,e1,1.95,M.EYE,5,0,0,0);if(!(this.eyesClosed||this.blink>0)){const j=this.gog||{x:0,y:0},[q0,q1]=W(3.6+j.x*1.4,sd*2.2+j.y*1.4);fb.cap(q0,q1,0.55,q0,q1,0.55,M.PUPIL,5,0,0,3);}else fb.cap(e0,e1,1.5,e0,e1,1.5,M.LID,5,0,0,2.6);}}// big googly eyes
-  draw(fb0){if(this.fx==='ufo')return this.drawUfo(fb0);if(this.fx==='ammonite')return this.drawAmmo(fb0);if(this.fx==='pinata')return this.drawPinata(fb0);
+  draw(fb0){if(this.mg&&!this.mg.moved)return;if(this.fx==='ufo')return this.drawUfo(fb0);if(this.fx==='ammonite')return this.drawAmmo(fb0);if(this.fx==='pinata')return this.drawPinata(fb0);
     // arms and tentacles never go thinner than a pixel, or their tips blink in and out as they sway across pixel centres
     const sc=this.sc,fb={cap:(ax,ay,ar,bx,by,br,m,...r)=>m===M.TOE?fb0.cap(ax,ay,Math.max(0.56,ar*sc),bx,by,Math.max(0.56,br*sc),m,...r):fb0.cap(ax,ay,ar*sc,bx,by,br*sc,m,...r)};
     // fin skirt: a thin rippling fringe all along both sides of the mantle
@@ -6642,7 +6655,9 @@ class Cuttle extends Kraken{
       else{for(let k=0;k<N.length-1;k++)seg(N,k,0.3,0.28,10,10,1.3);const t=N[N.length-1],u=N[N.length-2];fb.cap(u.x,u.y,0.5,t.x,t.y,0.6,M.TOE,3,20,20,1.4);}}
     for(const A of this.arms)if(!A.feed){const N=A.nodes;for(let k=0;k<N.length-1;k++)seg(N,k,0.5-k*0.07,0.5-(k+1)*0.07,k,k+1,1.2);}
   }
-  drawExtras(fb){if(this.fx==='ufo')return this.ufoExtras(fb);if(this.fx==='ammonite')return this.ammoExtras(fb);if(this.fx==='pinata')return;const E=hex('#0a0806'),sc=this.sc;// goat-like W-shaped pupils on the outward-facing side eyes
+  // its own effects: the magician's double and puffs, the piñata's burst; drawn here so they sit in the water with it
+  drawFx(fb){const w=this.world;if(!w||!w.parts)return;for(const p of w.parts){if(p.own!==this)continue;if(p.type==='decoy')drawInkDouble(fb,p,w.t);else if(p.type==='burst')drawBurst(fb,p);else if(p.type==='magic')drawMagicPuff(fb,p);}}
+  drawExtras(fb){this.drawFx(fb);if(this.mg&&!this.mg.moved)return;if(this.fx==='ufo')return this.ufoExtras(fb);if(this.fx==='ammonite')return this.ammoExtras(fb);if(this.fx==='pinata')return;const E=hex('#0a0806'),sc=this.sc;// goat-like W-shaped pupils on the outward-facing side eyes
     if(!(this.eyesClosed||this.blink>0))for(const sd of[-1,1]){const[e0,e1]=this.W(3.6,sd*2.95),c=Math.cos(this.ang),s=Math.sin(this.ang),nx=-s*sd,ny=c*sd;
       for(const k of[-1,0,1]){const o=(k===0?0.15:0.55)*sc;pset(fb,e0+c*k*0.75*sc+nx*o,e1+s*k*0.75*sc+ny*o,E);}}}
   glow(fb,night){if(this.fx!=='ufo')return;const k=0.25+night*0.9,sc=this.sc,pool=(x,y,R,c,a)=>{for(let yy=Math.floor(y-R);yy<=y+R;yy++)for(let xx=Math.floor(x-R);xx<=x+R;xx++){const d=Math.hypot(xx+.5-x,yy+.5-y)/R;if(d<1){const f=(1-d)*(1-d)*a;padd(fb,xx,yy,(c&255)*f,(c>>8&255)*f,(c>>16&255)*f);}}};
@@ -8720,9 +8735,9 @@ function updateParts(w,dt){
       case 'dust':p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*5;p.vy*=1-dt*5;break;
       case 'spark':p.y-=9*dt;p.x+=Math.sin(p.life*9)*0.15;break;
       case 'note':p.y-=11*dt;p.x+=Math.sin(p.life*7)*0.3;break;
-      case 'decoy':if(!p.poof&&p.max-p.life>1.55){p.poof=1;const P=[];for(let i=0;i<12;i++){const a=rand(TAU),v=rand(10,26);P.push({x:p.x+rand(-3,3),y:p.y+rand(-2,2),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7-6,a:rand(TAU),va:rand(-6,6),c:i%2,k:0,card:1});}
-        spawn(w,'burst',p.x,p.y,{pieces:P,life:2.6,cards:1});spawn(w,'magic',p.x,p.y,{life:0.5});if(!w.pet.preview)SFX.play('cardFlutter');}break;// …and it goes poof into a flurry of playing cards
-      case 'burst':for(const q of p.pieces){q.x+=q.vx*dt;q.y+=q.vy*dt;const d=q.k?4:2.2;q.vx*=1-dt*d;q.vy=q.vy*(1-dt*d)+dt*(q.k?10:4);q.a+=q.va*dt*(q.k?0.3:1);}break;
+      case 'decoy':if(!p.poof&&p.max-p.life>3.1){p.poof=1;const P=[];for(let i=0;i<12;i++){const a=rand(TAU),v=rand(10,26);P.push({x:p.x+rand(-3,3),y:p.y+rand(-2,2),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7-6,a:rand(TAU),va:rand(-6,6),c:i%2,k:0,card:1});}
+        spawn(w,'burst',p.x,p.y,{pieces:P,life:3.4,cards:1,own:p.own});spawn(w,'magic',p.x,p.y,{life:0.6,own:p.own});if(!w.pet.preview)SFX.play('cardFlutter');}break;// …and it goes poof into a flurry of playing cards
+      case 'burst':for(const q of p.pieces){q.t=(q.t||0)+dt;const sink=q.t<1.6?1:Math.max(0,1-(q.t-1.6));q.x+=q.vx*dt;q.y+=q.vy*dt;const d=q.k?4:2.2;q.vx*=1-dt*d;q.vy=q.vy*(1-dt*d)+dt*(q.k?10:4)*sink;if(sink<=0)q.vy*=0.9;q.a+=q.va*dt*(q.k?0.3:1)*(0.3+0.7*sink);}break;// sinking, then settling on the bottom
       case 'ink':p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*1.5;p.vy*=1-dt*1.5;p.r+=dt*(p.life>1.5?5:1.2);break;
       case 'spark2':p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*4;p.vy*=1-dt*4;p.vy+=6*dt;break;
     }
@@ -10293,7 +10308,9 @@ const SUB1=new Uint32Array(N),SUBTMP=new Uint32Array(N),MASKM=new Uint8Array(N),
 const PART_H=[0.62,0.08,0.34,0.58,0.62,0.62,0.62,0.62];
 function subBegin(w,pet){subRect=null;if(!(w.tank==='aqua'||w.dish||pet.translucent))return;
   const h=pet.headPos();let ax=h.x,ay=h.y,bx=h.x,by=h.y;const add=(x,y)=>{if(x<ax)ax=x;if(x>bx)bx=x;if(y<ay)ay=y;if(y>by)by=y;};
-  if(pet.x!==undefined)add(pet.x,pet.y);if(pet.pts)for(const q of pet.pts)add(q.x,q.y);if(pet.spine)for(const q of pet.spine)add(q.x,q.y);const r=28;
+  if(pet.x!==undefined)add(pet.x,pet.y);if(pet.pts)for(const q of pet.pts)add(q.x,q.y);if(pet.spine)for(const q of pet.spine)add(q.x,q.y);
+  for(const p of w.parts)if(p.own===pet){add(p.x,p.y);if(p.pieces)for(const q of p.pieces)add(q.x,q.y);}// its own effects (a burst, a double) sit in the water with it
+  const r=28;
   const x0=Math.max(0,Math.floor(ax-r)),x1=Math.min(W-1,Math.ceil(bx+r)),y0=Math.max(0,Math.floor(ay-r-16-(pet.h||0))),y1=Math.min(H-1,Math.ceil(by+r));
   for(let y=y0;y<=y1;y++){const o=y*W;SUBBUF.set(fb.px.subarray(o+x0,o+x1+1),o+x0);}subRect=[x0,y0,x1,y1];}
 function subMid(pet){if(!subRect)return;const[x0,y0,x1,y1]=subRect;
@@ -10931,11 +10948,7 @@ function renderPlay(){
     else if(p.type==='dust'&&!p.c)pmix(fb,p.x,p.y,hex('#8a7058'),clamp(p.life/.4,0,1)*0.8);// sand puffs (p.c) are drawn under the critter in THEMES.drawUnder
     else if(p.type==='splash'){pmix(fb,p.x-1,p.y,drop,.6);pmix(fb,p.x+1,p.y,drop,.6);pmix(fb,p.x,p.y-1,drop,.6);}
     else if(p.type==='drop')pdark(fb,p.x+1,p.y+1,.8);
-    else if(p.type==='decoy')drawInkDouble(fb,p,w.t);
-    else if(p.type==='burst')drawBurst(fb,p);
-    else if(p.type==='magic'){const t=p.max-p.life,k=p.life/p.max,R=2+t*22;for(let i=0;i<10;i++){const a=i/10*TAU+t*2,d=R*(0.6+hash(i,3)*0.5),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d*0.8;// a purple puff ringed with gold sparkles
-        for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++){const r=Math.hypot(xx,yy);if(r<2.4)pmix(fb,x+xx,y+yy,hex('#8a5ac0'),k*0.5*(1-r/2.4));}
-        const g=hex('#ffe680');pmix(fb,x,y-3,g,k);pmix(fb,x+1,y-3,g,k*0.5);pmix(fb,x-1,y-3,g,k*0.5);pmix(fb,x,y-2,g,k*0.5);pmix(fb,x,y-4,g,k*0.5);}}
+    else if(p.own)continue;// effects a critter draws itself, so they sit in the water with it
     else if(p.type==='ink'){const a=clamp(p.life/p.max,0,1)*0.7,r=p.r,IK=p.col||hex('#140a1c');for(let yy=Math.floor(p.y-r);yy<=p.y+r;yy++)for(let xx=Math.floor(p.x-r);xx<=p.x+r;xx++){const d=Math.hypot(xx+.5-p.x,yy+.5-p.y)/r;if(d>=1)continue;const f=a*(1-d*d);if(f<0.08&&((xx+yy)&1))continue;pmix(fb,xx,yy,IK,f);}}}
   drawShrooms(fb,w);
   for(const c of w.coins)drawCoin(fb,c);
