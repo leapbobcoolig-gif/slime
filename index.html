@@ -3826,22 +3826,18 @@ const SWATCHES={
        if(m===M.LIMB)return C.A[sl];if(m===M.TOE)return C.B[sl];if(m===M.EYE)return C.B[Math.min(3,sl+1)];if(m===M.LID)return C.A[sl];}},
     // ---- mythic ----
     {id:'ninja',name:'Ninja',tier:'mythic',fx:'ninja',dot:['#2e3668','#e02a2a'],outline:'#0c0e24',snd:{thwip:'chainThrow'},
-     // a shinobi, not a chameleon in a costume: a lean athletic body, a big round hood with a bright eye slit (its mood still shows in the skin round its eyes),
-     // two long red scarf tails streaming behind, a katana slung across its back with both ends sticking out, a straight wrapped tail, tabi feet
-     profile:[[0,1.2],[.05,2.0],[.1,1.7],[.18,2.8],[.27,2.6],[.36,2.0],[.44,2.4],[.54,1.5],[.75,0.95],[1,0.55]],
+     // a long, lean, athletic shinobi chameleon: indigo wraps, a mask over its snout with its own turret eyes showing (still changing colour with its mood),
+     // a red headband with two long scarf tails streaming behind, a katana slung across its back with both ends sticking out, a straight wrapped tail, tabi feet
+     big:1.12,long:1.4,// the same goofy chameleon, just a bit bigger and a lot longer: lean and athletic
      S:ramp('#1c2246','#2c3466','#42508c','#6a7aba'),Wr:ramp('#4a5478','#6a76a0','#98a4ca','#c8d0ec'),Rd:ramp('#6a0a12','#a8141e','#e42a2a','#ff8a76'),
      Lq:ramp('#2a1422','#3e1e30','#582a40','#7a3c54'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),St:ramp('#5a6474','#9aa6b4','#d6dee8','#ffffff'),
      Sm:ramp('#3a3452','#5e587c','#8e88ac','#cac6e0'),Bk:ramp('#3a2212','#5a3a1e','#7a522c','#9a6c3e'),Wd:ramp('#8a6a3a','#b89050','#dcb878','#f4dca8'),
-     paint(m,q,s,l,x,y,f){const al=Math.abs(l);
+     paint(m,q,s0,l,x,y,f){const al=Math.abs(l),s=s0*1.4/f.seg;// s in the chameleon's usual proportions, however long the ninja is
        if(m===M.BODY){
+         if(s<4.6){if(s<2.1)return this.S[q];if(s<3.5)return f.cr.body[q];if(s<4.4)return this.Rd[q];return this.S[q];}// a mask over its snout, its skin round its eyes, a red headband
          if(s>16.4)return((s*1.15+l*1.3)%1.4)<0.45?this.Wr[q]:this.S[q];// a straight tail, wrapped like a sword grip
          if(Math.abs(s-12.4)<0.6)return this.Wr[Math.max(0,q-1)];// a pale sash at the waist
          if(Math.abs((s-5.2)-(l+1)*3.4)<0.45&&s<12)return this.Wr[Math.max(1,q)];// the sword strap across its chest
-         return this.S[q];}
-       if(m===M.CLAW2){const H=f.hood;if(!H)return this.S[q];const dx=x+.5-H.x,dy=y+.5-H.y,fu=(dx*H.c+dy*H.s)/H.r,fv=(-dx*H.s+dy*H.c)/H.r;// the hood, in its own front/side coordinates
-         if(fu>0.18&&fu<0.46)return f.cr.body[Math.min(3,q+1)];// the eye slit: a band of its mood-coloured skin running between its eyes// the eye slit: bright eyes in a strip of its mood-coloured skin
-         if(fu>-0.2&&fu<0.12)return this.Rd[q];// the headband
-         if(fu>0.62)return this.S[Math.max(0,q-1)];// the mask over its snout
          return this.S[q];}
        if(m===M.LIMB)return this.S[q];if(m===M.TOE)return this.Wr[Math.min(3,q+1)];if(m===M.EYE)return f.cr.body[q];if(m===M.PUPIL)return hex('#10122a');if(m===M.F_STARC)return hex('#ffffff');if(m===M.LID)return this.S[q];
        if(m===M.CLAW)return this.Rd[q];if(m===M.SHELLA)return this.Lq[q];if(m===M.SHELLB)return((x+y)&1)?this.Wr[3]:this.S[Math.max(0,q-1)];if(m===M.F_GEM||m===M.TONGUE)return this.St[q];if(m===M.STAR)return this.Gd[q];
@@ -5230,7 +5226,7 @@ class Chameleon extends Walker{
     return null;
   }
   update(dt){
-    super.update(dt);
+    this.ninjaBuild();super.update(dt);
     const st=this.state,m=this.mood,k=Math.min(1,dt*1.6);
     m.dark+=((st==='grabbed'||st==='fall'||st==='flee'?1:0)-m.dark)*k;
     m.ex+=((st==='hunt'||st==='strike'||st==='chew'||st==='dance'?1:0)-m.ex)*k;
@@ -5244,36 +5240,35 @@ class Chameleon extends Walker{
     if(this.fx)this.skinUpd(dt);
   }
   get fx(){return this.sw&&this.sw.fx;}
-  draw(fb){if(this.fx!=='ninja')return super.draw(fb);this._bgpx=fb.px;this._bgw=fb.w;this.drawNinjaFx(fb);if(this.nj&&!this.nj.moved)return;this.drawNinja(fb,-this.h);}
-  radiusAt(t){const V=this.sw,P=V&&V.profile;if(!P)return super.radiusAt(t);for(let i=1;i<P.length;i++)if(t<=P[i][0]){const a=P[i-1],b=P[i],k=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],k*k*(3-2*k));}return P[P.length-1][1];}
+  draw(fb){this.ninjaBuild();if(this.fx!=='ninja')return super.draw(fb);this._bgpx=fb.px;this._bgw=fb.w;this.drawNinjaFx(fb);if(this.nj&&!this.nj.moved)return;this.drawNinja(fb,-this.h);}
+  radiusAt(t){const V=this.sw,r=super.radiusAt(t);return V&&V.fx==='ninja'?r*V.big:r;}
   nP(s,o,oy){const e=this.pointAt(s);return{x:e.x-e.fy*o*e.r,y:e.y+e.fx*o*e.r+oy,fx:e.fx,fy:e.fy};}
-  // the ninja is drawn 1.3x bigger, grown about its middle
-  nS(x,y,oy=0){const C=this.pointAt(8),k=1.3;return{x:C.x+(x-C.x)*k,y:C.y+oy+(y-C.y-oy)*k};}
-  // the ninja: legs and lean body from the walker; then its scarf tails, the katana across its back, and the hood on top
-  drawNinja(fb0,oy){const C=this.pointAt(8),k=1.3,cy=C.y+oy,T=(x,y)=>[C.x+(x-C.x)*k,cy+(y-cy)*k],fb={cap:(ax,ay,ar,bx,by,br,...r)=>{const[a0,a1]=T(ax,ay),[b0,b1]=T(bx,by);fb0.cap(a0,a1,ar*k,b0,b1,br*k,...r);}};
-    this._nt=1;try{super.draw(fb);}finally{this._nt=0;}this.drawTongue(fb0,oy);
-    for(const S of this.scf||[])for(let i=0;i<S.length-1;i++)fb0.cap(S[i].x,S[i].y+oy,(0.95-i*0.08)*k,S[i+1].x,S[i+1].y+oy,(0.88-i*0.08)*k,M.CLAW,3,0,0,0.4);// two long red scarf tails
-    const a=this.nP(14.2,1.45,oy),b=this.nP(5.6,-1.35,oy),dx=b.x-a.x,dy=b.y-a.y,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl;// the katana across its back, both ends sticking out past its body
+  // the ninja wears its own longer, bigger build: longer spine segments, longer legs and stride
+  ninjaBuild(){const V=this.sw,on=!!(V&&V.fx==='ninja'),B=SPECIES.chameleon;if(on&&!this.spN){const L=V.long,G=V.big;
+      this.spN={...B,seg:B.seg*L,eyeS:B.eyeS*L,l1:B.l1*1.25,l2:B.l2*1.25,rfF:B.rfF*1.3,roF:B.roF*1.2*G,rfB:B.rfB*1.3,roB:B.roB*1.2*G,stepDist:B.stepDist*1.4,walk:B.walk*1.25,run:B.run*1.3,legR:B.legR.map(r=>r*G),toeLen:B.toeLen*G,eyeR:B.eyeR*G,strike:B.strike*1.2};}
+    const sp=on?this.spN:B;if(this.sp!==sp){this.sp=sp;this.seg=sp.seg;this.len=(this.n-1)*sp.seg;this.follow();this.updateLegs(0,false);}}
+  nS(x,y){return{x,y};}
+  // the ninja: the chameleon itself (eyes and all); then its scarf tails and the katana across its back
+  drawNinja(fb,oy){const k=this.seg/1.4;super.draw(fb);
+    for(const S of this.scf||[])for(let i=0;i<S.length-1;i++)fb.cap(S[i].x,S[i].y+oy,0.95-i*0.08,S[i+1].x,S[i+1].y+oy,0.88-i*0.08,M.CLAW,3,0,0,0.4);// two long red scarf tails
+    const a=this.nP(14.2*k,1.4,oy),b=this.nP(5.8*k,-1.3,oy),dx=b.x-a.x,dy=b.y-a.y,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl;// the katana across its back, both ends sticking out past its body
     fb.cap(a.x-ux*1.2,a.y-uy*1.2,0.75,b.x,b.y,0.9,M.SHELLA,4,0,0,0.6);fb.cap(a.x-ux*1.4,a.y-uy*1.4,0.7,a.x-ux*1.4,a.y-uy*1.4,0.7,M.STAR,4,0,0,0.7);
     fb.cap(b.x+ux*0.2,b.y+uy*0.2,1.35,b.x+ux*0.2,b.y+uy*0.2,1.35,M.STAR,5,0,0,0.9);fb.cap(b.x+ux*0.9,b.y+uy*0.9,0.78,b.x+ux*4.4,b.y+uy*4.4,0.7,M.SHELLB,5,0,0,0.8);fb.cap(b.x+ux*4.7,b.y+uy*4.7,0.7,b.x+ux*4.7,b.y+uy*4.7,0.7,M.STAR,5,0,0,0.9);
-    {const[hx,hy]=T(b.x+ux*4.7,b.y+uy*4.7);this.hilt={x:hx,y:hy};}
-    const e=this.pointAt(1.7),R=3.7,[ex,ey]=T(e.x,e.y+oy);this.hood={x:ex,y:ey,c:Math.cos(this.headAng),s:Math.sin(this.headAng),r:R*k};fb.cap(e.x,e.y+oy,R,e.x,e.y+oy,R,M.CLAW2,6,0,0,1);// the big round hood
-    const hc=Math.cos(this.headAng),hs=Math.sin(this.headAng),shut=this.eyesClosed||this.blink>0;[-1,1].forEach((sd,i)=>{const ex=e.x+(hc*0.3-hs*sd*0.92)*R,ey=e.y+oy+(hs*0.3+hc*sd*0.92)*R;// its own big turret eyes, poking out through the hood
-      fb.cap(ex,ey,1.65,ex,ey,1.65,M.EYE,7,0,0,0);if(shut)fb.cap(ex-hs*sd*0.2,ey+hc*sd*0.2,1.2,ex-hs*sd*0.2,ey+hc*sd*0.2,1.2,M.LID,7,0,0,1.4);else{const a=this.headAng+this.eyeA[i],qx=ex+Math.cos(a)*0.5,qy=ey+Math.sin(a)*0.5;fb.cap(qx,qy,0.8,qx,qy,0.8,M.PUPIL,7,0,0,3);fb.cap(qx-0.35,qy-0.4,0.3,qx-0.35,qy-0.4,0.3,M.F_STARC,7,0,0,4);}});
-    const n=this.nP(1.7,0,oy),kx=n.x-n.fx*R*0.95,ky=n.y-n.fy*R*0.95;fb.cap(kx,ky,1.0,kx,ky,1.0,M.CLAW,6,0,0,1.2);}// the headband's knot at the back
+    this.hilt={x:b.x+ux*4.7,y:b.y+uy*4.7};
+    const n=this.nP(4.4*k,0,oy);fb.cap(n.x,n.y,1.0,n.x,n.y,1.0,M.CLAW,6,0,0,1.2);}// the headband's knot at the back of its crest
   // smoke-bomb clouds, the decoy log and throwing stars: solid cartoon puffs and parts in the critter's own layer
   drawNinjaFx(fb){for(const q of this.stars||[])for(let i=0;i<4;i++){const a=q.a+i*Math.PI/2;fb.cap(q.x,q.y,1.0,q.x+Math.cos(a)*2.9,q.y+Math.sin(a)*2.9,0.22,M.F_GEM,3,0,0,0.5);}
     const L=this.log;if(L&&L.t>0.1){const k=Math.min(1,(L.t-0.1)*8)*(L.t>2.4?Math.max(0,1-(L.t-2.4)*6):1),c=Math.cos(L.a)*4.2*k,s=Math.sin(L.a)*4.2*k,lo=s>0?1:-1;
       fb.cap(L.x-c,L.y-s,2.2*k,L.x+c,L.y+s,2.2*k,M.LOG,4,0,0,0.6);L.ex=L.x+c*lo;L.ey=L.y+s*lo;fb.cap(L.ex,L.ey,2.0*k,L.ex,L.ey,2.0*k,M.F_BUTTER,5,0,0,1);}// the decoy log, its cut end toward the viewer
     for(const p of this.smoke||[]){const u=p.t/p.life,r=p.r*Math.min(1,u*6)*(1-u*u);if(r>0.4)fb.cap(p.x,p.y,r,p.x,p.y,r,M.F_MOON,7,0,0,p.r);}}
-  drawEyes(fb,oy){if(this.fx==='ninja')return;this.drawEyesC(fb,oy);}
+  drawEyes(fb,oy){this.drawEyesC(fb,oy);}
   // a smoke bomb: a flash and a bang, a cloud of thick smoke and sparks, and when it clears there is only a log where it stood. It is already somewhere else
-  startle(x,y){super.startle(x,y);if(this.fx==='ninja'&&this.state==='flee'&&!this.nj){const h=this.pts[0],k=0.75,cx=this.pointAt(6).x,cy=this.pointAt(6).y-this.h;
+  startle(x,y){super.startle(x,y);if(this.fx==='ninja'&&this.state==='flee'&&!this.nj){const h=this.pts[0],k=0.75,c6=this.pointAt(6*this.seg/1.4),cx=c6.x,cy=c6.y-this.h;
       this.nj={t:0,dx:(this.tx-h.x)*k,dy:(this.ty-h.y)*k,moved:false};this.flash={x:cx,y:cy,t:0};this.log={x:cx,y:cy+1,a:this.headAng+rand(-0.5,0.5),t:0,thunk:0};
       this.puff(cx,cy,12,1);this.sparks=Array.from({length:12},()=>{const a=rand(TAU),v=rand(30,60);return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0};});if(!this.preview)SFX.play('bombPop');}}
   puff(x,y,n,big){const S=this.smoke||(this.smoke=[]);for(let i=0;i<n;i++){const a=i/n*TAU+rand(-0.3,0.3),v=big?rand(8,20):rand(4,10);S.push({x:x+Math.cos(a)*2,y:y+Math.sin(a)*1.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7-(big?6:3),r:big?rand(2.4,3.6):rand(1.4,2.2),t:0,life:big?rand(1.0,1.5):rand(0.5,0.8)});}}
-  glow(fb,night){if(this.fx!=='ninja'||night<0.3||!this.hood||(this.nj&&!this.nj.moved))return;const H=this.hood,k=(night-0.3)*1.2*(1-(this.stl||0)*0.5),C=this.cr.body[3];// its eyes catch the light at night
-    for(const sd of[-1,1]){const ex=H.x+(H.c*0.3-H.s*sd*0.92)*H.r,ey=H.y+(H.s*0.3+H.c*sd*0.92)*H.r;for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++){const d=Math.hypot(xx,yy)/3.4;if(d<1){const f=(1-d)*(1-d)*k*0.6;padd(fb,ex+xx,ey+yy,(C&255)*f*0.5,(C>>8&255)*f*0.5,(C>>16&255)*f*0.5);}}}}
+  glow(fb,night){if(this.fx!=='ninja'||night<0.3||(this.nj&&!this.nj.moved))return;const sp=this.sp,e=this.pointAt(sp.eyeS),k=(night-0.3)*1.2*(1-(this.stl||0)*0.5),C=this.cr.body[3];// its eyes catch the light at night
+    for(const sd of[-1,1]){const ex=e.x-e.fy*sd*e.r*sp.eyeOut,ey=e.y+e.fx*sd*e.r*sp.eyeOut-this.h;for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++){const d=Math.hypot(xx,yy)/3.4;if(d<1){const f=(1-d)*(1-d)*k*0.6;padd(fb,ex+xx,ey+yy,(C&255)*f*0.5,(C>>8&255)*f*0.5,(C>>16&255)*f*0.5);}}}}
   skinUpd(dt){const fx=this.fx;
     if(fx==='ninja'){const oy=-this.h;
       this.stl=(this.stl||0)+((this.state==='hunt'?1:0)-(this.stl||0))*Math.min(1,dt*(this.state==='hunt'?2:8));// stalking, it fades almost invisible
@@ -5285,13 +5280,13 @@ class Chameleon extends Walker{
           for(const o of[-0.45,0,0.45]){const a=this.headAng+o;S.push({x:m.x,y:m.y+this.h,vx:Math.cos(a)*80,vy:Math.sin(a)*80,t:0,a:o});}if(!this.preview)SFX.play('shuriken');}}
       for(const q of S){q.t+=dt;if(q.t<0.3){q.x+=q.vx*dt;q.y+=q.vy*dt;q.a+=dt*28;}}this.stars=S.filter(q=>q.t<2.4);
       // the scarf tails: rope physics from the knot at the back of its hood, trailing as it moves and fluttering in a breeze
-      const e=this.pointAt(1.7),R=3.7,K0=this.nS(e.x-e.fx*R*0.95,e.y-e.fy*R*0.95),kx=K0.x,ky=K0.y;if(!this.scf)this.scf=[-1,1].map(sd=>Array.from({length:7},(_,i)=>({x:kx-e.fx*i*1.6+e.fy*sd*i*0.4,y:ky-e.fy*i*1.6-e.fx*sd*i*0.4,px:0,py:0})).map(p=>(p.px=p.x,p.py=p.y,p)));
+      const e=this.pointAt(4.4*this.seg/1.4),kx=e.x,ky=e.y;if(!this.scf)this.scf=[-1,1].map(sd=>Array.from({length:7},(_,i)=>({x:kx-e.fx*i*1.6+e.fy*sd*i*0.4,y:ky-e.fy*i*1.6-e.fx*sd*i*0.4,px:0,py:0})).map(p=>(p.px=p.x,p.py=p.y,p)));
       this.scf.forEach((T,j)=>{const sd=j?1:-1;T[0].x=kx;T[0].y=ky;for(let i=1;i<T.length;i++){const p=T[i],vx=(p.x-p.px)*0.86,vy=(p.y-p.py)*0.86,w=Math.sin(this.t*8+i*0.9+j*2)*0.12*i/7;p.px=p.x;p.py=p.y;
           p.x+=vx-e.fx*0.04+e.fy*(w+sd*0.1);p.y+=vy-e.fy*0.04-e.fx*(w+sd*0.1);}
         for(let it=0;it<3;it++)for(let i=1;i<T.length;i++){const a=T[i-1],b=T[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,L=1.6;b.x=a.x+dx/d*L;b.y=a.y+dy/d*L;}});}
     if(fx==='ninja'&&this.nj){const N=this.nj;N.t+=dt;if(!N.moved&&N.t>=0.4){N.moved=true;for(const q of this.pts){q.x+=N.dx;q.y+=N.dy;q.px=q.x;q.py=q.y;}
         for(const L of this.legs)for(const[a,b]of[['ax','ay'],['rx','ry'],['fx','fy'],['sx','sy']]){L[a]+=N.dx;L[b]+=N.dy;}for(const T of this.scf||[])for(const p of T){p.x+=N.dx;p.y+=N.dy;p.px+=N.dx;p.py+=N.dy;}
-        const h=this.pointAt(6);this.puff(h.x,h.y-this.h,6,0);this.glint={t:0};if(!this.preview)SFX.play('ninjaShing');}// back, a good way off, with a flash of its blade
+        const h=this.pointAt(6*this.seg/1.4);this.puff(h.x,h.y-this.h,6,0);this.glint={t:0};if(!this.preview)SFX.play('ninjaShing');}// back, a good way off, with a flash of its blade
       if(N.t>0.8)this.nj=null;}
     if(fx==='glitch'){const g=this.gl||(this.gl={k:0,next:rand(2,5),dom:'calm',seed:0}),m=this.mood,dom=m.dark>0.5?'dark':m.pale>0.5?'pale':m.ex>0.5?'ex':'calm';
       if(this.state!=='sleeping'){g.next-=dt;if(g.next<=0){g.next=rand(2.5,6);g.k=Math.max(g.k,0.45);if(!this.preview)SFX.play('glitchBlip');}}// small glitches now and then
@@ -5320,7 +5315,7 @@ class Chameleon extends Walker{
       fb.cap(ex,ey,sp.eyeR,ex,ey,sp.eyeR,M.EYE,3);
       if(!closed){const a=this.headAng+this.eyeA[i],qx=ex+Math.cos(a)*0.9,qy=ey+Math.sin(a)*0.9;fb.cap(qx,qy,.55,qx,qy,.55,M.PUPIL,3,0,0,2);}});
   }
-  drawTongue(fb,oy){if(this.fx==='ninja'){if(!this.tg||this._nt)return;const m0=this.mouthScreen(),m=this.nS(m0.x,m0.y,-this.h),T=this.tg,dx=T.tx-m.x,dy=T.ty-m.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;// a chain with a blade on the end
+  drawTongue(fb,oy){if(this.fx==='ninja'){if(!this.tg)return;const m=this.mouthScreen(),T=this.tg,dx=T.tx-m.x,dy=T.ty-m.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;// a chain with a blade on the end
       for(let t=0.8;t<d-1;t+=1.5)fb.cap(m.x+ux*t,m.y+uy*t,0.6,m.x+ux*t,m.y+uy*t,0.6,M.F_GEM,5,0,0,0.8);fb.cap(T.tx-ux*1.2,T.ty-uy*1.2,0.75,T.tx-ux*1.2,T.ty-uy*1.2,0.75,M.STAR,6,0,0,1);fb.cap(T.tx-ux*0.6,T.ty-uy*0.6,1.3,T.tx+ux*3.0,T.ty+uy*3.0,0.25,M.F_GEM,6,0,0,1);fb.cap(T.tx-ux*1.6,T.ty-uy*1.6,0.5,T.tx-ux*3.2+uy*1.2,T.ty-uy*3.2-ux*1.2,0.35,M.CLAW,5,0,0,0.5);return;}// a chain with a kunai and a red tassel
     if(!this.tg)return;const m=this.mouthScreen(),T=this.tg;
     fb.cap(m.x,m.y,.75,T.tx,T.ty,.8,M.TONGUE,5);fb.cap(T.tx,T.ty,1.7,T.tx,T.ty,1.7,M.TONGUE,5);
