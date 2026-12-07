@@ -1851,6 +1851,14 @@ const SFX=(()=>{
     shipBell:()=>{tone(1320,0.6,{type:'sine',gain:0.04});tone(2640,0.4,{type:'sine',gain:0.012});tone(1320,0.6,{type:'sine',gain:0.035,delay:0.35});},
     sailSnap:()=>{noise(0.12,{filter:'bandpass',freq:900,q:1.5,gain:0.07});noise(0.25,{filter:'lowpass',freq:500,gain:0.03,delay:0.05});},
     timberCreak:()=>{tone(180,0.5,{type:'sawtooth',to:150,gain:0.018,vib:[30,12]});tone(260,0.3,{type:'triangle',to:240,gain:0.012,delay:0.2,vib:[24,8]});},
+    boneStep:()=>{noise(0.018,{filter:'highpass',freq:rand(2600,3600),q:4,gain:0.035});noise(0.03,{filter:'bandpass',freq:rand(900,1300),q:6,gain:0.03,delay:0.03});},
+    boneRattle:()=>{for(let i=0;i<14;i++)noise(0.025,{filter:'bandpass',freq:rand(2400,4200),q:5,gain:0.06*(1-i/16),delay:i*0.045+Math.random()*0.012});},
+    jawClack:()=>{noise(0.03,{filter:'bandpass',freq:1600,q:5,gain:0.12});noise(0.05,{filter:'bandpass',freq:700,q:4,gain:0.08,delay:0.01});tone(320,0.05,{type:'triangle',to:200,gain:0.02});},
+    crackPop:()=>{noise(0.05,{filter:'highpass',freq:rand(1800,2600),gain:0.11});noise(0.14,{filter:'lowpass',freq:900,to:200,gain:0.06});tone(rand(160,220),0.06,{type:'square',to:80,gain:0.02});},
+    fuseHiss:()=>{noise(0.9,{filter:'highpass',freq:5200,to:3800,gain:0.025,attack:0.05});},
+    cometChime:()=>{arp([1568,2093,2637,3136],0.06,{type:'sine',gain:0.03,dur:0.5});noise(0.6,{filter:'highpass',freq:6000,gain:0.015,attack:0.1});},
+    cometWhoosh:()=>{noise(0.7,{filter:'bandpass',freq:900,to:3200,q:1.2,gain:0.045,attack:0.15});tone(2400,0.5,{type:'sine',to:3200,gain:0.008,delay:0.1});},
+    lanternWhoof:()=>{noise(0.35,{filter:'lowpass',freq:500,to:1400,gain:0.07,attack:0.03});tone(140,0.2,{type:'sine',to:90,gain:0.03});},
     cannonBoom:()=>{noise(0.08,{filter:'highpass',freq:1500,gain:0.1});noise(0.7,{filter:'lowpass',freq:300,to:90,gain:0.14});tone(60,0.5,{type:'sine',to:35,gain:0.08});},
     lavaErupt:()=>{noise(0.6,{filter:'lowpass',freq:260,to:120,gain:0.12});tone(70,0.6,{type:'sawtooth',to:40,gain:0.05});noise(0.5,{filter:'highpass',freq:3000,gain:0.025,delay:0.1});},
     lavaSizzle:()=>{noise(0.5,{filter:'highpass',freq:4500,to:2500,gain:0.03});},
@@ -1970,7 +1978,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -4549,7 +4557,181 @@ const SWATCHES={
   {id:'bumblebee',name:'Bumblebee',price:40,dot:['#141210','#f0c818'],pal:{milli:{band:ramp('#6a5004','#b48c0a','#f0c818','#ffe878'),leg:ramp('#6a5a2a','#a08a44','#d0b866','#f0dc94')}}},
   {id:'ivory',name:'Ivory',price:60,dot:['#f2ead8','#c8b490'],outline:'#2a2014',pal:{milli:{body:ramp('#8a8070','#c0b6a0','#e6dcc6','#fffbf0'),band:ramp('#9a8a6a','#c8b490','#e6d6b4','#fff4dc'),leg:ramp('#a89a80','#d4c8ae','#f0e8d4','#ffffff')}}},
   {id:'redleg',name:'Red-legged',price:40,dot:['#141018','#e0301e'],pal:{milli:{body:ramp('#06050a','#100c16','#1c1626','#2c2438'),band:ramp('#14101c','#221c2c','#342a42','#4a3e5a'),leg:ramp('#6a0e06','#ac1e0e','#e0301e','#ff7a5a')}}},
-  {id:'blue',name:'Blue',price:40,dot:['#2a5aa8','#0a1430'],pal:{milli:{body:ramp('#04081a','#0a1430','#142450','#203a74'),band:ramp('#0e2a5a','#1a4a8a','#2a6ac0','#6aa4f0'),leg:ramp('#1a3a6a','#2e5e9a','#4a8ad0','#8ac0f8')}}}],
+  {id:'blue',name:'Blue',price:40,dot:['#2a5aa8','#0a1430'],pal:{milli:{body:ramp('#04081a','#0a1430','#142450','#203a74'),band:ramp('#0e2a5a','#1a4a8a','#2a6ac0','#6aa4f0'),leg:ramp('#1a3a6a','#2e5e9a','#4a8ad0','#8ac0f8')}}},
+  // a row of macarons, one flavour after another: glossy shells, ruffled feet and a line of cream between
+  {id:'macaron',name:'Macaron tower',tier:'vivid',dot:['#f49ab8','#9ad48a'],outline:'#5a2a3a',
+   F:[['#7aa86a','#9ad48a','#bfe8a8','#e6fad4','#f4fae4'],['#c8708e','#f49ab8','#ffc0d4','#ffe6ee','#fff2f6'],['#c8a83a','#f0d464','#fbe894','#fff8cc','#fffbe6'],
+      ['#8a76c0','#b4a0e6','#d4c6f6','#f0e8ff','#f8f4ff'],['#a8703e','#d4a06a','#ecc694','#fae6c8','#f8e4c4'],['#b83a5a','#e8607e','#f894a8','#ffd0da','#fff0f2']].map(r=>r.map(hex)),
+   U:4.4,mac(s){return Math.max(0,Math.floor((s-0.2)/this.U));},
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;const k=this.mac(s),F=this.F[k%6],u=(((s-0.2)/this.U)%1+1)%1;
+     if(u<0.08)return F[0];// the little gap between one macaron and the next
+     if(u>0.43&&u<0.62)return k%6===5&&Math.abs(l)<0.3?hex('#d02a50'):F[4];// the cream (the raspberry one has jam through it)
+     if(u>0.36&&u<0.69)return Math.abs(l)>0.7?F[0]:F[1];// the ruffled feet either side
+     const e=u<0.4?(u-0.08)/0.28:(1-u)/0.31,dq=e<0.3?-1:0;// each shell domes up from its edges
+     if(l<-0.2&&l>-0.62&&e>0.35&&q>=2)return F[3];// a glossy shine
+     return F[clamp([1,1,2,2][q]+dq,0,2)];},
+   legC(i,s,f){const F=this.F[this.mac(s)%6];return[F[1],F[2]];},
+   antC(k){return k<3?hex('#fff4f8'):k===3?hex('#ffc0d4'):hex('#f49ab8');}},// piped icing
+  // the bellows of a red accordion: pleats with white tape edges and gold corner guards; the keyboard at the head, the bass buttons at the tail
+  {id:'accordion',name:'Accordion',tier:'vivid',dot:['#d8202e','#f4ecd8'],outline:'#4a0a14',
+   R:ramp('#6a0a14','#a8141e','#d8202e','#f45a5a'),Iv:ramp('#b8aa90','#dcd0b4','#f4ecd8','#fffbf0'),Gd:ramp('#8a6010','#c89a20','#f0c840','#fff2a0'),Sl:ramp('#2a2e3a','#3e4452','#565e70','#7a8496'),
+   Pe:ramp('#8a1420','#c8303e','#e85a64','#ff9aa0'),
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;const L=f.len,al=Math.abs(l);
+     if(s<3.6){if(l>-0.15){const k=Math.floor(s*1.25);return(k%2&&l<0.35)?this.Sl[2]:this.Iv[Math.min(3,q+1)];}// the keyboard: ivory keys with slate sharps
+       return this.Pe[q];}// pearloid casing
+     if(s>L-2.8){if(((x+y*2)%3===0)&&al<0.7)return this.Iv[3];return hash(x*3,y*5)>0.7?this.Pe[3]:this.Pe[q];}// the bass end: pearl buttons on the pearloid
+     const u=((s-3.6)/2.4)%1;if(u<0.17)return al>0.6?this.Gd[Math.min(3,q+1)]:this.Iv[Math.min(3,q+1)];// a pleat edge: white tape, gold corner guards
+     return u<0.58?this.R[Math.min(3,q+1)]:this.R[Math.max(0,q-1)];},// each fold lit on one face and shaded on the other// each fold lit on one face and shaded on the other
+   legC(i){return i%2?[this.Iv[1],this.Iv[3]]:[this.Sl[1],this.Sl[3]];},// legs like keys
+   antC(k){return k===4?this.Gd[3]:this.Gd[2];}},
+  // a shelf of leather-bound books: spines of every colour with gold bands and title blocks, a brass bookend for a head
+  {id:'bookshelf',name:'Bookshelf',tier:'vivid',dot:['#8a1e24','#1e5a3a'],outline:'#3a1016',
+   C:[['#4a0a10','#7a1820','#a82a30','#d0544e'],['#0c3420','#1a5434','#2a7a4c','#4ea470'],['#101a44','#1e2e6a','#30468e','#5470b8'],['#3a1a40','#5a2a5e','#7e4282','#a668a8'],
+      ['#6a4018','#9a6430','#c48a48','#e4b070'],['#7a5410','#b0801e','#d8a632','#f2cc66'],['#0e3c3c','#1a5c5c','#2a8080','#52aaa6']].map(r=>r.map(hex)),
+   Gd:ramp('#7a5408','#b88a18','#e8c040','#fff0a0'),
+   books(L){if(this._L===L)return this._B;const B=[];let s0=1.7,k=0;while(s0<L+2){const w=2+Math.floor(hash(k*7,13)*3)*0.7;B.push([s0,s0+w,k]);s0+=w;k++;}this._L=L;return this._B=B;},
+   book(s,L){const B=this.books(L);for(const b of B)if(s<b[1])return b;return B[B.length-1];},
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;if(s<1.7)return this.C[4][Math.min(3,q)];// a leather bookend
+     const[a,b,k]=this.book(s,f.len),C=this.C[(k*3+Math.floor(hash(k,5)*2))%7],u=(s-a)/(b-a),al=Math.abs(l),st=k%3;
+     if(u<0.13)return C[0];// the gap between books
+     if(st===0&&Math.abs(u-0.32)<0.08)return this.Gd[Math.min(3,q)];// a raised gold band
+     if(st===1&&Math.abs(u-0.55)<0.2&&al<0.42)return this.Gd[Math.min(3,q+1)];// a gold title block
+     if(st===2&&Math.abs(u-0.55)<0.2&&al<0.42)return C[3];// a pale label
+     return C[q];},
+   legC(i){return[hex('#d8ccae'),hex('#f2e8d0')];},// page edges
+   antC(k){return k===4?hex('#8a0a1e'):hex('#c8203a');}},// two ribbon bookmarks
+  // party bunting: a chain of pennants on a rope, every flag its own colour, some dotted, some striped
+  {id:'bunting',name:'Bunting',tier:'vivid',dot:['#e8384a','#f6c838'],outline:'#3a2030',
+   F:[['#9a1a2a','#d02a3a','#ee4a5a','#ff8a90'],['#b08a10','#e0b020','#f6c838','#fff08a'],['#0e6a62','#1a948a','#2ab8aa','#7ae0d4'],['#a83a72','#d8609a','#f080b0','#ffb8d6'],
+      ['#1e4a9a','#2e66c8','#4a86e8','#90bcff'],['#a8501a','#d8721e','#f0902a','#ffc070']].map(r=>r.map(hex)),
+   Bg:ramp('#b8ac90','#d8ccb0','#f0e8d4','#fffaee'),Rp:ramp('#5a3a20','#7a5432','#9a7046','#bc9264'),U:3.3,
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;if(s<1.4)return this.Rp[Math.min(3,q)];// the knot at the end of the rope
+     const k=Math.floor((s-1.4)/this.U),u=((s-1.4)/this.U)%1;
+     if(Math.abs(l)<0.3)return((x+y)&1)?this.Rp[2]:this.Rp[1];// the twisted rope threaded through them all
+     if(u<0.14)return this.Bg[Math.min(3,q+1)];// a gap between flags
+     return this.F[k%6][Math.min(3,q+1)];},// each flag its own colour
+   legC(i,s){const k=Math.floor((s-1.4)/this.U),u=((s-1.4)/this.U)%1,F=this.F[k%6];return u<0.14?[this.Bg[2],this.Bg[3]]:[F[2],F[1]];},// the legs are the flags' points
+   antC(k){return k===4?this.F[0][2]:this.Rp[2];}},
+  // a string of red firecrackers with a lit fuse at the tail: spooked, they go off in a chain from tail to head, then roll themselves fresh again
+  {id:'firecracker',name:'Firecracker string',tier:'special',fx:'cracker',selfLit:1,dot:['#e02a24','#f2c040'],outline:'#4a0a10',curlSnd:'clatter',
+   R:ramp('#7a0a10','#b8141c','#e02a24','#ff6a50'),Gd:ramp('#8a5a08','#c8901a','#f2c040','#fff0a0'),Ch:ramp('#3e1a14','#5a2a1e','#7a3e2a','#9a5a40'),U:2.4,
+   ci(s){return Math.floor((s-1.6)/this.U);},
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;if(s<1.6)return this.Gd[q];// a gold paper cap on the head
+     const k=this.ci(s),u=((s-1.6)/this.U)%1,sp=f.spent&&f.spent[k]>0;
+     if(sp){if(hash(x*7,y*3+k)>0.78)return hex('#b8aca0');return this.Ch[Math.min(3,q)];}// burst: scorched, torn paper and ash
+     if(u<0.2)return this.Gd[Math.min(3,q+1)];// the gold band round each cracker
+     return this.R[q];},
+   legC(i){return i%2?[this.R[1],this.R[3]]:[this.Gd[1],this.Gd[2]];},
+   antC(k){return k===4?this.R[3]:this.Gd[2];},
+   onStartle(){const n=this.sw.ci(this.len)+1;this.pops={t:0,i:n-1,n};this.spent=this.spent&&this.spent.length===n?this.spent:new Float32Array(n);},
+   upd(dt){const V=this.sw,n=V.ci(this.len)+1;if(!this.spent||this.spent.length!==n)this.spent=new Float32Array(n);
+     const P=this.pops;if(P){P.t+=dt;while(P.i>=0&&P.t>=(P.n-1-P.i)*0.075){const k=P.i--;this.spent[k]=7+k*0.09;const p=this.pointAt(1.6+(k+0.5)*V.U),x=p.x,y=p.y-this.h;// bang!
+         (this.flash||(this.flash=[])).push({x,y,t:0});for(let j=0;j<7;j++){const a=rand(TAU),v=rand(14,34);MFX.add(this,{k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-10,life:rand(0.2,0.45)});}
+         for(let j=0;j<2;j++)MFX.add(this,{k:'conf',x:x+rand(-1,1),y:y+rand(1,3),h:rand(6,12),vh:rand(8,20),vx:rand(-12,12),ph:rand(TAU),c:j?hex('#e02a24'):hex('#ff6a50'),life:rand(2.6,3.6)});
+         MFX.add(this,{k:'smoke',x,y:y-1,vx:rand(-3,3),vy:-rand(4,8),r:rand(1.2,2),life:rand(1,1.6)});if(!this.preview)SFX.play('crackPop');}
+       if(P.i<0)this.pops=null;}
+     let all=true;for(let k=0;k<n;k++)if(this.spent[k]>0){this.spent[k]=Math.max(0,this.spent[k]-dt*(this.state==='curled'?0.3:1));all=false;
+       if(this.spent[k]===0){const p=this.pointAt(1.6+(k+0.5)*V.U);for(let j=0;j<2;j++)MFX.add(this,{k:'spark',x:p.x+rand(-1,1),y:p.y-this.h-1,vx:rand(-4,4),vy:-rand(4,10),life:0.3});}}// each rolls itself fresh again
+     const lit=!this.pops&&all;if(lit&&!this.fuseLit&&!this.preview&&this.spent.some(v=>v===0)&&this.fuseOut)SFX.play('fuseHiss');this.fuseOut=!lit;this.fuseLit=lit;
+     if(lit){const tl=this.pts[this.n-1],q=this.pts[this.n-2],dx=tl.x-q.x,dy=tl.y-q.y,dl=Math.hypot(dx,dy)||1;this.fuse={x:tl.x+dx/dl*3.2,y:tl.y+dy/dl*3.2-this.h-1};// the fuse fizzes at the tail
+       this.spT=(this.spT||0)-dt;while(this.spT<0){this.spT+=0.022;const a=rand(TAU),v=rand(10,28);MFX.add(this,{k:'spark',x:this.fuse.x,y:this.fuse.y,vx:Math.cos(a)*v+dx/dl*6,vy:Math.sin(a)*v-8,life:rand(0.12,0.3)});}}else this.fuse=null;
+     for(const F of this.flash||[])F.t+=dt;if(this.flash)this.flash=this.flash.filter(F=>F.t<0.14);MFX.step(this,dt);},
+   extras(fb){const F=this.fuse;if(F){const tl=this.pts[this.n-1];line(fb,tl.x,tl.y-this.h,F.x,F.y,hex('#a07a44'));}MFX.draw(fb,this);if(F){pset(fb,F.x,F.y,hex('#fffbe0'));for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])pmix(fb,F.x+dx,F.y+dy,hex('#ffd84a'),0.8);}},
+   glow(fb,night){const F=this.fuse,k=0.35+night*0.8;if(F){const fl=0.7+0.3*Math.sin(this.t*31)*Math.sin(this.t*17);MFX.pool(fb,F.x,F.y,5+night*5,[255,190,80],0.75*k*fl);}
+     for(const L of this.flash||[]){const a=1-L.t/0.14;MFX.pool(fb,L.x,L.y,7+night*6,[255,220,140],0.9*a*k);}
+     for(const p of this.fxp||[])if(p.k==='spark'){const a=1-p.t/p.life;padd(fb,p.x,p.y,90*a*k,60*a*k,20*a*k);}}},
+  // a comet: an icy nucleus for a head, a starry night-blue body and a long icy tail streaming off behind, longer the faster it goes; curled, a ring of ice dust orbits it
+  {id:'comet',name:'Comet',tier:'special',fx:'comet',selfLit:1,dot:['#16206a','#bff0ff'],outline:'#0a1040',
+   B:ramp('#0a1040','#16206a','#26348e','#3a4cb0'),V2:ramp('#1e1050','#34207a','#4a32a0','#6a4cc4'),I:ramp('#5aa0d8','#9ad8f4','#d4f4ff','#ffffff'),
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;if(s<2.6)return this.I[Math.min(3,q+2)];// the icy nucleus
+     if(s<4.2)return((x+y)&1)?this.I[Math.max(0,q-1)]:this.B[3];// its glow fading into the body
+     if(hash(Math.floor(s*1.7),Math.floor((l+1)*2.2)+11)>0.86)return hash(x,y)>0.5?this.I[3]:this.I[2];// stars
+     return s/f.len>0.55?this.V2[q]:this.B[q];},// night blue running to violet
+   legC(i){return[this.B[3],this.I[1]];},antC(k){return k===4?this.I[3]:this.I[1];},
+   onStartle(){if(!this.preview)SFX.play('cometChime');},
+   upd(dt){const tl=this.pts[this.n-1],T=this.trail||(this.trail=[]),y=tl.y-this.h,lt=T[0];if(!lt||Math.hypot(lt.x-tl.x,lt.y-y)>0.7)T.unshift({x:tl.x,y});
+     const want=10+clamp(this.speed,0,20)*1.6;this.tailL=(this.tailL||6)+(want-(this.tailL||6))*Math.min(1,dt*2);let d=0;for(let j=1;j<T.length;j++){d+=Math.hypot(T[j].x-T[j-1].x,T[j].y-T[j-1].y);if(d>this.tailL+4){T.length=j+1;break;}}
+     if(this.speed>9&&!this.fast){this.fast=1;if(!this.preview)SFX.play('cometWhoosh');}if(this.speed<4)this.fast=0;
+     if(Math.random()<dt*(6+this.speed*0.8)){const r=this.tailRib;if(r&&r.length>2){const q=r[Math.floor(rand(r.length*0.8))];MFX.add(this,{k:'ice',x:q.x+rand(-1,1),y:q.y+rand(-1,1),vx:rand(-2,2),vy:rand(-3,1),ph:rand(TAU),life:rand(0.6,1.2)});}}
+     if(this.curl>0.5&&Math.random()<dt*10){const h=this.pts[0],a=rand(TAU);MFX.add(this,{k:'ice',x:h.x+Math.cos(a)*10,y:h.y-this.h+Math.sin(a)*4.5,vx:-Math.sin(a)*4,vy:Math.cos(a)*2,ph:rand(TAU),life:0.8});}
+     MFX.step(this,dt);},
+   rib(){// the tail: from the tail tip back along where it has been, topped up with a gentle wisp straight back when it is short
+     const T=this.trail||[],tl=this.pts[this.n-1],q=this.pts[this.n-4],R=[{x:tl.x,y:tl.y-this.h}];let d=0,L=this.tailL||6;
+     for(let j=1;j<T.length&&d<L;j++){d+=Math.hypot(T[j].x-T[j-1].x,T[j].y-T[j-1].y);R.push(T[j]);}
+     if(d<L){const dx=tl.x-q.x,dy=tl.y-q.y,dl=Math.hypot(dx,dy)||1,e=R[R.length-1];for(let k=1;d+k*0.8<L;k++)R.push({x:e.x+dx/dl*k*0.8+Math.sin(this.t*3+k*0.5)*0.3*k/6,y:e.y+dy/dl*k*0.8-k*0.12});}
+     return this.tailRib=R;},
+   under(fb){if(this.curl>0.6)return;const R=this.sw.rib.call(this),n=R.length;for(let j=0;j<n;j++){const u=j/(n-1||1),w=2.7*(1-u)+0.6,p=R[j];// the icy tail, white at its root, blue at its end
+       for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++){const dd=Math.hypot(xx,yy)/w;const X=Math.floor(p.x+xx),Y=Math.floor(p.y+yy);if(dd<1&&X>=0&&Y>=0&&X<fb.w&&Y<fb.h&&!fb.mat[Y*fb.w+X])pmix(fb,X,Y,dd<0.45&&u<0.5?hex('#f4fdff'):u<0.6?hex('#9ae0ff'):hex('#6a9af0'),Math.min(0.9,(1-dd)*(1-u*0.85)*0.8));}}},
+   extras(fb){if(this.curl>0.4){const h=this.pts[0],k=(this.curl-0.4)/0.6;for(let i=0;i<26;i++){const a=this.t*1.6+i*TAU/26,x=h.x+Math.cos(a)*10.5,y=h.y-this.h+Math.sin(a)*4.6;if(Math.sin(a)<0&&i%2)continue;pmix(fb,x,y,i%3?hex('#9ae4ff'):hex('#ffffff'),k*(Math.sin(a)<0?0.45:0.9));}}// the ring of ice dust
+     MFX.draw(fb,this);},
+   glow(fb,night){const k=0.25+night*0.9,h=this.pts[0];MFX.pool(fb,h.x,h.y-this.h,4+night*5,[120,200,255],0.45*k);const R=this.tailRib;if(R&&this.curl<0.6)for(let j=0;j<R.length;j+=3){const u=j/R.length;MFX.pool(fb,R[j].x,R[j].y,3+night*3,[90,170,255],0.22*k*(1-u));}
+     if(this.curl>0.4){MFX.pool(fb,h.x,h.y-this.h,10,[90,170,255],0.25*k*this.curl);const c=(this.curl-0.4)/0.6;for(let i=0;i<26;i++){const a=this.t*1.6+i*TAU/26;if(Math.sin(a)<0&&i%2)continue;const f=c*(Math.sin(a)<0?0.4:1)*k;padd(fb,h.x+Math.cos(a)*10.5,h.y-this.h+Math.sin(a)*4.6,90*f,170*f,230*f);}}}},
+  // a parade of paper lanterns lit from inside, swaying their light over the ground as it walks; moths come at night; spooked, the flames flare and gutter
+  {id:'lantern',name:'Lantern parade',tier:'special',fx:'lantern',selfLit:1,dot:['#e8402a','#f6c040'],outline:'#4a1408',curlSnd:'clatter',
+   P:[['#8a1a10','#c8301e','#f05a32','#ffb070'],['#9a4a08','#d8741a','#f6a03a','#ffd690'],['#9a7408','#d4a81e','#f6d24a','#fff2a8'],['#8a1a3a','#c42e5a','#ee5a82','#ffb0c4']].map(r=>r.map(hex)),
+   Cp:ramp('#3a120a','#5a1e10','#7a2e18','#a04a28'),Gd:ramp('#8a5a08','#c8901a','#f2c040','#fff0a0'),U:4.4,
+   li(s){return Math.floor((s-1.4)/this.U);},
+   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;if(s<1.4)return this.Cp[Math.min(3,q+1)];
+     const k=this.li(s),u=((s-1.4)/this.U)%1,P=this.P[k%4],al=Math.abs(l),br=f.lampB?f.lampB[k]||1:1;
+     if(u<0.18||u>0.86)return u<0.18&&u>0.06&&al<0.35?this.Gd[2]:this.Cp[Math.min(2,q)];// lacquered caps top and bottom, a gold ring
+     const e=((u-0.52)/0.34)**2+l*l*0.9;return P[clamp(Math.round((e<0.3?3:e<0.75?2:1)+(br-1)*1.5),0,3)];},// round paper, lit brightest at its heart
+   legC(i){return i%2?[hex('#c8201e'),hex('#f2c040')]:[hex('#c8201e'),hex('#e83a2a')];},// red silk tassels
+   antC(k){return k===4?hex('#e83a2a'):this.Gd[2];},
+   onStartle(){this.flare=1;if(!this.preview)SFX.play('lanternWhoof');},
+   upd(dt){const V=this.sw,n=V.li(this.len)+1,B=this.lampB&&this.lampB.length===n?this.lampB:(this.lampB=new Float32Array(n).fill(1));this.flare=Math.max(0,(this.flare||0)-dt*0.7);
+     for(let k=0;k<n;k++){const g=this.flare>0&&this.flare<0.7?(Math.random()<dt*8?rand(0.25,0.8):null):null;B[k]=g??(1+this.flare*0.9+0.07*Math.sin(this.t*7+k*2.3)*Math.sin(this.t*3.1+k));}// flicker; spooked: a flare, then guttering
+     const M2=this.moths||(this.moths=[0,1,2].map(i=>({k:i*3+2,a:rand(TAU),r:rand(3.5,6),ph:rand(TAU)})));const night=1-this.world.dayness;
+     for(const m of M2){m.a+=dt*(2.2+Math.sin(this.t*1.7+m.ph)*1.4);m.r=4.5+Math.sin(this.t*2.3+m.ph)*1.6;if(Math.random()<dt*0.2)m.k=Math.floor(rand(n));}this.mothOn=(this.mothOn||0)+((night>0.45?1:0)-(this.mothOn||0))*Math.min(1,dt*0.8);},
+   lamps(){const V=this.sw,n=V.li(this.len)+1,L=[];for(let k=0;k<n;k++){const s=1.4+(k+0.52)*V.U;if(s>this.len-0.5)break;const p=this.pointAt(s);L.push({x:p.x,y:p.y-this.h,gy:p.y,k});}return L;},
+   extras(fb){if((this.mothOn||0)<0.05)return;const L=this.sw.lamps.call(this);for(const m of this.moths||[]){const c=L[m.k%L.length];if(!c)continue;const x=c.x+Math.cos(m.a)*m.r,y=c.y-2+Math.sin(m.a)*m.r*0.6,fl=Math.sin(this.t*30+m.ph)>0;// moths round the lanterns
+     pmix(fb,x,y,hex('#efe4cc'),this.mothOn);if(fl){pmix(fb,x-1,y,hex('#d8c8a8'),this.mothOn);pmix(fb,x+1,y,hex('#d8c8a8'),this.mothOn);}else pmix(fb,x,y-1,hex('#d8c8a8'),this.mothOn*0.8);}},
+   glow(fb,night){const L=this.sw.lamps.call(this),B=this.lampB,k=0.3+night*0.95;
+     for(const c of L){const b=B?B[c.k]||1:1,sw=Math.sin(this.walkPh*1.3+c.k*0.9)*1.4*Math.min(1,this.speed/6);// each lantern's light sways on the ground as it walks
+       MFX.pool(fb,c.x+sw,c.gy+2,4+night*5,[255,160,60],0.36*k*b,0.6);MFX.pool(fb,c.x,c.y,2.2,[255,210,120],0.5*k*b);}
+     for(const m of this.moths||[]){if((this.mothOn||0)<0.05)break;const c=L[m.k%L.length];if(c)padd(fb,c.x+Math.cos(m.a)*m.r,c.y-2+Math.sin(m.a)*m.r*0.6,60*k,45*k,20*k);}}},
+  // a bone serpent: a horned skull with ghost-lit eye sockets and a snapping jaw, a chain of vertebrae, curved ribs for legs, a bone rattle at the tail.
+  // Spooked it coils into a bone spiral and shakes its rattle
+  {id:'bone',name:'Bone serpent',tier:'mythic',fx:'bone',selfLit:1,noLegs:1,noAnt:1,dot:['#e2d6bc','#5ae8c8'],outline:'#5a4630',stepSnd:'boneStep',curlSnd:'boneRattle',
+   Bn:ramp('#8a7a60','#b8a88a','#e2d6bc','#fbf6e8'),Rb:ramp('#7a6a50','#a8987a','#d4c6aa','#f0e8d4'),Hn:ramp('#5a4630','#8a7050','#b89a70','#dcc49a'),So:ramp('#24142a','#341e3c','#462a50','#5a3a64'),
+   paint(m,q,s,l,x,y,f){switch(m){case M.BODY:return Math.abs(l)<0.3&&q>=1?this.Bn[Math.min(3,q+1)]:this.Bn[q];case M.LIMB:return this.Rb[q];case M.CLAW:return this.Hn[q];
+     case M.EYE:return this.So[q];case M.PUPIL:return q>=2?hex('#e4fff8'):hex('#7affe0');case M.TOE:return hex('#fff8e8');}},
+   draw(fb){const V=this.sw,oy=-this.h,P=this.pts,uc=1-this.curl,h=P[0],ha=this.headAng,c=Math.cos(ha),sn=Math.sin(ha),H=(u,v)=>[h.x+c*u-sn*v,h.y+sn*u+c*v+oy],jw=this.jaw||0;
+     const cp=(A,ra,B,rb,m,cl,b=0.5)=>fb.cap(A[0],A[1],ra,B[0],B[1],rb,m,cl,0,0,b);
+     // the spine: separate vertebrae with a gap between each, a knob either side; curved ribs for legs from the front two thirds
+     const L=this.len,vs=[];for(let s=4.0;s<L-2.6;s+=2.35)vs.push(s);
+     vs.forEach((s,j)=>{const p=this.pointAt(s),px=-p.fy,py=p.fx,r=Math.max(0.8,p.r*0.62),x=p.x,y=p.y+oy;
+       fb.box(x,y,0.78,r,Math.atan2(p.fy,p.fx),M.BODY,3,0,0,0,0.7);// a vertebra, a gap to the next
+       for(const sd of[-1,1])cp([x+px*sd*r*0.8,y+py*sd*r*0.8],0.42,[x+px*sd*r*1.6-p.fx*0.35,y+py*sd*r*1.6-p.fy*0.35],0.34,M.BODY,3,0.8);// its knobs
+       if(j<vs.length*0.78&&uc>0.1){const ph=(this.walkPh||0)-j*0.9,swg=Math.sin(ph)*0.35*Math.min(1,this.speed/3+0.15),Lr=(4.0-j*0.12)*(0.4+0.6*uc);
+         for(const sd of[-1,1]){let bx=x+px*sd*r*0.9,by=y+py*sd*r*0.9;// a rib: out to the side, then curving back toward the tail, its tip down on the ground
+           for(let k=0;k<4;k++){const w=k/3,out=(1-w*0.8)*0.8,bk=0.15+w*0.85+swg*sd*0.6,dx=px*sd*out-p.fx*bk,dy=py*sd*out-p.fy*bk,dl=Math.hypot(dx,dy)||1,l2=Lr/4,nx=bx+dx/dl*l2,ny=by+dy/dl*l2+(k===3?0.5:0.15);
+             fb.cap(bx,by,0.55-k*0.05,nx,ny,0.5-k*0.05,M.LIMB,1,0,0,0.7);bx=nx;by=ny;}}}});
+     // the rattle at the tail, shaking when it coils
+     {const shake=this.curl>0.5?Math.sin(this.t*70)*0.5:Math.sin(this.t*4)*0.1;for(let k=0;k<4;k++){const p=this.pointAt(L-2.2+k*0.65),px=-p.fy,py=p.fx,r=1.05-k*0.18;
+       fb.cap(p.x+px*shake,p.y+py*shake+oy,r,p.x+px*shake-p.fx*0.35,p.y+py*shake-p.fy*0.35+oy,r*0.85,M.CLAW,4,0,0,1.2);}}
+     // the skull: a domed cranium, a long snout, sockets with ghost-light in them, a snapping lower jaw and teeth, and two swept-back horns
+     // (the skull's parts share one layer, stacked by depth, so they don't all ring each other in outline on so small a head)
+     for(const sd of[-1,1])cp(H(-1.4,sd*1.5),0.6,H(3.0+jw*0.9,sd*(0.8+jw*1.0)),0.5,M.LIMB,4);// the jaw, swinging open from underneath
+     if(jw>0.15)for(const sd of[-1,1])for(let k=0;k<3;k++)cp(H(1.4+k*0.6+jw*0.7,sd*(0.75+jw*0.85)),0.3,H(1.4+k*0.6+jw*0.7,sd*(0.75+jw*0.85)),0.3,M.TOE,4,1.5);
+     cp(H(-2.5,0),2.8,H(-0.6,0),2.7,M.BODY,5,0.6);cp(H(0.0,0),1.85,H(4.0,0),1.0,M.BODY,5,0.6);// cranium and a long snout
+     for(const sd of[-1,1])cp(H(-1.6,sd*2.5),0.6,H(0.3,sd*1.85),0.5,M.BODY,5,0.9);// cheekbones flaring round the sockets
+     for(const sd of[-1,1]){let a=ha+sd*1.9,[x,y]=H(-2.8,sd*1.6);for(let k=0;k<5;k++){a+=sd*0.38;const nx=x+Math.cos(a)*1.45,ny=y+Math.sin(a)*1.45-0.45;fb.cap(x,y,0.95-k*0.17,nx,ny,0.8-k*0.17,M.CLAW,5,0,0,1.1);x=nx;y=ny;}}// horns: out from the back of the skull, sweeping back
+     for(const sd of[-1,1])for(let k=0;k<3;k++)cp(H(1.5+k*0.75,sd*(1.25-k*0.1)),0.32,H(1.5+k*0.75,sd*(1.25-k*0.1)),0.32,M.TOE,5,1.8);// the upper teeth along the snout
+     for(const sd of[-1,1]){cp(H(-0.95,sd*1.4),1.05,H(-0.4,sd*1.25),0.9,M.EYE,5,2.2);cp(H(-0.65,sd*1.3),0.5,H(-0.65,sd*1.3),0.5,M.PUPIL,5,3);}// the sockets, a cold light in each
+     for(const sd of[-1,1])cp(H(3.2,sd*0.35),0.3,H(3.2,sd*0.35),0.3,M.EYE,5,2.2);},// nostrils
+   upd(dt){const st=this.state;this.jawT=(this.jawT??rand(3,6))-dt;let want=0;
+     if(st==='chew'||st==='eat')want=0.5+0.5*Math.sin(this.t*14);
+     else if(this.jawT<0.25&&this.jawT>0)want=1;else if(this.jawT<=0){this.jawT=rand(4,8);if(!this.preview)SFX.play('jawClack');}
+     this.jaw=(this.jaw||0)+(want-(this.jaw||0))*Math.min(1,dt*(want>0.5?14:24));
+     this.wsT=(this.wsT||0)-dt;if(this.wsT<0){this.wsT=rand(0.12,0.25);const h=this.pts[0],c=Math.cos(this.headAng),sn=Math.sin(this.headAng),sd=Math.random()<0.5?-1:1;// ghost-light wisps curling up out of the sockets
+       MFX.add(this,{k:'wisp',x:h.x-c*0.65-sn*sd*1.3,y:h.y-sn*0.65+c*sd*1.3-this.h-1,vx:rand(-1,1),vy:-rand(5,9),ph:rand(TAU),life:rand(0.6,1.0)});}
+     MFX.step(this,dt);},
+   extras(fb){MFX.draw(fb,this);},
+   glow(fb,night){const h=this.pts[0],c=Math.cos(this.headAng),sn=Math.sin(this.headAng),k=0.3+night*0.9;
+     for(const sd of[-1,1])MFX.pool(fb,h.x-c*0.65-sn*sd*1.3,h.y-sn*0.65+c*sd*1.3-this.h,2+night*2.5,[90,255,210],0.45*k);
+     MFX.pool(fb,h.x,h.y-this.h+2,8+night*6,[60,200,170],0.18*k,0.6);
+     if(night>0.3)for(let s=4.0;s<this.len-2.6;s+=2.35){const p=this.pointAt(s);MFX.pool(fb,p.x,p.y-this.h,3,[50,200,170],0.16*(night-0.3)*(0.7+0.3*Math.sin(this.t*2+s)));}// ghost-light along the spine at night
+     for(const p of this.fxp||[])if(p.k==='wisp'){const a=1-p.t/p.life;padd(fb,p.x,p.y,40*a*k,110*a*k,90*a*k);}}}],
  bee:[
   {id:'redtail',name:'Red-tailed',price:40,dot:['#141210','#e0501e'],pal:{bee:{white:ramp('#6a1a06','#b0340e','#e0501e','#ff9060'),yellow:ramp('#1c1814','#312a22','#4a4034','#665a48')}}},
   {id:'ginger',name:'Ginger carder',price:40,dot:['#d8862a','#f0b860'],pal:{bee:{yellow:ramp('#6a3806','#a85e12','#d8862a','#f6b866'),black:ramp('#5a3008','#8a4e14','#b46e24','#d8963e'),white:ramp('#8a5a20','#c08a3e','#e8b464','#ffdc98')}}},
@@ -5875,22 +6057,42 @@ class Axolotl extends Walker{
 // =====================================================================
 //  Giant millipede: dozens of legs rippling in a metachronal wave, curls into a spiral
 // =====================================================================
+// the millipede skins' little particles: sparks, paper confetti, smoke, ice glitter. Kept in pet.fxp, stepped in upd, drawn in extras
+const MFX={
+  add(pet,o){(pet.fxp||(pet.fxp=[])).push(Object.assign({t:0,vx:0,vy:0,h:0,vh:0},o));},
+  step(pet,dt){const P=pet.fxp;if(!P)return;for(const p of P){p.t+=dt;
+    if(p.k==='conf'){if(p.h>0){p.vh=Math.max(-7,p.vh-30*dt);p.h=Math.max(0,p.h+p.vh*dt);p.x+=(p.vx+Math.sin(p.t*9+p.ph)*5)*dt;p.vx*=1-dt*2;}}// paper flutters down and settles
+    else if(p.k==='wisp'){p.x+=(p.vx+Math.sin(p.t*6+p.ph)*3)*dt;p.y+=p.vy*dt;}
+    else if(p.k==='smoke'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*1.5;p.vy=p.vy*(1-dt*1.2)-dt*2;}
+    else{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.k==='spark'){p.vy+=40*dt;p.vx*=1-dt*2;}else{p.vx*=1-dt*1.5;p.vy*=1-dt*1.5;}}}
+    pet.fxp=P.filter(p=>p.t<p.life);},
+  draw(fb,pet){for(const p of pet.fxp||[]){const a=p.t/p.life;
+    if(p.k==='spark'){const c=a<0.25?hex('#fffbe0'):a<0.55?hex('#ffd84a'):hex('#ff7a24');pset(fb,p.x,p.y,c);if(a<0.3)pmix(fb,p.x-p.vx*0.02,p.y-p.vy*0.02,c,0.5);}
+    else if(p.k==='conf'){const f=p.t>p.life-0.8?(p.life-p.t)/0.8:1,c=p.c,y=p.y-p.h,fl=Math.sin(p.t*14+p.ph)>0;pmix(fb,p.x,y,c,f);if(fl)pmix(fb,p.x+1,y,shade(c,0.75),f);}
+    else if(p.k==='smoke'){const k=1-a,R=p.r+a*2.5;for(let y=Math.floor(p.y-R);y<=p.y+R;y++)for(let x=Math.floor(p.x-R);x<=p.x+R;x++){const d=Math.hypot(x+.5-p.x,y+.5-p.y)/R;if(d<1)pmix(fb,x,y,hex('#cfc8c4'),k*0.42*(1-d*d));}}
+    else if(p.k==='wisp'){pmix(fb,p.x,p.y,a<0.4?hex('#d4fff4'):hex('#5ae8c8'),(1-a)*0.75);if(a<0.5)pmix(fb,p.x,p.y+1,hex('#5ae8c8'),(1-a)*0.3);}
+    else if(p.k==='ice'){const tw=0.5+0.5*Math.sin(p.t*18+p.ph);pmix(fb,p.x,p.y,tw>0.6?hex('#ffffff'):hex('#9ae4ff'),(1-a)*(0.5+tw*0.5));}}},
+  pool(fb,x,y,R,col,a,sq=1){if(a<0.01)return;const r=col[0],g=col[1],b=col[2];for(let yy=Math.floor(-R*sq);yy<=R*sq;yy++)for(let xx=Math.floor(-R);xx<=R;xx++){const d=Math.hypot(xx,yy/sq)/R;if(d<1){const f=(1-d)*(1-d)*a;padd(fb,x+xx,y+yy,r*f,g*f,b*f);}}}};
 class Millipede extends Walker{
   constructor(world,x,y){super(world,'millipede',x,y);this.legPh=0;this.curl=0;this.curlT=0;}
-  color(m,q,s,l,x,y){const P=PAL.milli,al=Math.abs(l),seg=this.seg;
+  get fx(){return this.sw&&this.sw.fx;}
+  get selfLit(){return!!(this.sw&&this.sw.selfLit);}
+  // a skin may repaint the body (paint), draw its own body (draw), restyle the legs and antennae (legC, antC), add effects (upd, extras, glow, onStartle) and sounds
+  color(m,q,s,l,x,y){const V=this.sw;if(V&&V.paint){const r=V.paint(m,q,s,l,x,y,this);if(r!==undefined)return r;}const P=PAL.milli,al=Math.abs(l),seg=this.seg;
     switch(m){
       case M.BODY:{if(s<1.3)return P.band[Math.max(0,q-1)];const f=(s%seg)/seg;if(f<0.24)return P.band[Math.max(0,q-1)];
         if(al<0.34&&q>=2)return P.body[3];return P.body[q];}
       case M.EYE:return P.body[0];case M.PUPIL:return INK;case M.LID:return P.body[q];
     }return INK;}
-  startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.curlT=rand(3,4.5);this.state='curled';this.timer=this.curlT;if(!this.preview)SFX.play('clatter');}
+  startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.curlT=rand(3,4.5);this.state='curled';this.timer=this.curlT;const V=this.sw;if(!this.preview)SFX.play(V&&V.curlSnd||'clatter');if(V&&V.onStartle)V.onStartle.call(this);}
   update(dt){
     if(this.state==='curled'){this.t+=dt;this.curlT-=dt;this.speed=0;if(this.curlT<=0){this.state='idle';this.timer=1;}}
     else super.update(dt);
     const want=(this.state==='curled'||this.state==='grabbed')?1:0;this.curl+=(want-this.curl)*Math.min(1,dt*(want?4:1.2));
     this.legPh+=dt*(1.5+this.speed*1.3);this.walkPh=(this.walkPh||0)+dt*this.speed*0.9;
-    if(!this.preview&&this.speed>1.2&&this.curl<0.2&&Math.random()<dt*(4+this.speed*0.8))SFX.play('cstep');
+    if(!this.preview&&this.speed>1.2&&this.curl<0.2&&Math.random()<dt*(4+this.speed*0.8))SFX.play(this.sw&&this.sw.stepSnd||'cstep');
     if(this.curl>0.01)this.applyCurl();
+    if(this.sw&&this.sw.upd)this.sw.upd.call(this,dt);
     if(this.state==='grabbed'){const P=this.pts,g=P[this.grabI],dx=this.grabX-g.x,dy=this.grabY+this.h-g.y;
       for(const p of P){p.x+=dx;p.y+=dy;p.px=p.x;p.py=p.y;}this.headAng=this.curlA??this.headAng;this.ang=this.headAng;}}
   applyCurl(){// blend every segment toward a tight spiral with the head in the middle
@@ -5899,15 +6101,19 @@ class Millipede extends Walker{
     for(let i=1;i<this.n;i++){const s=i*this.seg,th=(-A+Math.sqrt(A*A+2*B*s))/B,r=A+B*th,tx=hd.x+Math.cos(a0+th)*r,ty=hd.y+Math.sin(a0+th)*r;
       P[i].x=lerp(P[i].x,tx,this.curl);P[i].y=lerp(P[i].y,ty,this.curl);}}
   statusText(){if(this.state==='curled')return 'curled up into a tight spiral';return super.statusText();}
+  draw(fb){const V=this.sw;if(V&&V.draw)return V.draw.call(this,fb);super.draw(fb);if(V&&V.post)V.post.call(this,fb);}
+  glow(fb,night){const V=this.sw;if(V&&V.glow)V.glow.call(this,fb,night);}
   drawExtras(fb){// legs + antennae as pixels outside the body
-    const oy=-this.h,W=fb.w,mat=fb.mat,P=PAL.milli,moving=this.speed>0.8,uc=1-this.curl;
+    const oy=-this.h,W=fb.w,mat=fb.mat,P=PAL.milli,moving=this.speed>0.8,uc=1-this.curl,V=this.sw,LC=V&&V.legC,AC=V&&V.antC;
+    if(V&&V.under)V.under.call(this,fb);
     const put=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=fb.h||mat[y*W+x])return;fb.px[y*W+x]=c;};
     // one calm pair per segment, steady colours; the ripple is a gentle swing that only runs while walking
-    if(uc>0.1)for(let i=2;i<this.n-2;i++){const s=i*this.seg,p=this.pointAt(s),px=-p.fy,py=p.fx,ph=this.walkPh-i*0.7,sw=Math.sin(ph)*0.7,reach=(2.0+Math.cos(ph)*0.25)*uc;
-      for(const sd of[-1,1]){const r=p.r+0.2,bx=p.x+px*sd*r,by=p.y+py*sd*r+oy,tx=bx+px*sd*reach+p.fx*sw,ty=by+py*sd*reach+p.fy*sw;
-        put(lerp(bx,tx,0.45),lerp(by,ty,0.45),P.leg[1]);put(tx,ty,P.leg[2]);}}
-    const h=this.pts[0];for(const sd of[-1,1]){const a=this.headAng+sd*(0.45+Math.sin(this.t*5+sd)*0.22);let x=h.x+Math.cos(this.headAng)*1.2,y=h.y+Math.sin(this.headAng)*1.2+oy;
-      for(let k=0;k<5;k++){const aa=a+sd*k*0.08;x+=Math.cos(aa);y+=Math.sin(aa);put(x,y,k===4?P.leg[3]:P.band[2]);}}}
+    if(uc>0.1&&!(V&&V.noLegs))for(let i=2;i<this.n-2;i++){const s=i*this.seg,p=this.pointAt(s),px=-p.fy,py=p.fx,ph=this.walkPh-i*0.7,sw=Math.sin(ph)*0.7,reach=(2.0+Math.cos(ph)*0.25)*uc;
+      const lc=LC?LC.call(V,i,s,this):null;for(const sd of[-1,1]){const r=p.r+0.2,bx=p.x+px*sd*r,by=p.y+py*sd*r+oy,tx=bx+px*sd*reach+p.fx*sw,ty=by+py*sd*reach+p.fy*sw;
+        put(lerp(bx,tx,0.45),lerp(by,ty,0.45),lc?lc[0]:P.leg[1]);put(tx,ty,lc?lc[1]:P.leg[2]);}}
+    const h=this.pts[0];if(!(V&&V.noAnt))for(const sd of[-1,1]){const a=this.headAng+sd*(0.45+Math.sin(this.t*5+sd)*0.22);let x=h.x+Math.cos(this.headAng)*1.2,y=h.y+Math.sin(this.headAng)*1.2+oy;
+      for(let k=0;k<5;k++){const aa=a+sd*k*0.08;x+=Math.cos(aa);y+=Math.sin(aa);put(x,y,AC?AC.call(V,k,sd,this):k===4?P.leg[3]:P.band[2]);}}
+    if(V&&V.extras)V.extras.call(this,fb);}
 }
 
 // =====================================================================
