@@ -4691,46 +4691,47 @@ const SWATCHES={
      for(const m of this.moths||[]){if((this.mothOn||0)<0.05)break;const c=L[m.k%L.length];if(c)padd(fb,c.x+Math.cos(m.a)*m.r,c.y-2+Math.sin(m.a)*m.r*0.6,60*k,45*k,20*k);}}},
   // a bone serpent: a horned skull with ghost-lit eye sockets and a snapping jaw, a chain of vertebrae, curved ribs for legs, a bone rattle at the tail.
   // Spooked it coils into a bone spiral and shakes its rattle
-  {id:'bone',name:'Bone serpent',tier:'mythic',fx:'bone',selfLit:1,noLegs:1,noAnt:1,dot:['#e2d6bc','#5ae8c8'],outline:'#5a4630',stepSnd:'boneStep',curlSnd:'boneRattle',
+  {id:'bone',name:'Bone serpent',tier:'mythic',fx:'bone',selfLit:1,noLegs:1,noAnt:1,seg:1.7,mouth:4.8,coilA:4.2,coilB:7.6,dot:['#e2d6bc','#5ae8c8'],outline:'#5a4630',stepSnd:'boneStep',curlSnd:'boneRattle',
    Bn:ramp('#8a7a60','#b8a88a','#e2d6bc','#fbf6e8'),Rb:ramp('#7a6a50','#a8987a','#d4c6aa','#f0e8d4'),Hn:ramp('#5a4630','#8a7050','#b89a70','#dcc49a'),So:ramp('#24142a','#341e3c','#462a50','#5a3a64'),
    paint(m,q,s,l,x,y,f){switch(m){case M.BODY:return Math.abs(l)<0.3&&q>=1?this.Bn[Math.min(3,q+1)]:this.Bn[q];case M.LIMB:return this.Rb[q];case M.CLAW:return this.Hn[q];
      case M.EYE:return this.So[q];case M.PUPIL:return q>=2?hex('#e4fff8'):hex('#7affe0');case M.TOE:return hex('#fff8e8');}},
    draw(fb){const V=this.sw,oy=-this.h,P=this.pts,uc=1-this.curl,h=P[0],ha=this.headAng,c=Math.cos(ha),sn=Math.sin(ha),H=(u,v)=>[h.x+c*u-sn*v,h.y+sn*u+c*v+oy],jw=this.jaw||0;
      const cp=(A,ra,B,rb,m,cl,b=0.5)=>fb.cap(A[0],A[1],ra,B[0],B[1],rb,m,cl,0,0,b);
      // the spine: separate vertebrae with a gap between each, a knob either side; curved ribs for legs from the front two thirds
-     const L=this.len,vs=[];for(let s=4.0;s<L-2.6;s+=2.35)vs.push(s);
-     vs.forEach((s,j)=>{const p=this.pointAt(s),px=-p.fy,py=p.fx,r=Math.max(0.8,p.r*0.62),x=p.x,y=p.y+oy;
-       fb.box(x,y,0.78,r,Math.atan2(p.fy,p.fx),M.BODY,3,0,0,0,0.7);// a vertebra, a gap to the next
-       for(const sd of[-1,1])cp([x+px*sd*r*0.8,y+py*sd*r*0.8],0.42,[x+px*sd*r*1.6-p.fx*0.35,y+py*sd*r*1.6-p.fy*0.35],0.34,M.BODY,3,0.8);// its knobs
-       if(j<vs.length*0.78&&uc>0.1){const ph=(this.walkPh||0)-j*0.9,swg=Math.sin(ph)*0.35*Math.min(1,this.speed/3+0.15),Lr=(4.0-j*0.12)*(0.4+0.6*uc);
+     const L=this.len,vs=[];for(let s=5.6;s<L-3.2;s+=2.85)vs.push(s);
+     vs.forEach((s,j)=>{const p=this.pointAt(s),px=-p.fy,py=p.fx,r=Math.max(1.05,p.r*0.82),x=p.x,y=p.y+oy;
+       fb.box(x,y,1.0,r,Math.atan2(p.fy,p.fx),M.BODY,3,0,0,0,0.7);// a vertebra, a gap to the next
+       for(const sd of[-1,1])cp([x+px*sd*r*0.8,y+py*sd*r*0.8],0.55,[x+px*sd*r*(1.65-this.curl*0.65)-p.fx*0.45,y+py*sd*r*(1.65-this.curl*0.65)-p.fy*0.45],0.44,M.BODY,3,0.8);// its knobs
+       if(j<vs.length*0.78&&uc>0.1){const ph=(this.walkPh||0)-j*0.9,swg=Math.sin(ph)*0.35*Math.min(1,this.speed/3+0.15),Lr=(5.6-j*0.15)*(0.4+0.6*uc);
          for(const sd of[-1,1]){let bx=x+px*sd*r*0.9,by=y+py*sd*r*0.9;// a rib: out to the side, then curving back toward the tail, its tip down on the ground
            for(let k=0;k<4;k++){const w=k/3,out=(1-w*0.8)*0.8,bk=0.15+w*0.85+swg*sd*0.6,dx=px*sd*out-p.fx*bk,dy=py*sd*out-p.fy*bk,dl=Math.hypot(dx,dy)||1,l2=Lr/4,nx=bx+dx/dl*l2,ny=by+dy/dl*l2+(k===3?0.5:0.15);
-             fb.cap(bx,by,0.55-k*0.05,nx,ny,0.5-k*0.05,M.LIMB,1,0,0,0.7);bx=nx;by=ny;}}}});
+             fb.cap(bx,by,0.68-k*0.06,nx,ny,0.62-k*0.06,M.LIMB,1,0,0,0.7);bx=nx;by=ny;}}}});
      // the rattle at the tail, shaking when it coils
-     {const shake=this.curl>0.5?Math.sin(this.t*70)*0.5:Math.sin(this.t*4)*0.1;for(let k=0;k<4;k++){const p=this.pointAt(L-2.2+k*0.65),px=-p.fy,py=p.fx,r=1.05-k*0.18;
-       fb.cap(p.x+px*shake,p.y+py*shake+oy,r,p.x+px*shake-p.fx*0.35,p.y+py*shake-p.fy*0.35+oy,r*0.85,M.CLAW,4,0,0,1.2);}}
+     {const shake=this.curl>0.5?Math.sin(this.t*70)*0.5:Math.sin(this.t*4)*0.1;for(let k=0;k<4;k++){const p=this.pointAt(L-3.0+k*0.85),px=-p.fy,py=p.fx,r=1.45-k*0.24;
+       fb.cap(p.x+px*shake,p.y+py*shake+oy,r,p.x+px*shake-p.fx*0.45,p.y+py*shake-p.fy*0.45+oy,r*0.85,M.CLAW,4,0,0,1.2);}}
+     const K=1.35,HK=(u,v)=>H(u*K,v*K),cs=(A,ra,B,rb,m,cl,b)=>cp(A,ra*K,B,rb*K,m,cl,b);// a bigger skull
      // the skull: a domed cranium, a long snout, sockets with ghost-light in them, a snapping lower jaw and teeth, and two swept-back horns
      // (the skull's parts share one layer, stacked by depth, so they don't all ring each other in outline on so small a head)
-     for(const sd of[-1,1])cp(H(-1.4,sd*1.5),0.6,H(3.0+jw*0.9,sd*(0.8+jw*1.0)),0.5,M.LIMB,4);// the jaw, swinging open from underneath
-     if(jw>0.15)for(const sd of[-1,1])for(let k=0;k<3;k++)cp(H(1.4+k*0.6+jw*0.7,sd*(0.75+jw*0.85)),0.3,H(1.4+k*0.6+jw*0.7,sd*(0.75+jw*0.85)),0.3,M.TOE,4,1.5);
-     cp(H(-2.5,0),2.8,H(-0.6,0),2.7,M.BODY,5,0.6);cp(H(0.0,0),1.85,H(4.0,0),1.0,M.BODY,5,0.6);// cranium and a long snout
-     for(const sd of[-1,1])cp(H(-1.6,sd*2.5),0.6,H(0.3,sd*1.85),0.5,M.BODY,5,0.9);// cheekbones flaring round the sockets
-     for(const sd of[-1,1]){let a=ha+sd*1.9,[x,y]=H(-2.8,sd*1.6);for(let k=0;k<5;k++){a+=sd*0.38;const nx=x+Math.cos(a)*1.45,ny=y+Math.sin(a)*1.45-0.45;fb.cap(x,y,0.95-k*0.17,nx,ny,0.8-k*0.17,M.CLAW,5,0,0,1.1);x=nx;y=ny;}}// horns: out from the back of the skull, sweeping back
-     for(const sd of[-1,1])for(let k=0;k<3;k++)cp(H(1.5+k*0.75,sd*(1.25-k*0.1)),0.32,H(1.5+k*0.75,sd*(1.25-k*0.1)),0.32,M.TOE,5,1.8);// the upper teeth along the snout
-     for(const sd of[-1,1]){cp(H(-0.95,sd*1.4),1.05,H(-0.4,sd*1.25),0.9,M.EYE,5,2.2);cp(H(-0.65,sd*1.3),0.5,H(-0.65,sd*1.3),0.5,M.PUPIL,5,3);}// the sockets, a cold light in each
-     for(const sd of[-1,1])cp(H(3.2,sd*0.35),0.3,H(3.2,sd*0.35),0.3,M.EYE,5,2.2);},// nostrils
+     for(const sd of[-1,1])cs(HK(-1.4,sd*1.5),0.6,HK(3.0+jw*0.9,sd*(0.8+jw*1.0)),0.5,M.LIMB,4);// the jaw, swinging open from underneath
+     if(jw>0.15)for(const sd of[-1,1])for(let k=0;k<3;k++)cs(HK(1.4+k*0.6+jw*0.7,sd*(0.75+jw*0.85)),0.3,HK(1.4+k*0.6+jw*0.7,sd*(0.75+jw*0.85)),0.3,M.TOE,4,1.5);
+     cs(HK(-2.5,0),2.8,HK(-0.6,0),2.7,M.BODY,5,0.6);cs(HK(0.0,0),1.85,HK(4.0,0),1.0,M.BODY,5,0.6);// cranium and a long snout
+     for(const sd of[-1,1])cs(HK(-1.6,sd*2.5),0.6,HK(0.3,sd*1.85),0.5,M.BODY,5,0.9);// cheekbones flaring round the sockets
+     for(const sd of[-1,1]){let a=ha+sd*1.9,[x,y]=HK(-2.8,sd*1.6);for(let k=0;k<5;k++){a+=sd*0.38;const nx=x+Math.cos(a)*1.45*K,ny=y+Math.sin(a)*1.45*K-0.45*K;fb.cap(x,y,(0.95-k*0.17)*K,nx,ny,(0.8-k*0.17)*K,M.CLAW,5,0,0,1.1);x=nx;y=ny;}}// horns: out from the back of the skull, sweeping back
+     for(const sd of[-1,1])for(let k=0;k<3;k++)cs(HK(1.5+k*0.75,sd*(1.25-k*0.1)),0.32,HK(1.5+k*0.75,sd*(1.25-k*0.1)),0.32,M.TOE,5,1.8);// the upper teeth along the snout
+     for(const sd of[-1,1]){cs(HK(-0.95,sd*1.4),1.05,HK(-0.4,sd*1.25),0.9,M.EYE,5,2.2);cs(HK(-0.65,sd*1.3),0.5,HK(-0.65,sd*1.3),0.5,M.PUPIL,5,3);}// the sockets, a cold light in each
+     for(const sd of[-1,1])cs(HK(3.2,sd*0.35),0.3,HK(3.2,sd*0.35),0.3,M.EYE,5,2.2);},// nostrils
    upd(dt){const st=this.state;this.jawT=(this.jawT??rand(3,6))-dt;let want=0;
      if(st==='chew'||st==='eat')want=0.5+0.5*Math.sin(this.t*14);
      else if(this.jawT<0.25&&this.jawT>0)want=1;else if(this.jawT<=0){this.jawT=rand(4,8);if(!this.preview)SFX.play('jawClack');}
      this.jaw=(this.jaw||0)+(want-(this.jaw||0))*Math.min(1,dt*(want>0.5?14:24));
      this.wsT=(this.wsT||0)-dt;if(this.wsT<0){this.wsT=rand(0.12,0.25);const h=this.pts[0],c=Math.cos(this.headAng),sn=Math.sin(this.headAng),sd=Math.random()<0.5?-1:1;// ghost-light wisps curling up out of the sockets
-       MFX.add(this,{k:'wisp',x:h.x-c*0.65-sn*sd*1.3,y:h.y-sn*0.65+c*sd*1.3-this.h-1,vx:rand(-1,1),vy:-rand(5,9),ph:rand(TAU),life:rand(0.6,1.0)});}
+       MFX.add(this,{k:'wisp',x:h.x-c*0.88-sn*sd*1.75,y:h.y-sn*0.88+c*sd*1.75-this.h-1,vx:rand(-1,1),vy:-rand(5,9),ph:rand(TAU),life:rand(0.6,1.0)});}
      MFX.step(this,dt);},
    extras(fb){MFX.draw(fb,this);},
    glow(fb,night){const h=this.pts[0],c=Math.cos(this.headAng),sn=Math.sin(this.headAng),k=0.3+night*0.9;
-     for(const sd of[-1,1])MFX.pool(fb,h.x-c*0.65-sn*sd*1.3,h.y-sn*0.65+c*sd*1.3-this.h,2+night*2.5,[90,255,210],0.45*k);
+     for(const sd of[-1,1])MFX.pool(fb,h.x-c*0.88-sn*sd*1.75,h.y-sn*0.88+c*sd*1.75-this.h,2+night*2.5,[90,255,210],0.45*k);
      MFX.pool(fb,h.x,h.y-this.h+2,8+night*6,[60,200,170],0.18*k,0.6);
-     if(night>0.3)for(let s=4.0;s<this.len-2.6;s+=2.35){const p=this.pointAt(s);MFX.pool(fb,p.x,p.y-this.h,3,[50,200,170],0.16*(night-0.3)*(0.7+0.3*Math.sin(this.t*2+s)));}// ghost-light along the spine at night
+     if(night>0.3)for(let s=5.6;s<this.len-3.2;s+=2.85){const p=this.pointAt(s);MFX.pool(fb,p.x,p.y-this.h,3,[50,200,170],0.16*(night-0.3)*(0.7+0.3*Math.sin(this.t*2+s)));}// ghost-light along the spine at night
      for(const p of this.fxp||[])if(p.k==='wisp'){const a=1-p.t/p.life;padd(fb,p.x,p.y,40*a*k,110*a*k,90*a*k);}}}],
  bee:[
   {id:'redtail',name:'Red-tailed',price:40,dot:['#141210','#e0501e'],pal:{bee:{white:ramp('#6a1a06','#b0340e','#e0501e','#ff9060'),yellow:ramp('#1c1814','#312a22','#4a4034','#665a48')}}},
@@ -6077,6 +6078,9 @@ class Millipede extends Walker{
   constructor(world,x,y){super(world,'millipede',x,y);this.legPh=0;this.curl=0;this.curlT=0;}
   get fx(){return this.sw&&this.sw.fx;}
   get selfLit(){return!!(this.sw&&this.sw.selfLit);}
+  // a skin may stretch the body (seg: further between its points) and move the mouth out to the tip of a longer head
+  syncSeg(){const want=this.sw&&this.sw.seg||SPECIES.millipede.seg;if(this.seg!==want){this.seg=want;this.len=(this.n-1)*want;this.follow();if(this.curl>0.01)this.applyCurl();}}
+  mouthScreen(){const h=this.pts[0],o=this.sw&&this.sw.mouth||0.6;return{x:h.x+Math.cos(this.headAng)*o,y:h.y+Math.sin(this.headAng)*o-this.h};}
   // a skin may repaint the body (paint), draw its own body (draw), restyle the legs and antennae (legC, antC), add effects (upd, extras, glow, onStartle) and sounds
   color(m,q,s,l,x,y){const V=this.sw;if(V&&V.paint){const r=V.paint(m,q,s,l,x,y,this);if(r!==undefined)return r;}const P=PAL.milli,al=Math.abs(l),seg=this.seg;
     switch(m){
@@ -6085,7 +6089,7 @@ class Millipede extends Walker{
       case M.EYE:return P.body[0];case M.PUPIL:return INK;case M.LID:return P.body[q];
     }return INK;}
   startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.curlT=rand(3,4.5);this.state='curled';this.timer=this.curlT;const V=this.sw;if(!this.preview)SFX.play(V&&V.curlSnd||'clatter');if(V&&V.onStartle)V.onStartle.call(this);}
-  update(dt){
+  update(dt){this.syncSeg();
     if(this.state==='curled'){this.t+=dt;this.curlT-=dt;this.speed=0;if(this.curlT<=0){this.state='idle';this.timer=1;}}
     else super.update(dt);
     const want=(this.state==='curled'||this.state==='grabbed')?1:0;this.curl+=(want-this.curl)*Math.min(1,dt*(want?4:1.2));
@@ -6097,11 +6101,11 @@ class Millipede extends Walker{
       for(const p of P){p.x+=dx;p.y+=dy;p.px=p.x;p.py=p.y;}this.headAng=this.curlA??this.headAng;this.ang=this.headAng;}}
   applyCurl(){// blend every segment toward a tight spiral with the head in the middle
     if(this.state==='grabbed'){if(this.curlA==null)this.curlA=this.headAng;}else this.curlA=null;
-    const P=this.pts,hd=P[0],a0=(this.curlA??this.headAng)+Math.PI,A=1.2,B=4.3/TAU;
+    const P=this.pts,hd=P[0],a0=(this.curlA??this.headAng)+Math.PI,V=this.sw,A=V&&V.coilA||1.2,B=(V&&V.coilB||4.3)/TAU;// a skin may wind a looser coil
     for(let i=1;i<this.n;i++){const s=i*this.seg,th=(-A+Math.sqrt(A*A+2*B*s))/B,r=A+B*th,tx=hd.x+Math.cos(a0+th)*r,ty=hd.y+Math.sin(a0+th)*r;
       P[i].x=lerp(P[i].x,tx,this.curl);P[i].y=lerp(P[i].y,ty,this.curl);}}
   statusText(){if(this.state==='curled')return 'curled up into a tight spiral';return super.statusText();}
-  draw(fb){const V=this.sw;if(V&&V.draw)return V.draw.call(this,fb);super.draw(fb);if(V&&V.post)V.post.call(this,fb);}
+  draw(fb){this.syncSeg();const V=this.sw;if(V&&V.draw)return V.draw.call(this,fb);super.draw(fb);if(V&&V.post)V.post.call(this,fb);}
   glow(fb,night){const V=this.sw;if(V&&V.glow)V.glow.call(this,fb,night);}
   drawExtras(fb){// legs + antennae as pixels outside the body
     const oy=-this.h,W=fb.w,mat=fb.mat,P=PAL.milli,moving=this.speed>0.8,uc=1-this.curl,V=this.sw,LC=V&&V.legC,AC=V&&V.antC;
