@@ -4467,59 +4467,80 @@ const SWATCHES={
    // Spooked: a broadside from its gunports, and it dives below and shuts the hatch
    Wd:ramp('#2e1a0c','#4a2a14','#6e4220','#94602e'),Dk:ramp('#5a3a1e','#7e5430','#a87446','#cc9a64'),Gd:ramp('#6a4a0a','#b08414','#ecc440','#fff2a8'),Rd:ramp('#5a0a10','#8a141c','#c02428','#e85a50'),
    Cv:ramp('#a8987a','#d4c6a4','#f2e8cc','#fffbee'),Ir:ramp('#121218','#1e1e26','#2e2e38','#4a4a56'),Fl:ramp('#121218','#1c1c26','#2a2a36','#3e3e4a'),
-   shell(fb,W,sc){const sn0=Math.sin(this.ang);if(Math.abs(sn0)>0.7)return this.sw.shellEnd.call(this,fb,W,sc,sn0<0?'stern':'bow');// heading up or down the screen: seen from astern or bow-on
-     const t=this.t,tk=this.tuck,fill=this.sailF||0,f=Math.cos(this.ang)>=0?1:-1,k=sc*0.8,[ox,oy0]=W(-0.6,0),oy=oy0+1.6*sc,
-       rr=(Math.sin(t*5.5)*0.09*tk+Math.sin(t*1.3)*0.02),cr=Math.cos(rr),sr=Math.sin(rr),S=(X,Y)=>{const a=X*f,b=Y-4;return[ox+(a*cr-b*sr)*k,oy+(a*sr+b*cr+4)*k];};// ship space: X toward the bow, Y down; rocking about the keel
-     this.ship={ox,oy,f,k,rr};const poly=(pts,m,cl,bias=0,bev=1.2)=>{const Q=pts.map(([X,Y])=>S(X,Y)),[a0,a1]=S(-16,0),[b0,b1]=S(5,0);fb.poly(Q,m,cl,a0,a1,b0,b1,bias,bev);},
-       cap=(X0,Y0,r0,X1,Y1,r1,m,cl,b=0.5)=>{const[a0,a1]=S(X0,Y0),[b0,b1]=S(X1,Y1);fb.cap(a0,a1,r0*k,b0,b1,r1*k,m,cl,0,0,b);};
-     poly([[3.5,-1.0],[4.6,0.6],[3.6,3.0],[1.2,5.0],[-4,6.0],[-10,5.8],[-14.2,4.4],[-15.6,1.2],[-16.2,-4.4],[-10.4,-4.4],[-10.4,-0.2],[-2,0.2]],M.SHELLA,3,0.4,1.4);// the hull and stern castle
-     cap(3.4,-1.2,0.45,10,-4.6,0.28,M.LOG,3);// the bowsprit
-     const bil=(0.5+fill*1.6),sail=(X,y0,y1,w,cl)=>{const b=bil*(y1-y0)/6;poly([[X-w,y0],[X+w,y0],[X+w+b*0.6,(y0+y1)/2],[X+w+b*0.3,y1],[X+b*0.5,y1+0.6+b*0.15],[X-w+b*0.3,y1],[X-w+b*0.6,(y0+y1)/2]],M.F_PETAL,cl,0.4,1.6);cap(X-w-0.5,y0,0.28,X+w+0.5,y0,0.28,M.LOG,cl+1,0.8);};// a billowing square sail on its yard
-     const masts=[[0.6,-18,[[-15.5,-11,2.6],[-10,-5.5,3.4]]],[-5.0,-22,[[-19,-14,3.2],[-12.5,-6,4.2]]],[-11.6,-17,[[-15,-12,2.0],[-10.8,-7,2.8]]]];
-     for(const[X,top,sl]of masts){cap(X,X===-11.6?-4.4:0,0.42,X,top,0.3,M.LOG,4);for(const[y0,y1,w]of sl)sail(X,y0,y1,w,5);}// three masts, each with a course sail and a topsail
-     poly([[0.9,-16],[9.6,-4.8],[3.0,-4.2]],M.F_PETAL,5,0.3,1.2);// the jib out to the bowsprit
-     cap(-6.6,-19.8,0.4,-3.4,-19.8,0.4,M.LOG,6,0.9);// the crow's nest
-     {const ph=t*6,P=[];for(let i=0;i<=4;i++){const X=-5-i*1.2,w=Math.sin(ph+i*0.9)*0.5*(i/4);P.push([X,-24.6+w]);}const B=P.slice().reverse().map(([X,Y])=>[X,Y+2.8]);poly(P.concat(B),M.F_LEAF,7,0.3,0.8);this.flagC=S(-7.2,-23.2);}// the jolly roger at the main top
-     for(const[X,top]of[[0.6,-18],[-11.6,-17]]){let px=X,py=top;for(let i=0;i<3;i++){const nx=px-1.1,ny=py+Math.sin(t*7+i+X)*0.35;cap(px,py,0.32-i*0.07,nx,ny,0.26-i*0.07,M.F_SEED,7,0.6);px=nx;py=ny;}}// red pennants
-     {const[l0,l1]=S(-16.6,-5.4);this.lant={x:l0,y:l1};cap(-16.6,-5.4,0.7,-16.6,-5.4,0.7,M.STAR,6,1);}// the stern lantern
-     const rg=this.rig=[];const L=(X0,Y0,X1,Y1)=>{const[a0,a1]=S(X0,Y0),[b0,b1]=S(X1,Y1);rg.push([a0,a1,b0,b1]);};
-     L(0.6,-18,10,-4.6);L(-11.6,-17,-16.4,-4.4);// the forestay out to the bowsprit and the backstay to the stern
-     {const[h0,h1]=S(1.6,-1.6);this.mo=tk>=0.5?{x:h0,y:h1,r:1.4*k}:null;}// the bow hatch it dives into
+   // a real 3D ship: a hull of stacked cross-sections, masts, braced sails, flag and bowsprit all placed in ship space
+   // (X toward the bow, Z to starboard, H up) and projected through the crab's heading every frame, so it turns smoothly to any angle
+   hx:{D:4.2,Xs:-15,Xb:6.5,Xm:-4.5,Bm:3.7,CF:-10.2,FC:1.6,CT:2.8,FT:0.9,R:0.7,Xc:2.4},
+   hB(X){const H=this.hx;if(X>=H.Xm){const u=Math.min(1,(X-H.Xm)/(H.Xb-H.Xm));return H.Bm*Math.pow(1-u*u,0.6);}const u=Math.min(1,(H.Xm-X)/(H.Xm-H.Xs));return H.Bm*(1-0.26*u*u);},// half-beam along the deck: a pointed bow, a broad stern
+   hxs(h){const H=this.hx;return h<0?H.Xs+0.9*(-h/H.D):H.Xs;},hxb(h){const H=this.hx;return h<0?H.Xb-2.6*Math.pow(-h/H.D,1.3):H.Xb+0.5*Math.min(1,h/1.6);},// the stem rakes back toward the keel
+   hw(X,h){const H=this.hx,a=this.hxs(h),b=this.hxb(h);if(X<=a||X>=b)return 0;const Xd=H.Xs+(X-a)/(b-a)*(H.Xb-H.Xs);let f;
+     if(h>-0.8)f=1-0.04*Math.max(0,h);else{const u=Math.min(1,(h+0.8)/(0.8-H.D));f=0.15+0.85*Math.sqrt(1-u*u);}return this.hB(Xd)*f;},// round bilges down to a keel
+   hbase(X){const H=this.hx;return X<H.CF?H.CT:X>H.FC?H.FT:0;},// the stern castle, the main deck, the forecastle
+   htop(X,Z){const H=this.hx,b=this.hbase(X),w=this.hw(X,Math.min(b,0.5));return b+(Math.abs(Z)>w-0.55||X<H.Xs+0.55||(X<H.CF&&X>H.CF-0.55)||(X>H.FC&&X<H.FC+0.5)?H.R:0);},// a bulwark rail round every deck
+   hin(X,Z,h){return h<=this.htop(X,Z)&&Math.abs(Z)<this.hw(X,h);},
+   shell(fb,W,sc){const SW=this.sw,HX=SW.hx,t=this.t,tk=this.tuck,fill=this.sailF||0,k=sc*1.12,SQ=0.6,HV=0.9,
+       a=this.ang+Math.sin(t*1.7)*0.06*tk,c=Math.cos(a),s=Math.sin(a),[cx,cy]=W(0.6,0),heave=(Math.sin(t*5.5)*0.7*tk+Math.sin(t*1.3)*0.25),
+       ox=cx-(HX.Xc*c)*k,oy=cy-(HX.Xc*s)*k*SQ+HX.FT*k*HV+heave,P=(X,Z,H)=>[ox+(X*c-Z*s)*k,oy+(X*s+Z*c)*k*SQ-H*k*HV];// the captain stands on the forecastle
+     this.ship={ox,oy,k,c,s,SQ,HV,P};this.mo=null;
+     const pc=(X0,Z0,H0,r0,X1,Z1,H1,r1,m,cl,b=0.5)=>{const[a0,a1]=P(X0,Z0,H0),[b0,b1]=P(X1,Z1,H1);fb.cap(a0,a1,r0*k,b0,b1,r1*k,m,cl,0,0,b);},
+       pp=(pts,m,cl,bias=0.3,bev=1.2)=>{const Q=pts.map(q=>P(...q)),A=Q[0],B=Q[Math.floor(Q.length/2)];fb.poly(Q,m,cl,A[0],A[1],B[0],B[1],bias,bev);};
+     // the rudder, under the hull unless the stern is toward us
+     const rud=()=>pc(HX.Xs-0.15,0,0.2,0.55,SW.hxs(-HX.D)-0.5,0,-HX.D+0.4,0.45,M.LOG,1,s<0?3.6:0);if(s>=0)rud();
+     // the hull: horizontal slices from the keel up, each a little higher on screen, so its sides build up like a solid
+     const hs=[];for(let h=-HX.D+0.1;h<0.7;h+=0.45)hs.push(h);hs.push(0.7,1.15,1.6);for(let h=2.05;h<3.5;h+=0.45)hs.push(h);hs.push(3.5);
+     hs.forEach((h,li)=>{const R=h<=0.7?[[SW.hxs(h),SW.hxb(h)]]:h<=1.6?[[SW.hxs(h),HX.CF],[HX.FC,SW.hxb(h)]]:[[SW.hxs(h),HX.CF]];
+       for(const[X0,X1]of R){const N=14,A=[],B=[];for(let i=0;i<=N;i++){const X=X0+(X1-X0)*i/N,w=Math.max(0.04,SW.hw(clamp(X,X0+1e-3,X1-1e-3),Math.min(h,0.69)));A.push(P(X,w,h));B.push(P(X,-w,h));}
+         const Q=A.concat(B.reverse());fb.poly(Q,M.SHELLA,1,Q[0][0],Q[0][1],Q[N][0],Q[N][1],li*0.15,0);}});
+     if(s<0)rud();
+     const bil=0.5+fill*1.7,be=(()=>{const w=v=>Math.atan2(Math.sin(v),Math.cos(v)),b0=this.brace??0,A=w(a+Math.PI/2),B=w(a-Math.PI/2),cA=clamp(A,-0.85,0.85),cB=clamp(B,-0.85,0.85),co=v=>Math.abs(Math.cos(a-v))+0.08*Math.abs(v-b0),tg=co(cA)<co(cB)?cA:cB;return this.brace=b0+(tg-b0)*0.12;})(),// the yards are braced round as it turns, so the sails stay broad to us
+       fnX=Math.cos(be),fnZ=-Math.sin(be),ydX=Math.sin(be),ydZ=Math.cos(be);// square sails braced round a little, bellying forward
+     {const gx=fnX*c-fnZ*s,gy=fnX*s+fnZ*c,d=-(0.72*gx+0.42*gy);this.sailSh=d>0.3?1:d<-0.3?-1:0;}
+     const sail=(X,H0,H1,w,cl)=>{const pt=(u,H,b)=>[X+0.4+u*w*ydX+fnX*b,u*w*ydZ+fnZ*b,H],Q=[];
+       for(let i=0;i<=4;i++){const u=-1+i/2;Q.push(pt(u,H1,bil*0.25*(1-u*u)));}Q.push(pt(1.04,(H0+H1)/2,bil*0.5));
+       for(let i=4;i>=0;i--){const u=-1+i/2;Q.push(pt(u*0.96,H0-bil*0.15*(1-u*u),bil*(0.35+0.75*(1-u*u))));}Q.push(pt(-1.04,(H0+H1)/2,bil*0.5));
+       pp(Q,M.F_PETAL,cl,0.4,1.6);const[y0,y1,y2]=pt(-1.12,H1,0),[z0,z1,z2]=pt(1.12,H1,0);pc(y0,y1,y2,0.3,z0,z1,z2,0.3,M.LOG,cl,1.2);};
+     const Xf=-0.4,Xn=-5.4,Xz=-12.6,G=[
+       {X:HX.Xb+2.5,f:(cl,cf)=>{pc(HX.Xb-1.2,0,1.2,0.5,HX.Xb+4.8,0,3.8,0.3,M.LOG,cl);pp([[Xf+0.4,0,14.2],[HX.Xb+4.3,0,3.9],[HX.Xb-0.1,0,2.0],[(Xf+HX.Xb)/2+0.6,bil*0.7,8.2]],M.F_PETAL,cf,0.3,1.2);}},// the bowsprit and the jib
+       {X:Xf,b:0,top:16,sl:[[4,8.8,4.4],[9.8,13.8,3.3]],pen:1},
+       {X:Xn,b:0,top:19.5,sl:[[4.6,10.2,5.2],[11.6,16.4,3.9]],nest:1,flag:1},
+       {X:Xz,b:HX.CT,top:14.6,sl:[[5.6,9.4,3.3],[10.4,13.2,2.4]],pen:1,lant:1}];
+     G.sort((p,q)=>p.X*s-q.X*s);// far to near
+     G.forEach((g,r)=>{const cl=2+2*r,front=s>0.15,mc=front?cl:cl+1,sc2=front?cl+1:cl;if(g.f)return g.f(cl,cl+1);
+       pc(g.X,0,g.b,0.45,g.X,0,g.top,0.3,M.LOG,mc);for(const[a0,a1,w]of g.sl)sail(g.X,a0,a1,w,sc2);
+       if(g.nest)pc(g.X,0,10.5,1.0,g.X,0,11.2,1.0,M.LOG,mc,1.2);// the crow's nest
+       if(g.flag){const ph=t*6,T=[],B=[];for(let i=0;i<=4;i++){const X=g.X-i*1.15,z=Math.sin(ph+i*0.9)*0.5*(i/4);T.push([X,z,g.top+0.1]);B.push([X,z,g.top-2.5]);}pp(T.concat(B.reverse()),M.F_LEAF,mc,0.3,0.8);this.flagI={X:g.X,H:g.top+0.1};}// the jolly roger
+       if(g.pen){let pv=[g.X,0,g.top];for(let i=1;i<=3;i++){const nv=[g.X-i*1.1,Math.sin(t*7+i+g.X)*0.45,g.top-i*0.12];pc(...pv,0.34-i*0.06,...nv,0.28-i*0.06,M.F_SEED,mc,0.6);pv=nv;}}// a red pennant
+       if(g.lant){pc(HX.Xs-0.3,0,3.5,0.22,HX.Xs-0.3,0,4.6,0.22,M.LOG,mc);pc(HX.Xs-0.3,0,5.1,0.75,HX.Xs-0.3,0,5.1,0.75,M.STAR,mc,1);const[l0,l1]=P(HX.Xs-0.3,0,5.1);this.lant={x:l0,y:l1};}});// the stern lantern
+     const rg=this.rig=[],L=(A,B)=>{const[a0,a1]=P(...A),[b0,b1]=P(...B);rg.push([a0,a1,b0,b1]);};
+     L([Xf,0,16],[HX.Xb+4.6,0,3.7]);L([Xn,0,19.5],[Xf,0,12.5]);L([Xz,0,14.6],[HX.Xs+0.3,0,3.5]);// the stays
      if(tk<0.35){const el=1-tk/0.35,bx=this.bx||0;const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,13,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,13,0,0,1.2);}
        const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,14,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,14,0,0,1.5);}},// the captain's bandana and eyepatch
-   // seen from astern (heading away up the screen) or bow-on (heading down toward us): the same ship, its sails broad behind it
-   shellEnd(fb,W,sc,view){const t=this.t,tk=this.tuck,fill=this.sailF||0,k=sc*0.8,st=view==='stern',[cx,cy0]=W(-0.6,0),ox=cx,oy=cy0+(st?7.0:6.4)*sc,
-       rr=(Math.sin(t*5.5)*0.09*tk+Math.sin(t*1.3)*0.02),cr=Math.cos(rr),sr=Math.sin(rr),S=(X,Y)=>{const b=Y-4;return[ox+(X*cr-b*sr)*k,oy+(X*sr+b*cr+4)*k];};
-     this.ship={ox,oy,f:1,k,rr,view};const poly=(pts,m,cl,bias=0,bev=1.2)=>{const Q=pts.map(([X,Y])=>S(X,Y)),[a0,a1]=S(0,-26),[b0,b1]=S(0,7);fb.poly(Q,m,cl,a0,a1,b0,b1,bias,bev);},
-       cap=(X0,Y0,r0,X1,Y1,r1,m,cl,b=0.5)=>{const[a0,a1]=S(X0,Y0),[b0,b1]=S(X1,Y1);fb.cap(a0,a1,r0*k,b0,b1,r1*k,m,cl,0,0,b);};
-     const bil=0.4+fill*1.4,sail=(y0,y1,w)=>{poly([[-w,y0],[w,y0],[w+0.4,(y0+y1)/2],[w,y1],[0,y1+bil*0.5],[-w,y1],[-w-0.4,(y0+y1)/2]],M.F_PETAL,2,0.4,1.8);cap(-w-0.5,y0,0.28,w+0.5,y0,0.28,M.LOG,2,0.9);};
-     cap(0,0,0.45,0,-20.5,0.3,M.LOG,2);sail(-7.8,-12.8,6.0);sail(-13.6,-17.2,4.6);sail(-17.9,-19.9,3.1);// the masts in line behind it, their sails broad to us
-     {const ph=t*6,P=[];for(let i=0;i<=4;i++){const X=i*1.1,w=Math.sin(ph+i*0.9)*0.5*(i/4);P.push([X,-23.0+w]);}const B=P.slice().reverse().map(([X,Y])=>[X,Y+2.6]);poly(P.concat(B),M.F_LEAF,3,0.3,0.8);this.flagC=S(2.2,-21.7);}// the jolly roger
-     if(st){poly([[-6.4,0],[6.4,0],[6.0,3.6],[3.4,6.0],[-3.4,6.0],[-6.0,3.6]],M.SHELLA,4,0.4,1.4);// the stern: a broad, rounded hull
-       poly([[-5.6,-6.0],[5.6,-6.0],[6.2,0.2],[-6.2,0.2]],M.LITTER,5,0.4,1.0);cap(0,4.6,0.7,0,7.2,0.5,M.F_MEAL,5);// the stern castle with its windows, and the rudder
-       {const[l0,l1]=S(0,-8.4);this.lant={x:l0,y:l1};cap(0,-6.8,0.25,0,-7.8,0.25,M.LOG,6);cap(0,-8.4,0.75,0,-8.4,0.75,M.STAR,6,1);}this.mo=null;}
-     else{poly([[-6.2,-1.2],[6.2,-1.2],[5.6,2.6],[2.8,5.8],[0,7.0],[-2.8,5.8],[-5.6,2.6]],M.SHELLA,4,0.4,1.4);// the bow: a pointed hull coming at us
-       cap(0,4.8,0.45,0,9.2,0.75,M.LOG,5,0.9);poly([[0,-15],[0.35,-1.2],[-0.35,-1.2]],M.F_PETAL,3,0.3,0.6);// the bowsprit poking toward us, the jib behind it
-       this.lant=null;const[h0,h1]=S(0,-0.8);this.mo=tk>=0.5?{x:h0,y:h1,r:1.4*k}:null;}
-     this.rig=[];
-     if(tk<0.35){const el=1-tk/0.35,bx=this.bx||0;const[h0,h1]=W(bx+3.4,0),[k0,k1]=W(bx+2.4,0);fb.cap(k0,k1,1.25*sc,h0,h1,1.35*sc,M.F_EGG,13,0,0,1.6);for(const sd of[-1,1]){const[q0,q1]=W(bx+1.6,sd*0.6),[q2,q3]=W(bx+0.6,sd*1.3);fb.cap(q0,q1,0.45*sc,q2,q3,0.35*sc,M.F_EGG,13,0,0,1.2);}
-       const[e0,e1]=W(bx+3.2+1.7*el,-(0.8+0.8*el)),[s0,s1]=W(bx+3.3,0.9);fb.cap(e0,e1,1.05*sc,e0,e1,1.05*sc,M.LID,14,0,0,2);fb.cap(e0,e1,0.22*sc,s0,s1,0.22*sc,M.LID,14,0,0,1.5);}},
    paint(m,q,s,l,x,y,f){const T=f.ship;
-     if(m===M.SHELLA&&T&&T.view){const a=(x+.5-T.ox)/T.k,b=(y+.5-T.oy)/T.k+4,X=a*Math.cos(T.rr)+b*Math.sin(T.rr),Y=-a*Math.sin(T.rr)+b*Math.cos(T.rr)-4;// an end-on hull
-       if(Y<0.7)return this.Gd[Math.min(3,q+1)];if(Y>2.4&&Y<3.3)return Y<2.6?this.Gd[1]:this.Rd[q];if(T.view==='bow'&&Y>0.9&&Y<2.0&&Math.abs(Math.abs(X)-2.4)<0.55)return this.Ir[0];// rail, wale, the two chase ports
-       return((Y+30)%0.95)<0.22?this.Wd[0]:(Y>4.4?this.Wd[Math.max(0,q-1)]:this.Wd[q]);}
-     if(m===M.LITTER&&T&&T.view==='stern'){const a=(x+.5-T.ox)/T.k,Y=(y+.5-T.oy)/T.k;// the stern castle: a gallery of lit windows in gold frames
-       if(Y<-5.3)return this.Gd[q];if(Y>-4.8&&Y<-0.6){const wx=((a+30)%2.6),wy=((Y+30)%2.2);if(wx>0.45&&wx<2.15&&wy>0.35&&wy<1.75&&Math.abs(a)<5.0)return wy<0.6||wx<0.7||wx>1.9?this.Gd[1]:this.Gd[3];}
-       return((Y+30)%0.95)<0.22?this.Wd[0]:this.Wd[q];}
-     if(m===M.SHELLA&&T){const a=(x+.5-T.ox)/T.k,b=(y+.5-T.oy)/T.k+4,X=(a*Math.cos(T.rr)+b*Math.sin(T.rr))*T.f,Y=(-a*Math.sin(T.rr)+b*Math.cos(T.rr))-4;// back into ship space
-       const deck=X>-10.4?lerp(-0.2,-1.0,clamp((X+2)/5.5,0,1))*(X>-2?1:0)+(X<=-2?lerp(-0.2,0.2,(X+10.4)/8.4):0):-4.4;
-       if(Y<deck+0.75)return this.Gd[Math.min(3,q+1)];// the gold-capped rail
-       if(X<-10.4){if(Y>-3.2&&Y<-1.8&&((X+16)%1.5)<0.95&&X>-15.4)return this.Gd[3];if(Math.abs(Y+0.9)<0.3)return this.Gd[1];}// lit stern windows and a trim line on the castle
-       if(Y>1.2&&Y<2.5&&X>-9.5&&X<2.4){const pp=((X+20)%2.6);if(pp<1.3)return pp<0.25||pp>1.05||Y<1.45||Y>2.25?this.Gd[1]:this.Ir[0];}// a row of gunports, brass-rimmed
-       if(Y>2.9&&Y<3.8)return Y<3.1?this.Gd[1]:this.Rd[q];// a red wale with a gold edge
-       return((Y+30)%0.95)<0.22?this.Wd[0]:(Y>4.6?this.Wd[Math.max(0,q-1)]:this.Wd[q]);}// planked sides, darker toward the keel
-     if(m===M.F_PETAL)return this.Cv[Math.max(1,q)];// cream canvas, shaded by its billow
-     if(m===M.F_LEAF){const C=f.flagC;if(C){const dx=(x+.5-C[0])/T.k*T.f,dy=(y+.5-C[1])/T.k;if((dx*dx/1.0+((dy+0.2)**2)/0.8<0.55&&!(Math.hypot(Math.abs(dx)-0.35,dy+0.25)<0.22))||(Math.abs(dy-0.6-dx*0.5)<0.18||Math.abs(dy-0.6+dx*0.5)<0.18)&&Math.abs(dx)<1)return hex('#f2f2ee');}return this.Fl[q];}// the jolly roger's skull and crossbones
+     if(m===M.SHELLA&&T){const HX=this.hx,gx=(x+.5-T.ox)/T.k,g0=(y+.5-T.oy)/T.k,di=BAYER[(y&3)*4+(x&3)]-0.5;// cast a ray down through the slices to the surface this pixel sees
+       let X=0,Z=0,h=3.6,hit=false;for(;h>=-HX.D;h-=0.14){const gy=(g0+h*T.HV)/T.SQ;X=gx*T.c+gy*T.s;Z=-gx*T.s+gy*T.c;if(this.hin(X,Z,h)){hit=true;break;}}
+       if(!hit)return this.Wd[1];
+       const lit=(nX,nZ,o=0)=>{const ex=nX*T.c-nZ*T.s,ey=nX*T.s+nZ*T.c;return clamp(Math.floor(1.7+o-1.9*(0.72*ex+0.42*ey)+di),0,3);},tp=this.htop(X,Z),bs=this.hbase(X),sg=Z>=0?1:-1,aZ=Math.abs(Z);
+       if(h>=tp-0.15){if(tp>bs+0.1)return this.Gd[clamp(Math.floor(2.4+di),1,3)];// the gold-capped rail
+         if(X>HX.Xc-1.3&&X<HX.Xc+0.9&&aZ<1.0){const e=X<HX.Xc-1.05||X>HX.Xc+0.65||aZ>0.75;return e?this.Gd[1]:(((Math.floor((X+20)/0.55))&1)?this.Wd[2]:this.Wd[3]);}// the captain's hatch
+         if(X>-8.2&&X<-5.9&&aZ<1.1){if(aZ>0.85||X<-7.95||X>-6.15)return this.Wd[1];return((Math.floor((X+20)/0.5)+Math.floor((Z+20)/0.5))&1)?this.Wd[0]:this.Dk[2];}// a grating amidships
+         const pl=(Z+20)%0.9;if(pl<0.16)return this.Dk[0];return this.Dk[clamp(Math.floor(2.3+di+((Math.floor((Z+20)/0.9)*7%3)-1)*0.35),1,3)];}// deck planks run fore and aft
+       const w=this.hw(X,h),dz=w-aZ,dS=X-this.hxs(h),dCF=X<HX.CF&&h>HX.R+0.05?HX.CF-X:9,dFC=X>HX.FC&&h>HX.R+0.05&&h<=HX.FT+HX.R?X-HX.FC:9;
+       if(dS<0.4&&dS<dz){const qq=lit(-1,0);// the transom: a gallery of lit stern windows in gold frames
+         if(h>1.15&&h<2.45&&aZ<w-0.7){const u=(Z+40)%1.45;if(u<0.95)return u<0.18||u>0.77||h<1.33||h>2.27?this.Gd[1]:this.Gd[3];}
+         if((h>0.65&&h<0.9)||(h>2.75&&h<3.0))return this.Gd[clamp(qq,1,3)];if(h>-0.55&&h<0.15&&aZ<1.9)return this.Gd[clamp(qq,1,2)];
+         return((h+20)%0.7)<0.13?this.Wd[0]:this.Wd[qq];}
+       if(dCF<0.45&&dCF<dz){const qq=lit(1,0);if(aZ<0.6&&h<2.3)return aZ>0.42||h>2.1?this.Gd[1]:this.Wd[0];// the castle's front wall and its door
+         if(h>1.35&&h<2.3&&aZ>1.1&&aZ<2.2)return aZ<1.25||aZ>2.05||h<1.5||h>2.15?this.Gd[1]:this.Gd[3];return((h+20)%0.7)<0.13?this.Wd[0]:this.Wd[qq];}
+       if(dFC<0.45&&dFC<dz)return((h+20)%0.7)<0.13?this.Wd[0]:this.Wd[lit(-1,0)];
+       if(h>bs-0.05&&dz>0.25)return this.Wd[clamp(lit(0,-sg)-1,0,3)];// the inside of the far bulwark
+       const dw=(this.hw(X+0.25,h)-this.hw(X-0.25,h))/0.5,nl=Math.hypot(dw,1),qq=lit(-dw/nl,sg/nl);// the hull side
+       if(X<HX.CF&&h>0.75){if(h>1.3&&h<2.35&&X>HX.Xs+1.1&&X<HX.CF-0.6){const u=(X+40)%1.8;if(u<1.05)return u<0.2||u>0.85||h<1.45||h>2.2?this.Gd[1]:this.Gd[3];}// lit castle windows
+         if(h<0.95)return this.Gd[1];}
+       if(h>-1.6&&h<-0.3){if(X>-9.8&&X<0.9&&h>-1.35&&h<-0.55&&((X+40)%2.2)<1.15)return this.Ir[1];return this.Gd[clamp(qq,1,2)];}// the gold gun band with its row of ports
+       if(h<-2.85)return this.Rd[clamp(qq-1,0,2)];// a red-painted bottom
+       return this.Wd[clamp(h<-1.6?qq-1:qq,0,3)];}// planked sides, darker toward the keel
+     if(m===M.F_PETAL)return this.Cv[clamp(q+(f.sailSh||0),1,3)];// cream canvas, lit or shadowed by which way it faces
+     if(m===M.F_LEAF){const F=f.flagI;if(F&&T&&Math.abs(T.c)>0.3){const X=(x+.5-T.ox)/(T.k*T.c),H=(T.oy+X*T.s*T.k*T.SQ-(y+.5))/(T.k*T.HV),dx=(F.X-X)-2.3,dy=(F.H-H)-1.3;
+       if((dx*dx+((dy+0.2)**2)/0.8<0.55&&!(Math.hypot(Math.abs(dx)-0.35,dy+0.25)<0.22))||(Math.abs(dy-0.6-dx*0.5)<0.18||Math.abs(dy-0.6+dx*0.5)<0.18)&&Math.abs(dx)<1)return hex('#f2f2ee');}return this.Fl[q];}// the jolly roger's skull and crossbones
      if(m===M.SHELLB)return((x+y)&1)?this.Wd[1]:this.Wd[3];if(m===M.F_SEED)return this.Rd[Math.max(1,q)];
      if(m===M.LOG)return this.Wd[Math.min(3,q+1)];if(m===M.F_GEM)return this.Ir[q];if(m===M.STAR)return this.Gd[q];if(m===M.LID)return hex('#141420');
      if(m===M.F_EGG)return((x+y*2)%4===0&&q>0)?hex('#fff4ec'):this.Rd[Math.min(3,q+1)];}}],
@@ -5064,8 +5085,8 @@ class Crab extends Pet{
       if(this.swim>0.5&&mv){this.wkT=(this.wkT||0)-dt;if(this.wkT<=0){this.wkT=0.25;const[x,y]=this.Wg(-14.6,0);this.world.ripples.push({x,y,age:0,s:0.5});}}}
     const B=this.boom||[];for(const p of B){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2;p.vy=p.vy*(1-dt*2)-dt*3;p.r+=dt*2;}this.boom=B.filter(p=>p.t<p.life);}
   broadside(){this.bs={t:0,n:0,side:Math.random()<0.5?-1:1};}
-  fireGun(sd,i){const T=this.ship;if(!T)return;const side=T.view?(i%2?1:-1):0,X=T.view?side*5.2:1.0-i*3.4,x=T.ox+X*T.f*T.k,y=T.oy+(T.view?1.6+i*0.6:1.9)*T.k,B=this.boom||(this.boom=[]);// smoke billows out of a gunport toward us (out of the sides, end-on)
-    B.push({x,y,vx:0,vy:0,r:3.5,t:0,life:0.2,flash:1});for(let j=0;j<8;j++)B.push({x,y,vx:side?side*rand(14,30):rand(-10,10)+T.f*rand(-4,8),vy:side?rand(-4,10):rand(10,26),r:rand(2,3.2),t:0,life:rand(1.3,2.0)});if(!this.preview)SFX.play('cannonBoom');}
+  fireGun(sd,i){const T=this.ship;if(!T)return;const side=T.c>=0?1:-1,Xg=-0.42-i*2.2*1.5,w=this.sw.hw(Xg,-0.92),[x,y]=T.P(Xg,side*w,-0.92),ex=-T.s*side,ey=T.c*side*T.SQ,B=this.boom||(this.boom=[]);// smoke billows out of the gunports on the side facing us
+    B.push({x,y,vx:0,vy:0,r:3.5,t:0,life:0.2,flash:1});for(let j=0;j<8;j++){const v=rand(16,32);B.push({x,y,vx:ex*v+rand(-4,4),vy:ey*v+rand(-3,4),r:rand(2,3.2),t:0,life:rand(1.3,2.0)});}if(!this.preview)SFX.play('cannonBoom');}
   pirateExtras(fb){if(this.rig&&this.tuck<0.98){const R=hex('#5a3a1e');for(const[x0,y0,x1,y1]of this.rig)line(fb,x0,y0,x1,y1,R);}// the rigging
     for(const p of this.boom||[]){const k=1-p.t/p.life,R=p.r;for(let y=Math.floor(p.y-R);y<=p.y+R;y++)for(let x=Math.floor(p.x-R);x<=p.x+R;x++){const d=Math.hypot(x+.5-p.x,y+.5-p.y)/R;if(d<1)pmix(fb,x,y,p.flash?hex('#fff0a0'):mixc(hex('#6a6670'),hex('#d8d4dc'),clamp(0.6-(x-p.x+y-p.y)/(R*3),0,1)),k*(p.flash?0.95:0.7)*(1-d*d));}}}
   erupt(){const k=this.crater(),L=this.lava||(this.lava=[]);this.sizzled=0;for(let i=0;i<12;i++){const a=rand(TAU),v=rand(10,30);L.push({x:k.x,y:k.y+2,h:2,vh:rand(45,75),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.7,t:0,r:rand(0.8,1.4)});}
