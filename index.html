@@ -4641,13 +4641,16 @@ const SWATCHES={
      for(const L of this.flash||[]){const a=1-L.t/0.14;MFX.pool(fb,L.x,L.y,7+night*6,[255,220,140],0.9*a*k);}
      for(const p of this.fxp||[])if(p.k==='spark'){const a=1-p.t/p.life;padd(fb,p.x,p.y,90*a*k,60*a*k,20*a*k);}}},
   // a comet: an icy nucleus for a head, a starry night-blue body and a long icy tail streaming off behind, longer the faster it goes; curled, a ring of ice dust orbits it
-  {id:'comet',name:'Comet',tier:'special',fx:'comet',selfLit:1,dot:['#16206a','#bff0ff'],outline:'#0a1040',
-   B:ramp('#0a1040','#16206a','#26348e','#3a4cb0'),V2:ramp('#1e1050','#34207a','#4a32a0','#6a4cc4'),I:ramp('#5aa0d8','#9ad8f4','#d4f4ff','#ffffff'),
-   paint(m,q,s,l,x,y,f){if(m!==M.BODY)return;if(s<2.6)return this.I[Math.min(3,q+2)];// the icy nucleus
-     if(s<4.2)return((x+y)&1)?this.I[Math.max(0,q-1)]:this.B[3];// its glow fading into the body
-     if(hash(Math.floor(s*1.7),Math.floor((l+1)*2.2)+11)>0.86)return hash(x,y)>0.5?this.I[3]:this.I[2];// stars
-     return s/f.len>0.55?this.V2[q]:this.B[q];},// night blue running to violet
-   legC(i){return[this.B[3],this.I[1]];},antC(k){return k===4?this.I[3]:this.I[1];},
+  {id:'comet',name:'Comet',tier:'special',fx:'comet',selfLit:1,dot:['#4a6ae8','#bff0ff'],outline:'#1e2a8a',
+   B:ramp('#0a1040','#16206a','#26348e','#3a4cb0'),I:ramp('#5aa0d8','#9ad8f4','#d4f4ff','#ffffff'),
+   G:[[0,'#ffffff'],[0.1,'#dff8ff'],[0.28,'#8ad8ff'],[0.52,'#4aa0f8'],[0.78,'#4a6ae8'],[1,'#6a54e0'],[1.5,'#5a46c8'],[2,'#34289a']].map(([u,c])=>[u,hex(c)]),
+   Wh:hex('#ffffff'),Ed:hex('#1a2a7a'),Co:hex('#dff8ff'),
+   grad(u){const G=this.G;if(u<=0)return G[0][1];for(let i=1;i<G.length;i++)if(u<=G[i][0]){const a=G[i-1],b=G[i];return mixc(a[1],b[1],(u-a[0])/(b[0]-a[0]));}return G[G.length-1][1];},
+   // the whole back of it is its tail: from an icy nucleus one smooth glow runs white to cyan to blue to violet, light streaming back along it
+   paint(m,q,s,l,x,y,f){if(m===M.EYE)return this.I[1];if(m===M.PUPIL)return this.Ed;if(m!==M.BODY)return;if(s<2.6)return q>=2?this.Wh:this.I[2];// the icy nucleus, its eyes ice-blue
+     const u=s/f.len,st=0.5+0.5*Math.sin(s*1.0-f.t*9+l*1.6);let o=mixc(this.grad(u),this.Wh,st*0.32*(1-u*0.5));
+     if(Math.abs(l)>0.78)o=mixc(o,this.Ed,0.18);return o;},
+   legC(i,s,f){const c=this.grad(s/f.len);return[mixc(c,this.Ed,0.3),c];},antC(k){return k===4?this.I[3]:this.I[1];},
    onStartle(){if(!this.preview)SFX.play('cometChime');},
    upd(dt){const tl=this.pts[this.n-1],T=this.trail||(this.trail=[]),y=tl.y-this.h,lt=T[0];if(!lt||Math.hypot(lt.x-tl.x,lt.y-y)>0.7)T.unshift({x:tl.x,y});
      const want=10+clamp(this.speed,0,20)*1.6;this.tailL=(this.tailL||6)+(want-(this.tailL||6))*Math.min(1,dt*2);let d=0;for(let j=1;j<T.length;j++){d+=Math.hypot(T[j].x-T[j-1].x,T[j].y-T[j-1].y);if(d>this.tailL+4){T.length=j+1;break;}}
@@ -4655,16 +4658,23 @@ const SWATCHES={
      if(Math.random()<dt*(6+this.speed*0.8)){const r=this.tailRib;if(r&&r.length>2){const q=r[Math.floor(rand(r.length*0.8))];MFX.add(this,{k:'ice',x:q.x+rand(-1,1),y:q.y+rand(-1,1),vx:rand(-2,2),vy:rand(-3,1),ph:rand(TAU),life:rand(0.6,1.2)});}}
      if(this.curl>0.5&&Math.random()<dt*10){const h=this.pts[0],a=rand(TAU);MFX.add(this,{k:'ice',x:h.x+Math.cos(a)*10,y:h.y-this.h+Math.sin(a)*4.5,vx:-Math.sin(a)*4,vy:Math.cos(a)*2,ph:rand(TAU),life:0.8});}
      MFX.step(this,dt);},
-   rib(){// the tail: from the tail tip back along where it has been, topped up with a gentle wisp straight back when it is short
-     const T=this.trail||[],tl=this.pts[this.n-1],q=this.pts[this.n-4],R=[{x:tl.x,y:tl.y-this.h}];let d=0,L=this.tailL||6;
+   rib(){// the tail past the body: from the tail tip back along where it has been (a gentle wisp straight back when it is short), smoothed and evenly spaced
+     const T=this.trail||[],tl=this.pts[this.n-1],q=this.pts[this.n-4],R=[{x:tl.x,y:tl.y-this.h}];let d=0,L=this.tailL||10;
      for(let j=1;j<T.length&&d<L;j++){d+=Math.hypot(T[j].x-T[j-1].x,T[j].y-T[j-1].y);R.push(T[j]);}
-     if(d<L){const dx=tl.x-q.x,dy=tl.y-q.y,dl=Math.hypot(dx,dy)||1,e=R[R.length-1];for(let k=1;d+k*0.8<L;k++)R.push({x:e.x+dx/dl*k*0.8+Math.sin(this.t*3+k*0.5)*0.3*k/6,y:e.y+dy/dl*k*0.8-k*0.12});}
-     return this.tailRib=R;},
-   under(fb){if(this.curl>0.6)return;const R=this.sw.rib.call(this),n=R.length;for(let j=0;j<n;j++){const u=j/(n-1||1),w=2.7*(1-u)+0.6,p=R[j];// the icy tail, white at its root, blue at its end
-       for(let yy=-3;yy<=3;yy++)for(let xx=-3;xx<=3;xx++){const dd=Math.hypot(xx,yy)/w;const X=Math.floor(p.x+xx),Y=Math.floor(p.y+yy);if(dd<1&&X>=0&&Y>=0&&X<fb.w&&Y<fb.h&&!fb.mat[Y*fb.w+X])pmix(fb,X,Y,dd<0.45&&u<0.5?hex('#f4fdff'):u<0.6?hex('#9ae0ff'):hex('#6a9af0'),Math.min(0.9,(1-dd)*(1-u*0.85)*0.8));}}},
+     if(d<L){const dx=tl.x-q.x,dy=tl.y-q.y,dl=Math.hypot(dx,dy)||1,e=R[R.length-1];for(let k=1;d+k*0.8<L;k++)R.push({x:e.x+dx/dl*k*0.8+Math.sin(this.t*2.4+k*0.45)*0.35*k/6,y:e.y+dy/dl*k*0.8-k*0.1});}
+     let P=R;for(let it=0;it<2;it++){if(P.length<3)break;const Q=[P[0]];for(let j=0;j<P.length-1;j++){const a=P[j],b=P[j+1];Q.push({x:a.x*0.75+b.x*0.25,y:a.y*0.75+b.y*0.25},{x:a.x*0.25+b.x*0.75,y:a.y*0.25+b.y*0.75});}Q.push(P[P.length-1]);P=Q;}// smoothed
+     const O=[{x:P[0].x,y:P[0].y,d:0}];let acc=0,next=0.6;for(let j=1;j<P.length;j++){const a=P[j-1],b=P[j],sl=Math.hypot(b.x-a.x,b.y-a.y);while(acc+sl>=next){const k=(next-acc)/(sl||1);O.push({x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,d:next});next+=0.6;}acc+=sl;}
+     O.len=Math.max(1,acc);return this.tailRib=O;},
+   under(fb){if(this.curl>0.6)return;const V=this.sw,R=V.rib.call(this),n=R.length,Lt=R.len;if(n<2)return;// one soft ribbon of light, the body's own glow carried on past its tail
+     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of R){x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y);}
+     const W=fb.w,w0=2.1,t=this.t,L0=this.len;
+     for(let Y=Math.max(0,Math.floor(y0-3));Y<=Math.min(fb.h-1,Math.ceil(y1+3));Y++)for(let X=Math.max(0,Math.floor(x0-3));X<=Math.min(W-1,Math.ceil(x1+3));X++){if(fb.mat[Y*W+X])continue;
+       const px=X+.5,py=Y+.5;let bd=1e9,ba=0;for(let j=1;j<n;j++){const a=R[j-1],b=R[j],ex=b.x-a.x,ey=b.y-a.y,el=ex*ex+ey*ey||1;let k=((px-a.x)*ex+(py-a.y)*ey)/el;k=k<0?0:k>1?1:k;const dx=px-a.x-ex*k,dy=py-a.y-ey*k,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;ba=a.d+(b.d-a.d)*k;}}
+       const d=Math.sqrt(bd),u=ba/Lt,w=w0*Math.pow(1-u,0.75)+0.25,al=clamp((w-d)/0.9+0.5,0,1)*Math.pow(1-u,0.9);if(al<0.03)continue;
+       let c=V.grad(1+u),st=0.5+0.5*Math.sin((L0+ba)*1.0-t*9);c=mixc(c,V.Wh,st*0.22*(1-u));c=mixc(c,V.Co,clamp(1-d/(w*0.55),0,1)*0.45*(1-u));pmix(fb,X,Y,c,al*0.95);}},
    extras(fb){if(this.curl>0.4){const h=this.pts[0],k=(this.curl-0.4)/0.6;for(let i=0;i<26;i++){const a=this.t*1.6+i*TAU/26,x=h.x+Math.cos(a)*10.5,y=h.y-this.h+Math.sin(a)*4.6;if(Math.sin(a)<0&&i%2)continue;pmix(fb,x,y,i%3?hex('#9ae4ff'):hex('#ffffff'),k*(Math.sin(a)<0?0.45:0.9));}}// the ring of ice dust
      MFX.draw(fb,this);},
-   glow(fb,night){const k=0.25+night*0.9,h=this.pts[0];MFX.pool(fb,h.x,h.y-this.h,4+night*5,[120,200,255],0.45*k);const R=this.tailRib;if(R&&this.curl<0.6)for(let j=0;j<R.length;j+=3){const u=j/R.length;MFX.pool(fb,R[j].x,R[j].y,3+night*3,[90,170,255],0.22*k*(1-u));}
+   glow(fb,night){const k=0.25+night*0.9,h=this.pts[0];MFX.pool(fb,h.x,h.y-this.h,4+night*5,[150,220,255],0.5*k);const R=this.tailRib;if(this.curl<0.6){for(let s=4;s<this.len;s+=4){const p=this.pointAt(s),u=s/this.len;MFX.pool(fb,p.x,p.y-this.h,3+night*3,[90,150,255],0.2*k*(1-u*0.4));}if(R)for(let j=0;j<R.length;j+=5){const u=j/R.length;MFX.pool(fb,R[j].x,R[j].y,3+night*3,[100,90,255],0.18*k*(1-u));}}
      if(this.curl>0.4){MFX.pool(fb,h.x,h.y-this.h,10,[90,170,255],0.25*k*this.curl);const c=(this.curl-0.4)/0.6;for(let i=0;i<26;i++){const a=this.t*1.6+i*TAU/26;if(Math.sin(a)<0&&i%2)continue;const f=c*(Math.sin(a)<0?0.4:1)*k;padd(fb,h.x+Math.cos(a)*10.5,h.y-this.h+Math.sin(a)*4.6,90*f,170*f,230*f);}}}},
   // a parade of paper lanterns lit from inside, swaying their light over the ground as it walks; moths come at night; spooked, the flames flare and gutter
   {id:'lantern',name:'Lantern parade',tier:'special',fx:'lantern',selfLit:1,dot:['#e8402a','#f6c040'],outline:'#4a1408',curlSnd:'clatter',
