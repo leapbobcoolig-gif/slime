@@ -4504,7 +4504,7 @@ const SWATCHES={
        {X:Xn,b:0,top:19.5,sl:[[4.6,10.2,5.2],[11.6,16.4,3.9]],nest:1,flag:1},
        {X:Xz,b:HX.CT,top:14.6,sl:[[5.6,9.4,3.3],[10.4,13.2,2.4]],pen:1,lant:1}];
      G.sort((p,q)=>p.X*s-q.X*s);// far to near
-     G.forEach((g,r)=>{const cl=2+2*r,front=s>0.15,mc=front?cl:cl+1,sc2=front?cl+1:cl;if(g.f)return g.f(cl,cl+1);
+     G.forEach((g,r)=>{const cl=2+2*r+((g.X-HX.Xc)*s>1.5?13:0),/* whatever stands nearer to us than the captain draws over the crab */front=s>0.15,mc=front?cl:cl+1,sc2=front?cl+1:cl;if(g.f)return g.f(cl,cl+1);
        pc(g.X,0,g.b,0.45,g.X,0,g.top,0.3,M.LOG,mc);for(const[a0,a1,w]of g.sl)sail(g.X,a0,a1,w,sc2);
        if(g.nest)pc(g.X,0,10.5,1.0,g.X,0,11.2,1.0,M.LOG,mc,1.2);// the crow's nest
        if(g.flag){const ph=t*6,T=[],B=[];for(let i=0;i<=4;i++){const X=g.X-i*1.15,z=Math.sin(ph+i*0.9)*0.5*(i/4);T.push([X,z,g.top+0.1]);B.push([X,z,g.top-2.5]);}pp(T.concat(B.reverse()),M.F_LEAF,mc,0.3,0.8);this.flagI={X:g.X,H:g.top+0.1};}// the jolly roger
