@@ -3887,60 +3887,57 @@ const SWATCHES={
     {id:'macksnow',name:'Mack snow',price:40,dot:['#dcdcd0','#4a4a5a'],pal:{gecko:{base:ramp('#6a6a62','#a8a89c','#dcdcd0','#fbfbf4'),cream:ramp('#8a8a80','#c4c4b8','#ececE2','#ffffff'),lav:ramp('#2a2a34','#4a4a5a','#6e6e82','#9a9aae'),band:ramp('#4a4a50','#76767e','#a2a2aa','#cacad0')}}},
     {id:'blizzard',name:'Blizzard',price:60,dot:['#ece4cc','#c4bca4'],outline:'#2a2418',pal:{gecko:{base:ramp('#8a8270','#c4bca4','#ece4cc','#fffcf0'),cream:ramp('#8a8270','#c4bca4','#ece4cc','#fffcf0'),spot:ramp('#8a8270','#c4bca4','#ece4cc','#fffcf0'),lav:ramp('#8a8270','#c4bca4','#e6dec6','#fffcf0'),band:ramp('#8a8270','#c4bca4','#ece4cc','#fffcf0'),eye:ramp('#3a1a10','#6a2a1a','#9a3a24','#c8584a')}}},
     {id:'blacknight',name:'Black night',price:60,dot:['#2a2424','#0a0808'],outline:'#020202',pal:{gecko:{base:ramp('#0c0a0a','#1a1616','#2a2424','#3e3636'),cream:ramp('#1a1616','#2e2828','#463e3c','#625856'),spot:ramp('#040303','#0a0808','#120e0e','#1c1616'),lav:ramp('#0c0a0a','#1a1616','#2a2424','#3e3636'),band:ramp('#141010','#241e1e','#383030','#504646')}}},
-    // dragon fruit: hot magenta skin with lime-tipped scales; the cream side stripe is the white flesh, flecked with little seeds
+    // dragon fruit: smooth hot-magenta skin with big flame-shaped bracts along its sides, each going lime-green at its tip; its tail end is the fruit cut open,
+    // white flesh full of little seeds inside a magenta rind, and a green tip
     {id:'dragonfruit',name:'Dragon fruit',tier:'vivid',dot:['#e8288a','#8ad43a'],outline:'#4a0828',
      Mg:ramp('#7a0a44','#b8166a','#e8288a','#ff7ab8'),Lm:ramp('#3a6a10','#5e9a1e','#8ad43a','#c8f080'),Fl:ramp('#c8c0c8','#e8e2ea','#faf6fa','#ffffff'),Sd:ramp('#1e0a24','#2e1236','#3e1a48','#52245c'),
-     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,al=Math.abs(l),v=l*3;
-       if(m===M.BODY){if(t>0.9)return this.Lm[q];// a green bract for a tail tip
-         if(al>0.68&&t>0.14&&t<0.86){return hash(Math.floor(s*1.6),Math.floor(v*1.6)+5)>0.82?this.Sd[Math.min(3,q)]:this.Fl[q];}// the white flesh, seeded
-         const cu=Math.floor(s/3.4),fu=s/3.4-cu,vv=v/2.4+(cu%2)*0.5,fv=vv-Math.floor(vv);// overlapping scales, each tipped lime toward the tail
-         if(t>0.14&&fu>0.62&&Math.abs(fv-0.5)<0.36*(1-(fu-0.62)/0.38))return this.Lm[Math.min(3,q+(fu>0.85?1:0))];
-         if(t>0.14&&fu<0.12)return this.Mg[Math.max(0,q-1)];// the edge of the scale before
+     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,al=Math.abs(l);
+       if(m===M.BODY){if(t>0.95)return this.Lm[q];// a green tip
+         if(t>0.8){if(al>0.78)return this.Mg[q];return hash(Math.floor(s*1.7),Math.floor(l*5)+9)>0.72?this.Sd[2]:this.Fl[Math.max(1,q)];}// cut open: white flesh full of seeds in its rind
+         if(t>0.15&&t<0.8&&al>0.22){const u=((s-L*0.15)/4.6)%1,e=0.22+0.62*u;// a bract: wide at its base, its tip curling out to the edge toward the tail
+           if(al>e){if(al<e+0.12)return this.Mg[0];return u>0.38?this.Lm[Math.min(3,q+(u>0.7?1:0))]:this.Mg[3];}}
          return this.Mg[q];}
        if(m===M.LIMB)return this.Mg[q];if(m===M.TOE)return this.Lm[q];if(m===M.LID)return this.Mg[q];if(m===M.EYE)return this.Sd[q];}},
-    // 90s arcade carpet: deep navy covered in neon squiggles, zigzags, rings and stars; neon stripes down the tail
+    // 90s arcade carpet: one deep-navy repeat, the way real carpet is: hot-pink zigzags down each side, cyan rings and yellow stars taking turns down its back,
+    // neon stripes round the tail
     {id:'arcade',name:'Arcade carpet',tier:'vivid',dot:['#1a1850','#ff3aa8'],outline:'#0e0c38',
-     Nv:ramp('#0e0c38','#16144a','#201e62','#2e2c7c'),N:[ramp('#a01a6a','#e0228a','#ff3aa8','#ff9ad2'),ramp('#0a7a9a','#14b4d8','#2ae4ff','#9af4ff'),ramp('#a08a08','#d8c010','#ffe83a','#fff6a0'),ramp('#3a9a10','#5ad01a','#7aff3a','#c4ff9a')],
-     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,v=l*3;
-       if(m===M.BODY){if(t>0.9)return this.N[0][Math.min(3,q+1)];
-         if(t>0.52){const b=Math.floor((s-L*0.52)/2.1);if(((s-L*0.52)/2.1)%1<0.24)return this.N[b%4][Math.min(3,q+1)];}// neon bands down the tail
-         const ci=Math.floor(s/3.0),cj=Math.floor((v+3)/2.4),h=hash(ci*5+2,cj*11+3),fu=s/3.0-ci,fv=(v+3)/2.4-cj,C=this.N[Math.floor(h*97)%4];
-         if(h>0.12){const k=Math.floor(h*13)%4;let on=false;
-           if(k===0)on=Math.abs(fv-0.5-0.28*Math.sin(fu*TAU))<0.16;// a squiggle
-           else if(k===1)on=Math.abs(fv-0.5-0.3*(2*Math.abs((fu*2)%1*2-1)-1))<0.15;// a zigzag
-           else if(k===2){const d=Math.hypot(fu-0.5,fv-0.5);on=d>0.2&&d<0.36;}// a ring
-           else on=(Math.abs(fu-0.5)<0.11&&Math.abs(fv-0.5)<0.38)||(Math.abs(fv-0.5)<0.11&&Math.abs(fu-0.5)<0.38);// a star
-           if(on)return C[Math.min(3,q+1)];}
+     Nv:ramp('#0e0c38','#16144a','#201e62','#2e2c7c'),Pk:ramp('#a01a6a','#e0228a','#ff3aa8','#ff9ad2'),Cy:ramp('#0a7a9a','#14b4d8','#2ae4ff','#9af4ff'),Ye:ramp('#a08a08','#d8c010','#ffe83a','#fff6a0'),
+     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,al=Math.abs(l);
+       if(m===M.BODY){if(t>0.93)return this.Pk[Math.min(3,q+1)];
+         if(t>0.55){const u=((s-L*0.55)/2.4)%1;return u<0.26?((Math.floor((s-L*0.55)/2.4))%2?this.Cy:this.Pk)[Math.min(3,q+1)]:this.Nv[q];}// neon stripes round the tail
+         if(t>0.12){const tri=Math.abs(((s/2.6)%1)*2-1)*2-1,lz=0.68+0.2*tri;if(Math.abs(al-lz)<0.16)return this.Pk[Math.min(3,q+1)];// a zigzag down each side
+           if(al<0.42){const u=(s-L*0.12)/4.2,k=Math.floor(u),dx=(u-k-0.5)*4.2,dy=l*3.4,d=Math.hypot(dx,dy);
+             if(k%2===0){if(d>0.85&&d<1.6)return this.Cy[Math.min(3,q+1)];}// a ring
+             else if((Math.abs(dx)<0.5&&Math.abs(dy)<1.7)||(Math.abs(dy)<0.5&&Math.abs(dx)<1.7))return this.Ye[Math.min(3,q+1)];}}// a star
          return this.Nv[q];}
-       if(m===M.LIMB)return this.Nv[Math.min(3,q+1)];if(m===M.TOE)return this.N[1][Math.min(3,q+1)];if(m===M.LID)return this.Nv[q];}},
-    // a jigsaw puzzle: interlocking pieces in soft colours, each with a knob into its neighbour and a cut line round it
-    {id:'jigsaw',name:'Jigsaw',tier:'vivid',dot:['#8ab4e8','#f4b48a'],outline:'#28304a',
-     P:[ramp('#3a5a8a','#5a86c0','#8ab4e8','#c4dcff'),ramp('#a05a34','#d4865a','#f4b48a','#ffdcc4'),ramp('#3a7a5a','#5aa682','#8ad4ae','#c4f2da'),ramp('#a08a2a','#d4b84a','#f4dc7a','#fff4bc'),ramp('#6a4a9a','#9474c6','#bea2ec','#e4d6ff')],
-     own(s,v){const W=5.2,H=3.2,i=Math.floor(s/W),j=Math.floor((v+3)/H),u=s/W-i,w=(v+3)/H-j;// which piece a point belongs to, knobs and all
-       const kn=(ci,cj,hor)=>{const d=hash(ci*7+(hor?1:0),cj*13+5)>0.5?1:-1;return d;};
-       if(u>0.6){const d=kn(i,j,0),cx=1+d*0.2;if(Math.hypot((u-cx)*W,(w-0.5)*H)<1.15)return[d>0?i:i+1,j];}
-       if(u<0.4){const d=kn(i-1,j,0),cx=d*0.2;if(Math.hypot((u-cx)*W,(w-0.5)*H)<1.15)return[d>0?i-1:i,j];}
-       if(w>0.6){const d=kn(i,j,1),cy=1+d*0.28;if(Math.hypot((u-0.5)*W,(w-cy)*H)<0.95)return[i,d>0?j:j+1];}
-       if(w<0.4){const d=kn(i,j-1,1),cy=d*0.28;if(Math.hypot((u-0.5)*W,(w-cy)*H)<0.95)return[i,d>0?j-1:j];}
-       return[i,j];},
-     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,v=l*3;
-       if(m===M.BODY){const o=this.own(s,v),C=this.P[((o[0]+o[1])&1)?0:1];// neighbours always contrast, so every knob shows
-         for(const[ds,dv]of[[0.6,0],[0,0.5]]){const p=this.own(s+ds,v+dv);if(p[0]!==o[0]||p[1]!==o[1])return C[0];}// the cut line
+       if(m===M.LIMB)return this.Nv[Math.min(3,q+1)];if(m===M.TOE)return this.Cy[Math.min(3,q+1)];if(m===M.LID)return this.Nv[q];}},
+    // a jigsaw: a handful of big pieces in toy-box red, blue, yellow and green, a big round knob locking every join, a cut line round each piece
+    {id:'jigsaw',name:'Jigsaw',tier:'vivid',dot:['#e23a3a','#2a6ae0'],outline:'#1e1a30',
+     P:[ramp('#7a1414','#b82424','#e23a3a','#ff8a7a'),ramp('#14306a','#1e4aa8','#2a6ae0','#7aaaff'),ramp('#8a6408','#c8960e','#f2c230','#ffe68a'),ramp('#145a22','#227a34','#3aa84a','#8ade8a')],
+     B:[0.16,0.34,0.52,0.7,0.86],
+     own(s,l,L){const B=this.B.map(b=>b*L),R=3.2;let k=0;while(k<B.length&&s>=B[k])k++;const split=k>0&&k<B.length;let h=split&&l>0?1:0;
+       for(let i=0;i<B.length;i++){const bs=B[i];if(Math.abs(s-bs)>2.6)continue;const d=(i%2?1:-1)*(l>0?1:-1),cs=bs+d*1.0,lc=(l>0?1:-1)*0.5;// a knob through the join between pieces i and i+1
+         if(Math.hypot(s-cs,(l-lc)*R)<1.35){k=d>0?i+1:i;const sp=k>0&&k<B.length;h=sp&&l>0?1:0;return[k,h];}}
+       if(split){const sm=(B[k-1]+B[k])/2,d=k%2?1:-1;if(Math.hypot(s-sm,(l-d*0.3)*R)<1.2)h=d>0?0:1;}// a knob across the middle seam
+       return[k,h];},
+     paint(m,q,s,l,x,y,f){const L=f.len;
+       if(m===M.BODY){const o=this.own(s,l,L),C=this.P[(o[0]+o[1]*2)%4];
+         for(const[ds,dl]of[[0.55,0],[0,0.17]]){const p=this.own(s+ds,l+dl,L);if(p[0]!==o[0]||p[1]!==o[1])return C[0];}// the cut line
          return C[Math.max(1,q)];}
-       if(m===M.LIMB)return this.P[Math.floor(hash(Math.floor(x/4),Math.floor(y/4))*5)][q];if(m===M.TOE)return this.P[3][q];if(m===M.LID)return this.P[1][q];}},
-    // blue willow china: glossy white porcelain painted in cobalt, blossoms and swallows, a border down each side and blue rims round the tail
+       if(m===M.LIMB)return this.P[1][q];if(m===M.TOE)return this.P[2][q];if(m===M.LID)return this.P[0][q];}},
+    // blue and white china: glossy white porcelain with a big cobalt flower on its back, a scalloped blue border down each side, a little sprig on its head
+    // and blue rings round the tail like the rim of a plate
     {id:'china',name:'Willow china',tier:'vivid',dot:['#f4f6fb','#2a4aa8'],outline:'#1a2a6a',
      Wh:ramp('#a8b0c8','#d4dae8','#f0f3fa','#ffffff'),Co:ramp('#14286a','#1e3a96','#2a4ec0','#5a7ae0'),
-     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,al=Math.abs(l),v=l*3;
-       if(m===M.BODY){if(t>0.9)return this.Co[q];
-         if(t>0.52){const u=((s-L*0.52)/2.1)%1;if(u<0.2)return this.Co[Math.min(3,q)];if(u<0.3)return this.Wh[q];if(u<0.38)return this.Co[2];}// blue rims round the tail
-         if(al>0.78&&t>0.14){const k=(s*1.4)%1;return(al>0.9||k<0.35)?this.Co[Math.min(3,q)]:this.Wh[q];}// the patterned border down each side
-         if(s<f.len*0.14&&Math.abs(l)<0.25)return this.Co[2];// a painted line down the nose
-         const ci=Math.floor(s/3.2),cj=Math.floor((v+3)/2.2),h=hash(ci*9+4,cj*7+2),fu=s/3.2-ci,fv=(v+3)/2.2-cj;
-         if(h>0.45){if(h>0.75){const a=Math.atan2(fv-0.5,fu-0.5),d=Math.hypot(fu-0.5,fv-0.5);if(d<0.38*(0.7+0.3*Math.cos(a*5))&&d>0.08)return this.Co[Math.min(3,q)];}// a blossom
-           else if(Math.abs(fv-0.45-Math.abs(fu-0.5)*0.9)<0.12&&Math.abs(fu-0.5)<0.38)return this.Co[Math.min(3,q)];}// a swallow
-         if(q===3&&l<-0.2)return hex('#ffffff');return this.Wh[q];}// glossy glaze
-       if(m===M.LIMB)return(Math.floor(s*3)%3===0)?this.Co[2]:this.Wh[q];if(m===M.TOE)return this.Co[q];if(m===M.LID)return this.Wh[q];}},
+     paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,al=Math.abs(l);
+       if(m===M.BODY){if(t>0.92)return this.Co[q];
+         if(t>0.58){const u=((s-L*0.58)/3.4)%1;if(u<0.3||(u>0.44&&u<0.56))return this.Co[Math.min(3,q)];return this.Wh[Math.max(1,q)];}// the rim of a plate round the tail
+         const sc=0.84-0.14*Math.abs(Math.sin(s*Math.PI/2.4));if(t>0.12&&al>sc)return this.Co[Math.min(3,q)];// a scalloped blue border down each side
+         {const dx=s-L*0.37,dy=l*3.3,d=Math.hypot(dx,dy),th=Math.atan2(dy,dx);// one big cobalt flower in the middle of its back
+           if(d<0.9)return this.Wh[3];if(d<4.2*(0.4+0.6*Math.abs(Math.cos(th*2))))return this.Co[Math.min(3,q+(d<2?1:0))];}
+         if(t<0.12){if(Math.abs(l)<0.14&&s>0.9)return this.Co[2];if(Math.hypot(s-L*0.075,(al-0.32)*3.4)<0.55)return this.Co[2];}// a sprig down its nose
+         if(l<-0.28&&l>-0.55&&q>=2)return hex('#ffffff');return this.Wh[Math.max(1,q)];}// glossy glaze, a long highlight down it
+       if(m===M.LIMB)return this.Wh[q];if(m===M.TOE)return this.Co[q];if(m===M.LID)return this.Wh[q];}},
     // a gecko made of one soap bubble: see-through, a film of drifting rainbow colour brightest round its edge, glints on top, its dark little eyes floating inside,
     // fizz rising through it, and it wobbles all the time (hard when it's spooked); it blows bubbles too, off its tongue when it licks its eye and its tail when it wags
     {id:'bubbles',name:'Bubble bath',tier:'special',fx:'bubbles',glassy:1,wobble:1,dot:['#eef4ff','#a8d8ff'],outline:'#7a8ad8',
