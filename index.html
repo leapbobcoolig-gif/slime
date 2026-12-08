@@ -3972,14 +3972,14 @@ const SWATCHES={
     // and fan out, each weaving with its own travelling S-curve. Wedge-shaped viper heads, wide at the jaw, brow ridges over glowing amber slit eyes,
     // swept-back horns; open, a red maw and white fangs. Big dorsal plates, heavy clawed legs, a spiked club of a tail. Venom drips from its fangs;
     // now and then two heads squabble and snap; spooked, every head rears up and opens wide, hissing out green venom breath. At night, ten glowing eyes
-    {id:'hydra',name:'Hydra',tier:'mythic',fx:'hydra',noFringe:1,selfLit:1,dot:['#1e6a5a','#c8a040'],outline:'#04181a',snd:{hiss:'hydraHiss'},seg:2.3,
+    {id:'hydra',name:'Hydra',tier:'mythic',fx:'hydra',noFringe:1,selfLit:1,seam:2.0,dot:['#1e6a5a','#c8a040'],outline:'#04181a',snd:{hiss:'hydraHiss'},seg:2.3,
      spx:{legIdx:[8,14],l1:5.4,l2:5.0,legR:[2.9,2.4],toeLen:3.0,toes:4,toeSpread:0.55,rfF:3.4,roF:8.6,rfB:0.4,roB:9.2,stepDist:6.5,eyeR:0.001,tongue:0,eyeS:2},
      profile:[[0,2.5],[.08,2.7],[.16,3.4],[.22,6.4],[.28,9.4],[.35,10.4],[.42,9.8],[.49,7.8],[.55,5.8],[.64,4.3],[.78,2.9],[.9,1.8],[1,1.0]],
      Sc:ramp('#061e1c','#0e3632','#1a5a4e','#2e826a'),Br:ramp('#4a3410','#7a5a20','#b08a3a','#dcbc6a'),Hd:ramp('#0a2a26','#164a40','#24705e','#3e9a7e'),
      Hn:ramp('#2a1e12','#4a3a24','#7a6440','#a89060'),Ey:ramp('#7a3a04','#d8780a','#ffb52a','#fff2a0'),Mw:ramp('#4a0610','#8a0e1e','#c8263a','#f05a6a'),Iv:ramp('#a8a090','#d4ccba','#f0eade','#ffffff'),
      paint(m,q,s,l,x,y,f){const L=f.len,t=s/L,al=Math.abs(l);
        switch(m){case M.BODY:{if(t<0.21){// a neck: a dark ridge along its top, bronze belly scales at its sides, fine scales between
-             if(al<0.2)return this.Sc[Math.max(0,q-1)];if(al>0.74)return(Math.floor(s/1.0)%2?this.Br[q]:this.Br[Math.max(0,q-1)]);return((x+y)%3===0)?this.Sc[Math.max(0,q-1)]:this.Sc[q];}
+             if(al<0.2)return this.Sc[Math.max(0,q-1)];if(al>0.74&&t<0.13)return(Math.floor(s/1.0)%2?this.Br[q]:this.Br[Math.max(0,q-1)]);/* bronze belly scales up the necks, not at the root */return((x+y)%3===0)?this.Sc[Math.max(0,q-1)]:this.Sc[q];}
            if(al>0.8&&t<0.6)return(Math.floor(s/1.5)%2?this.Br[q]:this.Br[Math.max(0,q-1)]);// bronze belly plates showing at its flanks
            const r=Math.floor(s/2.2),o=(r%2)*0.5,fu=s/2.2-r,vv=l*4+o,fv=vv-Math.floor(vv);if(fu<0.14||fv<0.1)return this.Sc[Math.max(0,q-1)];// big overlapping scales
            return this.Sc[q];}
@@ -4003,10 +4003,10 @@ const SWATCHES={
        for(let s=L*0.24;s<L*0.94;s+=2.7){const p=this.pointAt(s),k=Math.min(1,p.r/6),r=0.55+k*0.95;fb.cap(p.x,p.y+oy,r,p.x-p.fx*(1.4+k*2.2),p.y-p.fy*(1.4+k*2.2)+oy-0.6-k*1.2,0.15,M.F_PETAL,3,0,0,1.6);}// big dorsal plates down its back
        {const p=this.pointAt(L-0.4);for(let k=-1;k<=1;k++){const a=Math.atan2(-p.fy,-p.fx)+k*0.75;fb.cap(p.x,p.y+oy,1.0,p.x+Math.cos(a)*2.8,p.y+Math.sin(a)*2.8+oy-0.5,0.15,M.CLAW,3,0,0,1.4);}fb.cap(p.x,p.y+oy,1.4,p.x,p.y+oy,1.4,M.CLAW,3,0,0,1);}// a spiked club at its tail tip
        const hp=this.hpos=[],order=[0,1,2,3].map(i=>({i,n:V.neck.call(this,i)})).sort((a,b)=>a.n.P[8].y-b.n.P[8].y);
-       for(const{i,n}of order){const H=this.heads[i],cl=4+(i%2)*2;// each side neck, its spines, then its head
-         for(let k=0;k<8;k++){const a=n.P[k],b=n.P[k+1],r0=3.2-k*0.17;fb.cap(a.x,a.y+oy-a.h,r0,b.x,b.y+oy-b.h,r0-0.17,M.BODY,cl,L*0.2*(1-k/8),L*0.2*(1-(k+1)/8));
-           if(k%2===1&&k<7){const dx=b.x-a.x,dy=b.y-a.y-(b.h-a.h);fb.cap(a.x,a.y+oy-a.h,0.45,a.x-dx*0.9,a.y-dy*0.9+oy-a.h-1.1,0.1,M.CLAW2,cl,0,0,1.5);}}
-         const e=n.P[8],g=Math.max(H.gape||0,this.puff>0.45?this.puff:0);V.head.call(this,fb,e.x+n.ax*1.2,e.y+n.ay*1.2+oy-e.h,n.ax,n.ay,g,H.tng||0,cl+1);hp[i]={x:e.x+n.ax*1.2,y:e.y+n.ay*1.2+oy-e.h,ax:n.ax,ay:n.ay};}
+       for(const{i,n}of order){const H=this.heads[i],cl=4+(i%2)*2;// each side neck grows out of the body on its own layer, rising a little further out so it only gets an outline where it really lies over something; then its spines and head
+         for(let k=0;k<8;k++){const a=n.P[k],b=n.P[k+1],r0=k===0?5.0:k===1?3.9:3.3-k*0.17,r1=k===0?3.9:k===1?3.3:r0-0.17;fb.cap(a.x,a.y+oy-a.h,r0,b.x,b.y+oy-b.h,r1,M.BODY,2,L*0.2*(1-k/8),L*0.2*(1-(k+1)/8),0.15+k*0.36);
+           if(k%2===1&&k>=3&&k<8){const dx=b.x-a.x,dy=b.y-a.y-(b.h-a.h);fb.cap(a.x,a.y+oy-a.h,0.45,a.x-dx*0.9,a.y-dy*0.9+oy-a.h-1.1,0.1,M.CLAW2,3,0,0,1.5);}}
+         const e=n.P[8],g=Math.max(H.gape||0,this.puff>0.45?this.puff:0);V.head.call(this,fb,e.x+n.ax*1.2,e.y+n.ay*1.2+oy-e.h,n.ax,n.ay,g,H.tng||0,3+(i%2));hp[i]={x:e.x+n.ax*1.2,y:e.y+n.ay*1.2+oy-e.h,ax:n.ax,ay:n.ay};}
        {const h=this.pts[0],c=Math.cos(this.headAng),sn=Math.sin(this.headAng),H=this.heads[4],g=Math.max(H.gape||0,this.puff>0.45?this.puff:0);V.head.call(this,fb,h.x+c*1.6,h.y+sn*1.6+oy,c,sn,g,H.tng||0,9);hp[4]={x:h.x+c*1.6,y:h.y+sn*1.6+oy,ax:c,ay:sn};}},// the middle head on its own neck
      upd(dt){const V=this.sw,H=this.heads||(this.heads=[{},{},{},{},{}]),st=this.state;this.lunge=(this.lunge||0)+(((this.tg&&this.tg.lunged)?1:0)-(this.lunge||0))*Math.min(1,dt*8);
        for(let i=0;i<5;i++){const h=H[i];h.tt=(h.tt??rand(1,6))-dt;if(h.tt<0){h.tt=rand(2.5,6);h.tf=0.3;}if(h.tf>0){h.tf-=dt;h.tng=Math.sin(Math.PI*(1-h.tf/0.3));}else h.tng=0;// tongues flicking on their own
@@ -6183,6 +6183,7 @@ class Dragon extends Walker{
       beard:mix(mix(P.base,P.dark,0.5),P.beard,this.puff),tip:cool(P.light),eye:P.eye};}
   get fx(){return this.sw&&this.sw.fx;}
   get selfLit(){return!!(this.sw&&this.sw.selfLit);}
+  get seam(){return this.sw&&this.sw.seam||0;}// a skin may outline only real depth steps on one layer, so parts can grow out of each other seamlessly
   // a skin may repaint (paint), reshape (profile), redraw (draw / pre / post), colour its spikes and beard (spk), add effects (upd, extras, glow, onStartle) and swap sounds (snd)
   skinSnd(n){const S=this.sw&&this.sw.snd;return S&&S[n]||n;}
   radiusAt(t){const P=this.sw&&this.sw.profile;if(!P)return super.radiusAt(t);for(let i=1;i<P.length;i++){if(t<=P[i][0]){const a=P[i-1],b=P[i],k=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],k*k*(3-2*k));}}return P[P.length-1][1];}
