@@ -3373,7 +3373,8 @@ class Frog extends Pet{
         return P.body[q];
       case M.LIMB:return P.body[q];
       case M.TOE:return P.toe[q];
-      case M.EYE:return P.eye[q];
+      case M.EYE:return(V&&V.eye||P.eye)[q];// a skin may give its eyes their own colour
+      case M.PUPIL:if(V&&V.eye)return V.pupil||shade(V.eye[0],0.45);break;// and the slit pupil a deep shade of it, never black
       case M.LID:return P.body[q];
       case M.TONGUE:return PAL.tongue[q];
     }return INK;}
@@ -3551,7 +3552,7 @@ const SWATCHES={
     {id:'axanthic',name:'Axanthic blue',price:60,dot:['#2f9ab2','#c8347e'],outline:'#06141c',pal:{frog:{body:ramp('#0c3442','#17647a','#2f9ab2','#80d4e6'),bar:ramp('#5a7a82','#9ab8bc','#cfe2e0','#f4fbfa'),eye:ramp('#4a0a2a','#8a1a52','#c8347e','#f07ab4')}}},
     {id:'lime',name:'Lime',price:40,dot:['#a6d83a','#ee8a1e'],pal:{frog:{body:ramp('#3a5210','#6e9a1e','#a6d83a','#e2f98a'),eye:ramp('#5a2a04','#b05a0a','#ee8a1e','#ffc46a')}}},
     // an avocado: dark bumpy avocado skin, its back the cut half, pale yellow flesh greening toward the rind, a big glossy pit in the middle
-    {id:'avocado',name:'Avocado',tier:'vivid',dot:['#e8e07a','#6a4220'],outline:'#142008',
+    {id:'avocado',name:'Avocado',tier:'vivid',dot:['#e8e07a','#6a4220'],outline:'#142008',eye:ramp('#7a3c0a','#b8661a','#e8a034','#ffd890'),pupil:hex('#3a1c06'),
      S2:ramp('#1a3410','#2a5018','#3e7024','#5e9634'),F2:ramp('#c8c050','#e2da6a','#f4ee98','#fffbd2'),L2:ramp('#6a9a2a','#8cbc3a','#acd84e','#cdee7a'),P2:ramp('#4a2208','#7a3c12','#a85c22','#e8a46a'),
      Sk:ramp('#1a260a','#2c3e12','#465e1e','#62802e'),Fl:ramp('#9ab83a','#c8d860','#eaea8a','#fffcc0'),Pt:ramp('#3a1e08','#6a3a14','#9a5a26','#d4955a'),Pd:ramp('#3e5a14','#5e8424','#86b23a','#b8dc6a'),
      paint(m,q,s,l,x,y,f){const al=Math.abs(l);
@@ -3562,7 +3563,7 @@ const SWATCHES={
          return this.S2[q];}// smooth avocado skin
        if(m===M.LIMB||m===M.LID)return this.S2[q];if(m===M.TOE)return this.L2[clamp(q,1,3)];}},
     // a chocolate frog: glossy milk chocolate, wobbly drizzles of white chocolate across its back, gold-foil toes and strawberry-candy eyes
-    {id:'choco',name:'Chocolate frog',tier:'vivid',dot:['#86502a','#f4e8d0'],outline:'#1e0e06',
+    {id:'choco',name:'Chocolate frog',tier:'vivid',dot:['#86502a','#f4e8d0'],outline:'#1e0e06',eye:ramp('#8a5208','#c88a1a','#f2c040','#fff2a8'),pupil:hex('#3a1e0a'),
      C2:ramp('#3a1a0a','#5e3016','#8a4c24','#c48a54'),
      Ch:ramp('#3a1e0e','#5e3418','#86502a','#b07848'),Wc:ramp('#cfc0a0','#e8dcc0','#f6ecd8','#fffaf0'),Gd:ramp('#8a5a08','#c8901a','#f2c040','#fff2a8'),Sb:ramp('#8a1a3a','#d03a6a','#ff6a9a','#ffc0d8'),
      paint(m,q,s,l,x,y,f){
@@ -3570,7 +3571,7 @@ const SWATCHES={
          if(q===3&&l<-0.15)return this.C2[3];return this.C2[q];}// glossy chocolate
        if(m===M.LIMB||m===M.LID)return this.C2[Math.max(0,q-1)];if(m===M.TOE)return this.Gd[q];}},
     // a matryoshka: lacquer red with a cream apron down its back painted with a big folk flower and leaves in a gold scroll, a doll's face on its snout, blue edges dotted gold
-    {id:'matryoshka',name:'Matryoshka',tier:'vivid',dot:['#e02a34','#f4e4c4'],outline:'#3a0408',
+    {id:'matryoshka',name:'Matryoshka',tier:'vivid',dot:['#e02a34','#f4e4c4'],outline:'#3a0408',eye:ramp('#0e2a7a','#1a4ab0','#3a7ae6','#9ac4ff'),pupil:hex('#0a1640'),
      Rd:ramp('#6a0a12','#a8141e','#e02a34','#ff6a6a'),Cr:ramp('#c8b494','#e4d4b4','#f8ecd0','#fffaf0'),Gd:ramp('#8a5a08','#c8901a','#f2c040','#fff2a8'),Bl:ramp('#0e1e5a','#1a3a8a','#2a5ac0','#5a8aea'),Gn:ramp('#1a4a1a','#2a7a2a','#4aa83a','#8ad86a'),Pk:ramp('#b04a6a','#e06a8a','#ff9ab4','#ffd0dc'),
      paint(m,q,s,l,x,y,f){const al=Math.abs(l);
        if(m===M.BODY){if(s<3.7&&al<0.6){if(Math.hypot((s-2.5)/0.75,(al-0.34)/0.17)<1)return this.Pk[2];return this.Cr[clamp(q,1,3)];}// a doll's face with rosy cheeks
@@ -3581,7 +3582,7 @@ const SWATCHES={
        if(m===M.LIMB||m===M.LID)return this.Rd[q];if(m===M.TOE)return this.Gd[q];}},
     // a tin toy: the classic wind-up hopping frog, printed in bold lithograph green with yellow polka dots, a red stripe round its edge,
     // a crimped seam down its back where the tin halves meet, and a bright metal shine
-    {id:'tintoy',name:'Tin toy',tier:'vivid',dot:['#3aa83a','#ffd23a'],outline:'#0e2a0e',
+    {id:'tintoy',name:'Tin toy',tier:'vivid',dot:['#3aa83a','#ffd23a'],outline:'#0e2a0e',eye:ramp('#b08a08','#e0b414','#ffd23a','#fff0a0'),pupil:hex('#14400e'),
      Gn:ramp('#145a1a','#227a26','#3aa83a','#7ad86a'),Ye:ramp('#b08a08','#e0b414','#ffd23a','#fff0a0'),Rd:ramp('#7a0a10','#b8141c','#e8282e','#ff7a6a'),Mt:ramp('#5a6a5a','#9aa89a','#dce6dc','#ffffff'),
      paint(m,q,s,l,x,y,f){const al=Math.abs(l);
        if(m===M.BODY){if(al<0.06)return((s*1.25)%1<0.3)?this.Mt[3]:this.Gn[0];// a riveted seam
@@ -3590,62 +3591,80 @@ const SWATCHES={
          if(q>=2&&l<-0.2&&l>-0.42)return this.Mt[3];// a hard tin shine
          return this.Gn[q>=2?2:1];}// flat printed green
        if(m===M.LIMB||m===M.LID)return this.Gn[q>=2?2:1];if(m===M.TOE)return this.Rd[q>=2?2:1];}},
-    // the money toad of folk tales: gleaming gold with jade bands and a big jade coin on its back, red silk toes, a gold coin held in its mouth.
-    // Every landing shakes loose a couple of coins that flip, bounce, clink and spin before they fade; spooked, a whole shower of them
-    {id:'money',name:'Money toad',tier:'special',fx:'money',dot:['#eec040','#3ab87a'],outline:'#3a2604',
-     Gd:ramp('#7a5208','#b88a14','#eec040','#fff4b0'),Jd:ramp('#0e5a3a','#1a8a5a','#3ab87a','#8ae8b0'),Rd:ramp('#7a0a14','#b8141e','#e02a34','#ff6a6a'),
-     paint(m,q,s,l,x,y,f){const al=Math.abs(l);
-       if(m===M.BODY){if(s>4.5&&s<14&&al>0.78)return(Math.floor(s/2.0)%2)?this.Jd[q]:this.Gd[Math.max(1,q)];// jade bands down its flanks
-         {const d=Math.hypot((s-9.2)/2.6,l/0.42);if(d<1){if(Math.abs(s-9.2)<0.7&&Math.abs(l)<0.12)return this.Gd[1];return d>0.72?this.Jd[1]:this.Jd[Math.min(3,q+1)];}}// a big jade coin on its back, a square hole
-         if(q===3&&l<-0.2)return this.Gd[3];return this.Gd[Math.min(2,q)];}// gleaming gold
-       if(m===M.LIMB||m===M.LID)return this.Gd[Math.min(2,q)];if(m===M.TOE)return this.Rd[q];
-       if(m===M.F_GEM){const C=f.coinC;if(C){const dx=Math.abs(x+.5-C.x),dy=Math.abs(y+.5-C.y);if(dx<0.8&&dy<0.8)return this.Gd[0];}return q>=2?this.Gd[3]:this.Gd[2];}},// gold coins, a square hole in the one it holds
-     post(fb){if(this.tg||this.state==='grabbed')return;const[x,y]=this.L(8.3,0);this.coinC={x,y};fb.cap(x,y,2.1,x,y,2.1,M.F_GEM,4,0,0,1.2);},// the coin in its mouth
-     toss(n,v0){const C=this.coins||(this.coins=[]);const[mx,my]=this.L(8,0);for(let i=0;i<n;i++){if(C.length>26)break;const a=rand(TAU),v=rand(v0*0.5,v0);C.push({x:mx,y:my+this.h,h:this.h+2,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.6,vh:rand(30,55),sp:rand(TAU),w:rand(10,18),t:0,life:rand(2.2,3),b:0});}},
+    // the money toad of folk tales: polished gold that a gleam sweeps over, jade-green eyes, a red silk collar trimmed in gold round its neck,
+    // red silk toes and a gold coin held in its mouth. Every landing shakes loose coins that flip, bounce and clink;
+    // spooked, a whole shower of coins and gold ingots bursts out of it
+    {id:'money',name:'Money toad',tier:'special',fx:'money',dot:['#f2c43c','#3ccc8c'],outline:'#4a2604',
+     Gd:ramp('#7a4206','#b87a14','#e8b030','#ffe890'),Cn:ramp('#a87010','#f0c030','#ffe86a','#fffbd8'),Rd:ramp('#6a0810','#b0141e','#e42a32','#ff7e6e'),Ho:hex('#6a3a04'),
+     eye:ramp('#0a5a3a','#169460','#3ccc8c','#b0f8d4'),pupil:hex('#06301e'),
+     paint(m,q,s,l,x,y,f){
+       if(m===M.BODY){const ph=(f.t*0.45)%3;if(ph<1.2&&q>=1&&Math.abs(s*0.5-l*2-(ph/1.2*12-3))<0.32)return this.Gd[3];// now and then a gleam sweeps over the gold
+         if(s>5.0&&s<6.6)return(s<5.35||s>6.25)?this.Cn[clamp(q+1,2,3)]:this.Rd[q];// a red silk collar trimmed in gold
+         if(q===3&&l<-0.15)return this.Gd[3];return this.Gd[Math.min(2,q)];}// polished gold
+       if(m===M.LIMB||m===M.LID)return this.Gd[Math.min(2,q)];if(m===M.TOE)return this.Rd[Math.max(1,q)];
+       if(m===M.F_GEM){for(const C of f.coinsOn||[])if(Math.abs(x+.5-C.x)<0.75&&Math.abs(y+.5-C.y)<0.75)return this.Ho;return this.Cn[Math.max(1,q)];}},// bright gold coins, each with its square hole
+     post(fb){const on=this.coinsOn=[];if(this.tg||this.state==='grabbed'||this.state==='fall')return;const[x,y]=this.L(8.3,0);on.push({x,y});fb.cap(x,y,2.1,x,y,2.1,M.F_GEM,4,0,0,1.2);},// the coin in its mouth
+     toss(n,v0,ing=0){const C=this.coins||(this.coins=[]);const[mx,my]=this.L(6,0);for(let i=0;i<n;i++){if(C.length>30)break;const a=rand(TAU),v=rand(v0*0.5,v0);C.push({x:mx,y:my+this.h,h:this.h+2,vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.6,vh:rand(30,55),sp:rand(TAU),w:rand(10,18),t:0,life:rand(2.2,3),b:0,ing:i<ing});}},
      onLand(H,wet){if(H.len>4&&!wet){this.sw.toss.call(this,Math.random()<0.5?1:2,18);if(!this.preview)SFX.play('coinClink');}},
-     onStartle(){this.sw.toss.call(this,14,34);if(!this.preview)SFX.play('coinShower');},
+     onStartle(){this.sw.toss.call(this,16,36,4);if(!this.preview)SFX.play('coinShower');},
      upd(dt){for(const c of this.coins||[]){c.t+=dt;c.sp+=c.w*dt;if(c.h>0||c.vh>0){c.vh-=200*dt;c.h+=c.vh*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.h<=0){c.h=0;if(c.b<1){c.b++;c.vh=-c.vh*0.4;c.vx*=0.5;c.vy*=0.5;if(!this.preview&&Math.random()<0.5)SFX.play('coinClink');}else{c.vh=0;}}}else{c.w*=1-dt*1.6;}}
-       if(this.coins)this.coins=this.coins.filter(c=>c.t<c.life);},
-     extras(fb){const W=fb.w;for(const c of this.coins||[]){const fade=Math.min(1,(c.life-c.t)/0.5);// each coin flips as it flies and spins down on the ground
-         freshLayer(fb,()=>{const cw=Math.abs(Math.cos(c.sp));fb.box(c.x,c.y-c.h,0.5+1.4*cw,1.9,0,M.F_GEM,1,0,0,0,0.9);compositeFade(fb,this,fade);});
-         if(c.h>0.5)pmix(fb,c.x,c.y+1,hex('#20180a'),0.25*fade);if(Math.sin(c.sp*1.7)>0.92)pmix(fb,c.x-1,c.y-c.h-1,hex('#ffffff'),0.9*fade);}}},
-    // a lotus pond frog: jade with pink petal flanks and a lotus on its back. Every landing blooms a lotus under its feet that opens, then closes
-    // and fades (on water it blooms on a lily pad); spooked, a whirl of petals spirals up round it and drifts down
-    {id:'lotus',name:'Lotus pond',tier:'special',fx:'lotus',dot:['#4ab88a','#ff9ac4'],outline:'#0e3a2a',
-     Jd:ramp('#14503e','#24805e','#44b082','#8ae0b4'),Pk:ramp('#a83a6a','#e0609a','#ff9ac4','#ffd8ea'),Wt:ramp('#e8b4cc','#f8d4e4','#fff0f6','#ffffff'),Yl:ramp('#b08a10','#e8c02a','#ffe060','#fff4b0'),Pd:ramp('#1a5a1e','#2a8a2a','#4ab83a','#8ae06a'),
+       if(this.coins)this.coins=this.coins.filter(c=>c.t<c.life);
+       this.gl=(this.gl??rand(1,3))-dt;if(this.gl<0){this.gl=rand(1.5,3.5);const[x,y]=this.L(rand(-5,4),rand(-3.5,-0.5));this.glint={x,y,t:0};}if(this.glint)this.glint.t+=dt;},
+     extras(fb){for(const c of this.coins||[]){const fade=Math.min(1,(c.life-c.t)/0.5);// each coin flips as it flies and spins down on the ground; ingots tumble
+         freshLayer(fb,()=>{const cw=Math.abs(Math.cos(c.sp)),y=c.y-c.h;if(c.ing){const a=c.sp*0.3;fb.cap(c.x-Math.cos(a)*1.8,y-Math.sin(a)*1.8-0.6,0.9,c.x+Math.cos(a)*1.8,y+Math.sin(a)*1.8-0.6,0.9,M.F_GEM,1,0,0,0.5);fb.cap(c.x,y-0.2,1.5,c.x,y-0.2,1.5,M.F_GEM,1,0,0,0.3);fb.cap(c.x,y-1.3,0.9,c.x,y-1.3,0.9,M.F_GEM,1,0,0,1);}
+           else fb.box(c.x,y,0.5+1.5*cw,2.0,0,M.F_GEM,1,0,0,0,0.9);compositeFade(fb,this,fade);});
+         if(c.h>0.5)pmix(fb,c.x,c.y+1,hex('#20180a'),0.25*fade);if(Math.sin(c.sp*1.7)>0.92)pmix(fb,c.x-1,c.y-c.h-1,hex('#ffffff'),0.9*fade);}
+       const G=this.glint;if(G&&G.t<0.5){const k=Math.sin(G.t/0.5*Math.PI),R=Math.round(1+k*1.6);pmix(fb,G.x,G.y,hex('#ffffff'),k);for(let r=1;r<=R;r++){const a=k*(1-r/(R+1));for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])pmix(fb,G.x+dx*r,G.y+dy*r,hex('#fffbe0'),a);}}}},// a star glint
+    // a lotus pond frog: coloured like a lotus petal, white down its spine blushing to pink at its sides, sitting on lily-pad green legs,
+    // with golden lotus-pod eyes. Every hop blooms a lotus where it pushed off, so a trail of them opens behind it, then closes and fades
+    // (on water each on a lily pad); petals drift round it now and then, and spooked, a whirl of petals spirals up round it and drifts down
+    {id:'lotus',name:'Lotus pond',tier:'special',fx:'lotus',dot:['#ffb0d4','#44b848'],outline:'#5a1438',
+     Bs:ramp('#b8608a','#e690b6','#ffc4dc','#ffeaf4'),Pk:ramp('#a82a64','#e0548e','#ff8abc','#ffc8e0'),Wt:ramp('#e0b0c8','#f6d8e6','#fff2f8','#ffffff'),
+     Yl:ramp('#8a6a08','#d4a414','#ffd23c','#fff2a0'),Pd:ramp('#14502a','#228034','#44b848','#8ae07a'),
+     eye:ramp('#8a5a04','#d49a10','#ffcc30','#fff0a0'),pupil:hex('#4a2a04'),
      paint(m,q,s,l,x,y,f){const al=Math.abs(l);
-       if(m===M.BODY){if(al>0.74&&s>3.5)return this.Pk[Math.max(1,q)];// pink petal flanks
-         {const dx=s-9.0,dy=l*5.6,d=Math.hypot(dx,dy),th=Math.atan2(dy,dx);if(d<0.8)return this.Yl[2];if(d<3.0*(0.5+0.5*Math.abs(Math.cos(th*4))))return d<1.8?this.Wt[2]:this.Pk[2];}// a lotus on its back
-         return this.Jd[q];}
-       if(m===M.LIMB||m===M.LID)return this.Jd[q];if(m===M.TOE)return this.Pk[q];
-       if(m===M.F_PETAL)return this.Pk[q];if(m===M.F_SEED)return this.Wt[q];if(m===M.F_POLLEN)return this.Yl[q];if(m===M.LEAF1)return this.Pd[q];},
-     pre(fb){for(const b of this.blooms||[]){const u=b.t<0.5?b.t/0.5:b.t>b.life-0.8?Math.max(0,(b.life-b.t)/0.8):1,o=ease(u);if(o<0.05)continue;// each bloom, drawn under its feet
-         if(b.wet){fb.cap(b.x,b.y,6*Math.min(1,o*1.5),b.x,b.y,6*Math.min(1,o*1.5),M.LEAF1,0,0,0,0.3);}// a lily pad on water
-         else for(const sd of[-1,1])fb.cap(b.x,b.y,1.1,b.x+sd*5.6*o,b.y+1.4*o,0.7,M.LEAF1,0,0,0,0.4);// two leaves on land
-         for(let k=0;k<8;k++){const a=k/8*TAU+b.ph,L=4.6*o;fb.cap(b.x+Math.cos(a)*0.8,b.y+Math.sin(a)*0.6,1.2,b.x+Math.cos(a)*L,b.y+Math.sin(a)*L*0.7-1.0*o,0.9,M.F_PETAL,0,0,0,0.8);}// outer petals
-         for(let k=0;k<5;k++){const a=k/5*TAU+b.ph+0.3,L=2.8*o;fb.cap(b.x,b.y,0.9,b.x+Math.cos(a)*L,b.y+Math.sin(a)*L*0.7-1.8*o,0.7,M.F_SEED,0,0,0,1.4);}// inner petals, standing up
-         fb.cap(b.x,b.y-1.4*o,1.0*o,b.x,b.y-1.4*o,1.0*o,M.F_POLLEN,0,0,0,2.2);}},// its golden heart
-     onHop(H){const B=this.blooms||(this.blooms=[]);if(H.len<3)return;B.push({x:H.x0,y:H.y0,t:0,life:3.4,wet:!!H.swim,ph:rand(TAU)});if(B.length>6)B.shift();if(!this.preview)SFX.play('lotusBloom');},// a lotus blooms where it pushes off, so a trail of them opens behind it
-     onStartle(){for(let i=0;i<24;i++)MFX.add(this,{k:'petal',cx:this.x,cy:this.y-this.h,a0:i/18*TAU,w:rand(3,5)*(i%2?1:-1),r0:rand(2,5),up:rand(0.6,1),x:this.x,y:this.y,life:rand(2.2,2.8)});if(!this.preview)SFX.play('petalSwirl');},
-     upd(dt){for(const b of this.blooms||[])b.t+=dt;if(this.blooms)this.blooms=this.blooms.filter(b=>b.t<b.life);MFX.step(this,dt);},
+       switch(m){case M.BODY:{const dx=s-9.4,dy=l*5.6,r=Math.hypot(dx,dy),th=Math.atan2(dy,dx),e=Math.abs(fract(th/TAU*8+0.5)-0.5)*2,R=r/(6.2-e*0.9);// its back opens like a lotus: petals fanning out from the middle,
+           if(R>0.62)return e>0.8&&R<0.95?this.Pk[Math.max(0,q-1)]:this.Pk[q];if(R>0.34)return e>0.86?this.Bs[Math.max(0,q-1)]:this.Bs[q];return this.Wt[q];}// white at the heart, pink at the tips
+         case M.LID:return this.Bs[q];case M.LIMB:return this.Pd[q];case M.TOE:return this.Pd[Math.min(3,q+1)];// lily-pad green legs
+         case M.F_PETAL:return s<0.42?this.Wt[Math.max(1,q)]:this.Pk[q];// petals: pale at the heart, pink at the tips
+         case M.F_SEED:return s<0.55?this.Wt[Math.min(3,q+1)]:this.Pk[q>=2?3:2];// the cup of standing petals
+         case M.F_POLLEN:return this.Yl[q];case M.LEAF1:return this.Pd[q];}},
+     bloom(fb,x,y,o,R,ph,c,me){if(o<0.05)return;const sc=me?this.sc:1;R*=sc;// a lotus: wide pink-tipped petals fanned out, a cup of pale petals standing up, a golden pod
+       fb.cap(x,y,R*0.62*o,x,y,R*0.62*o,M.F_PETAL,c,0.3,0.3,0);for(let k=0;k<6;k++){const a=k/6*TAU+ph,L=R*o,ex=x+Math.cos(a)*L,ey=y+Math.sin(a)*L*0.75;fb.cap(x+Math.cos(a)*R*0.3*o,y+Math.sin(a)*R*0.22*o,1.9*sc*o,ex,ey-0.4*o,1.0*sc*o,M.F_PETAL,c,0,1,0.3+0.3*Math.sin(a));}
+       for(let k=0;k<5;k++){const a=k/5*TAU+ph+0.6,L=R*0.42*o,ex=x+Math.cos(a)*L,ey=y+Math.sin(a)*L*0.6-R*0.45*o;fb.cap(x+Math.cos(a)*0.6,y+Math.sin(a)*0.45,1.3*sc*o,ex,ey,0.9*sc*o,M.F_SEED,c+1,0,1,0.6+0.5*Math.sin(a));}
+       const py=y-R*0.3*o,pr=(R*0.22+0.4)*o;fb.cap(x,py,pr,x,py,pr,M.F_POLLEN,c+2,0,0,1.6);},
+     pre(fb){const V=this.sw;for(const b of this.blooms||[]){const u=b.t<0.5?b.t/0.5:b.t>b.life-0.8?Math.max(0,(b.life-b.t)/0.8):1,o=ease(u);if(o<0.05)continue;// each bloom on the ground where it pushed off
+         if(b.wet){fb.cap(b.x,b.y,6.5*Math.min(1,o*1.5),b.x,b.y,6.5*Math.min(1,o*1.5),M.LEAF1,0,0,0,0.3);}// a lily pad on water
+         else for(const sd of[-1,1])fb.cap(b.x,b.y,1.2,b.x+sd*6.2*o,b.y+1.6*o,0.8,M.LEAF1,0,0,0,0.4);// two leaves on land
+         V.bloom.call(this,fb,b.x,b.y,o,5.4,b.ph,0);}},
+     onHop(H){const B=this.blooms||(this.blooms=[]);if(H.len<3)return;B.push({x:H.x0,y:H.y0,t:0,life:3.4,wet:!!H.swim,ph:rand(TAU)});if(B.length>6)B.shift();if(!this.preview)SFX.play('lotusBloom');},
+     onStartle(){for(let i=0;i<26;i++)MFX.add(this,{k:'petal',cx:this.x,cy:this.y-this.h,a0:i/18*TAU,w:rand(3,5)*(i%2?1:-1),r0:rand(2,5),up:rand(0.6,1),x:this.x,y:this.y,life:rand(2.2,2.8)});if(!this.preview)SFX.play('petalSwirl');},
+     upd(dt){for(const b of this.blooms||[])b.t+=dt;if(this.blooms)this.blooms=this.blooms.filter(b=>b.t<b.life);
+       this.pdT=(this.pdT??rand(1,3))-dt;if(this.pdT<0&&this.state!=='grabbed'){this.pdT=rand(2.5,5);const[x,y]=this.L(rand(-4,2),0);MFX.add(this,{k:'petal',cx:x,cy:y-2,a0:rand(TAU),w:rand(0.6,1.2)*(Math.random()<0.5?1:-1),r0:2,up:0.25,x,y,life:2.6});}// a petal drifts off now and then
+       MFX.step(this,dt);},
      extras(fb){MFX.draw(fb,this);}},
-    // pop rocks: a candy frog speckled with sugar crystals, fizzing with tiny pops all the time; every hop and landing crackles with candy sparks,
+    // pop rocks: a frog made of rock candy, its body cut into big glossy sugar-crystal facets in pink, violet and sky blue that catch the light,
+    // ice-blue sugar eyes; it fizzes with tiny pops all the time, every hop and landing crackles out candy sparks,
     // and spooked it goes off like a fizz-bomb of sparks and candy shards
     {id:'poprocks',name:'Pop rocks',tier:'special',fx:'poprocks',selfLit:1,dot:['#ff4aa8','#4ae0ff'],outline:'#3a0a3a',
-     Pk:ramp('#8a1a5a','#d02a86','#ff4aa8','#ff9ad2'),Vi:ramp('#3a1a7a','#5a2ab8','#8a4ae8','#c09aff'),Cy:ramp('#0a7a9a','#14b4d8','#4ae0ff','#b0f4ff'),Ye:ramp('#b08a08','#e8c014','#ffe84a','#fff8b0'),
+     Pk:ramp('#8a1a5a','#d02a86','#ff5aae','#ffb4dc'),Vi:ramp('#3e1a80','#6a34c8','#9a64f0','#d4b8ff'),Cy:ramp('#0a5a8a','#1496d0','#4ad0ff','#c0f2ff'),
+     eye:ramp('#1a6a9a','#3aaee0','#8ae8ff','#ffffff'),pupil:hex('#123a6a'),
      C:['#ff4aa8','#4ae0ff','#ffe84a','#8aff6a','#c09aff','#ffffff'].map(hex),
-     paint(m,q,s,l,x,y,f){const al=Math.abs(l);
-       if(m===M.BODY){const tt=f.t;for(let k=0;k<4;k++){const u=5.5+k*2.4,v=(k%2?0.35:-0.3),tw=Math.sin(tt*3+k*1.9);if(tw>0.2&&Math.hypot((s-u)/0.9,(l-v)/0.13)<1)return Math.hypot((s-u)/0.45,(l-v)/0.07)<1?hex('#ffffff'):this.Cy[3];}// a few big sugar crystals twinkling
-         if(al>0.8&&s>4)return(Math.floor(s/2.2)%2)?this.Cy[clamp(q,1,3)]:this.Ye[clamp(q,1,3)];// candy stripes round its sides
-         if(q===3&&l<-0.2)return hex('#ffd6ec');return s/14>0.55?this.Vi[q]:this.Pk[q];}// glossy hard candy, hot pink running to violet
-       if(m===M.LIMB||m===M.LID)return this.Pk[q];if(m===M.TOE)return this.Cy[q];},
+     paint(m,q,s,l,x,y,f){
+       if(m===M.BODY||m===M.LIMB||m===M.LID){const[e,id]=salVoro(s,l*(m===M.BODY?5.2:3),3.8,m*7);const h=hash(id,m*3+1),R=m!==M.BODY?this.Vi:h<0.78?this.Pk:this.Vi;// big glossy sugar-crystal facets, pink with a few violet
+         if(f.twk&&f.twk.id===id&&m===M.BODY&&f.twk.t<0.4)return R[3];
+         if(e<0.1&&q>=1)return R[Math.min(3,q+1)];// a bright edge where facets meet
+         return R[clamp(q-1+Math.floor(hash(id,9)*2.2),0,3)];}// each facet tilted its own way to the light
+       if(m===M.TOE)return this.Cy[Math.max(1,q)];},
      pop(n,x,y,v,L=0.6){for(let i=0;i<n;i++){const a=rand(TAU),s2=rand(v*0.4,v);MFX.add(this,{k:'csp',x:x+Math.cos(a)*3,y:y+Math.sin(a)*2,vx:Math.cos(a)*s2,vy:Math.sin(a)*s2*0.75-8,c:this.sw.C[Math.floor(rand(6))],life:rand(L*0.5,L)});}},
      onHop(H){const[x,y]=this.L(-3,0);this.sw.pop.call(this,9,x,y,45);if(!this.preview)SFX.play('popCrackle');},
      onLand(H){this.sw.pop.call(this,12,this.x,this.y,50);if(!this.preview)SFX.play('popCrackle');},
      onStartle(){const V=this.sw,y0=this.y-this.h;V.pop.call(this,40,this.x,y0,90,0.9);for(let i=0;i<14;i++){const a=rand(TAU),v=rand(20,42);MFX.add(this,{k:'shard',x:this.x,y:this.y,h:this.h+3,vh:rand(25,45),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.6,c:V.C[Math.floor(rand(5))],life:rand(1.8,2.6)});}if(!this.preview)SFX.play('popBurst');},
-     upd(dt){this.fz=(this.fz||0)-dt;if(this.fz<0){this.fz=rand(0.12,0.35);const[x,y]=this.L(rand(-4,6),rand(-4,4));this.sw.pop.call(this,2,x,y,12);this.fl={x,y,t:0};if(!this.preview&&Math.random()<0.15)SFX.play('popCrackle');}// fizzing all the time
-       if(this.fl)this.fl.t+=dt;MFX.step(this,dt);},
-     extras(fb){MFX.draw(fb,this);const F=this.fl;if(F&&F.t<0.08)pset(fb,F.x,F.y,hex('#ffffff'));},
+     upd(dt){this.fz=(this.fz||0)-dt;if(this.fz<0){this.fz=rand(0.12,0.35);const[x,y]=this.L(rand(-5,5),rand(-3.5,3.5));this.sw.pop.call(this,2,x,y,12);if(Math.random()<0.4)this.fl={x,y,t:0};if(!this.preview&&Math.random()<0.15)SFX.play('popCrackle');}// fizzing all the time
+       if(this.fl)this.fl.t+=dt;
+       this.tkT=(this.tkT??0.5)-dt;if(this.tkT<0){this.tkT=rand(0.4,1.1);this.twk={id:salVoro(rand(3,13),rand(-0.6,0.6)*5.2,3.8,M.BODY*7)[1],t:0};}if(this.twk)this.twk.t+=dt;// a facet flashes as it catches the light
+       MFX.step(this,dt);},
+     extras(fb){MFX.draw(fb,this);const F=this.fl;if(F&&F.t<0.35){const k=Math.sin(F.t/0.35*Math.PI);pmix(fb,F.x,F.y,hex('#ffffff'),k);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]])pmix(fb,F.x+dx,F.y+dy,hex('#ffffff'),k*0.6);}},// a sparkle where it pops
      glow(fb,night){const k=0.3+night*0.9;for(const p of this.fxp||[])if(p.k==='csp'){const a=1-p.t/p.life,c=p.c;padd(fb,p.x,p.y,(c&255)*0.4*a*k,(c>>8&255)*0.4*a*k,(c>>16&255)*0.4*a*k);}}},
     // the anglerfrog: a big deep-sea frog in midnight indigo, a needle-toothed grin across its front, milky deep-sea eyes, glowing spots down its flanks,
     // and a long lure arching from its head to a glowing bulb that bobs, lights the ground and draws drifting glowing plankton in toward it
