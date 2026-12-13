@@ -3707,7 +3707,7 @@ const SWATCHES={
      post(fb){const sc=this.sc,t=this.t;
        for(const[u,v,r,a]of[[-2.6,-1.6,2.6,0.6],[-1.0,2.0,2.1,2.2]]){const[x,y]=this.L(u,v);fb.cap(x,y,r*sc,x,y,r*sc,M.LEAF1,4,0,0,0.4);const[nx,ny]=this.L(u+Math.cos(a)*r,v+Math.sin(a)*r);fb.cap(x,y,0.3*sc,nx,ny,0.5*sc,M.CLAW2,4,0,0,1.2);}// lily pads growing on its back, each with its notch
        {const[x,y]=this.L(-2.6,-1.6);for(let k=0;k<6;k++){const a=k/6*TAU;fb.cap(x,y,0.6*sc,x+Math.cos(a)*1.4*sc,y+Math.sin(a)*1.0*sc-0.8*sc,0.45*sc,M.F_PETAL,5,0,0,1);}fb.cap(x,y-0.9*sc,0.5*sc,x,y-0.9*sc,0.5*sc,M.F_SEED,5,0,0,2);}// a little pink flower on one
-       for(const[v,h]of[[-2.4,6.0],[-1.2,7.6],[0,8.6],[1.2,7.6],[2.4,6.0]]){const[x,y]=this.L(1.6,v*0.6),sw=Math.sin(t*1.3+v)*0.5*sc,tx=x+v*1.9*sc+sw,ty=y-h*sc;// a crown of cattails fanned out over its head
+       for(const[v,h]of[[-2.4,6.0],[-1.2,7.4],[0,8.2],[1.2,7.4],[2.4,6.0]]){const[x,y]=this.L(-1.2,v*0.7),[bx,by]=this.L(-1.2-h*0.62,v*1.7),sw=Math.sin(t*1.3+v)*0.5*sc,tx=bx+sw,ty=by-h*0.55*sc;// a crown of cattails rooted behind its head, fanned back over its shoulders so its face stays clear
          fb.cap(x,y,0.45*sc,tx,ty,0.32*sc,M.CLAW,5,0,0,1);const dx=(tx-x)/h,dy=(ty-y)/h;fb.cap(tx-dx*2.6,ty-dy*2.6,0.85*sc,tx-dx*0.2,ty-dy*0.2,0.8*sc,M.F_GEM,6,0,0,1.2);fb.cap(tx,ty,0.2*sc,tx+dx*1.2,ty+dy*1.2,0.12*sc,M.CLAW,6,0,0,1);}
        for(let k=-2;k<=2;k++){const[x,y]=this.L(6.8-Math.abs(k)*0.5,k*1.5),L=(3.0+Math.abs(Math.sin(k*1.7))*2.0)*sc,sw=Math.sin(t*1.8+k)*0.6;fb.cap(x,y,0.55*sc,x+sw,y+L,0.35*sc,M.F_POLLEN,4,0,0,1);}// shaggy moss hanging from its jaw
        const B=this.bel||0;if(B>0.02){const[x,y]=this.L(7.4,0),r=(1+B*3.6)*sc;fb.cap(x,y+1.2*sc,r,x,y+1.2*sc,r,M.F_SEED,5,0,0,1.6);}},// its throat sac swelling as it bellows
