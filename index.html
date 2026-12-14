@@ -1872,6 +1872,15 @@ const SFX=(()=>{
     boatSplash:()=>{noise(0.35,{filter:'bandpass',freq:1600,to:400,q:0.8,gain:0.06});tone(380,0.12,{type:'sine',to:140,gain:0.03,delay:0.03});},
     neonZap:()=>{tone(2200,0.16,{type:'square',to:500,gain:0.016});arp([659,988,1319],0.045,{type:'square',gain:0.012,dur:0.12,delay:0.05});},
     lanternFlash:()=>{tone(1320,0.7,{type:'sine',gain:0.03});tone(1980,0.6,{type:'sine',gain:0.016,delay:0.06});tone(2640,0.5,{type:'triangle',gain:0.008,delay:0.12});},
+    mantaWhoosh:()=>{noise(0.8,{filter:'bandpass',freq:260,to:900,q:0.8,gain:0.06,attack:0.2});noise(0.5,{filter:'lowpass',freq:500,to:200,gain:0.04,delay:0.35,attack:0.1});},
+    mantaSplash:()=>{noise(0.7,{filter:'bandpass',freq:1400,to:250,q:0.6,gain:0.09});tone(140,0.35,{type:'sine',to:55,gain:0.06});noise(0.4,{filter:'highpass',freq:3500,gain:0.025,delay:0.15});for(let k=0;k<4;k++)noise(0.06,{filter:'bandpass',freq:2400+k*300,q:2,gain:0.02,delay:0.25+k*0.09});},
+    mantaGulp:()=>{tone(220,0.09,{type:'sine',to:120,gain:0.04});tone(330,0.07,{type:'sine',to:520,gain:0.02,delay:0.08});noise(0.15,{filter:'lowpass',freq:700,gain:0.02});},
+    tielChirp:()=>{tone(2500,0.09,{to:3500,gain:0.032,vib:[32,70]});tone(3400,0.13,{delay:0.12,to:2600,gain:0.032,vib:[32,70]});},
+    tielWhistle:()=>{const k=Math.floor(Math.random()*3);if(k===2){tone(1150,0.22,{to:2700,gain:0.03,attack:0.03});tone(2700,0.4,{delay:0.34,to:1050,gain:0.03,attack:0.03});return;}
+      const N=k?[1319,1568,1760,2093,1760]:[1568,1760,1976,1760,1568,1319];N.forEach((f,i)=>tone(f,0.15,{delay:i*0.16,gain:0.028,vib:[6,16],attack:0.025,to:f*1.012}));},
+    tielSquawk:()=>{tone(1900,0.22,{type:'sawtooth',to:1450,gain:0.022,vib:[45,180]});tone(2450,0.2,{type:'square',to:1800,gain:0.01,vib:[38,150]});noise(0.18,{filter:'bandpass',freq:2600,q:1.2,gain:0.03});},
+    tielFlap:()=>{for(let k=0;k<3;k++)noise(0.07,{filter:'lowpass',freq:900-k*60,gain:0.05-k*0.007,delay:k*0.12});},
+    tielGrind:()=>{for(let k=0;k<7;k++)noise(0.02,{delay:k*0.045+Math.random()*0.012,filter:'bandpass',freq:3200,q:2,gain:0.014});},
     spoutWhoosh:()=>{noise(0.9,{filter:'bandpass',freq:300,to:2600,q:0.7,gain:0.07,attack:0.25});noise(0.7,{filter:'bandpass',freq:2600,to:600,q:0.9,gain:0.035,attack:0.1,delay:0.45});},
     spoutSplash:()=>{noise(0.5,{filter:'bandpass',freq:1800,to:300,q:0.7,gain:0.07});tone(220,0.25,{type:'sine',to:70,gain:0.04,delay:0.02});noise(0.3,{filter:'highpass',freq:4000,gain:0.02,delay:0.12});},
     spoutBurble:()=>{arp([196,247,294,233],0.07,{type:'sine',gain:0.025,dur:0.12});noise(0.4,{filter:'lowpass',freq:500,gain:0.025,attack:0.1});},
@@ -2017,7 +2026,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={spoutWhoosh:1,spoutSplash:0.3,spoutBurble:3,spoutThunder:6,boatRev:0.8,boatSplash:0.3,neonZap:0.4,lanternFlash:0.8,anglerPing:6,anglerBloop:0.15,anglerChomp:0.3,swampBellow:4,swampSquelch:0.2,swampBurble:5,coinClink:0.06,coinShower:1,lotusBloom:0.4,petalSwirl:1,popCrackle:0.08,popBurst:1,hydraRoar:1.5,hydraHiss:1,hydraSnap:0.2,hydraGurgle:5,solarFlare:1.5,sunCharged:4,foxYelp:0.6,foxfireCrackle:0.4,foxHiss:1.2,basiliskHiss:1,frillRattle:1,basiliskGrowl:6,suitHiss:1,moonStep:0.12,jetPuff:0.5,radioBeep:4,bubbleBlow:0.15,bubblePop:0.06,bubbleBurst:1,boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={mantaWhoosh:1.2,mantaSplash:0.5,mantaGulp:0.3,tielChirp:0.5,tielWhistle:3,tielSquawk:0.4,tielFlap:0.3,tielGrind:2,spoutWhoosh:1,spoutSplash:0.3,spoutBurble:3,spoutThunder:6,boatRev:0.8,boatSplash:0.3,neonZap:0.4,lanternFlash:0.8,anglerPing:6,anglerBloop:0.15,anglerChomp:0.3,swampBellow:4,swampSquelch:0.2,swampBurble:5,coinClink:0.06,coinShower:1,lotusBloom:0.4,petalSwirl:1,popCrackle:0.08,popBurst:1,hydraRoar:1.5,hydraHiss:1,hydraSnap:0.2,hydraGurgle:5,solarFlare:1.5,sunCharged:4,foxYelp:0.6,foxfireCrackle:0.4,foxHiss:1.2,basiliskHiss:1,frillRattle:1,basiliskGrowl:6,suitHiss:1,moonStep:0.12,jetPuff:0.5,radioBeep:4,bubbleBlow:0.15,bubblePop:0.06,bubbleBurst:1,boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -2160,6 +2169,17 @@ class FB{
       if(!inside)continue;let nx=0,ny=0;if(dm<bev&&dm>1e-6){const f=(1-dm/bev)*0.8;nx=-enx/dm*f;ny=-eny/dm*f;}
       const k=base+Math.sqrt(Math.max(0,1-nx*nx-ny*ny)),i=y*w+x;if(M[i]&&K[i]>=k)continue;
       let t=((px-ax)*dx+(py-ay)*dy)/L2;t=t<0?0:t>1?1:t;M[i]=mat;this.cls[i]=cls;K[i]=k;this.nx[i]=nx;this.ny[i]=ny;this.ss[i]=t;this.ll[i]=0;}}
+    this.touch(x0,y0,x1,y1);
+  }
+  // a lit triangle that carries its own surface coords: s and l are given at each corner and blended across it, z is a depth
+  // per pixel (0..4, higher wins within the class) and nx, ny the facet's normal. A bending sheet (a manta's wings) is drawn as a
+  // mesh of these and painted in its own body space, however it's flexed
+  tri(ax,ay,az,as,al,bx,by,bz,bs,bl,cx,cy,cz,cs,cl,mat,cls,nx,ny){
+    const w=this.w,h=this.h,x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
+    if(x0>x1||y0>y1)return;const D=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(D)<1e-6)return;const M=this.mat,K=this.key,base=cls*4;
+    for(let y=y0;y<=y1;y++){const py=y+.5;for(let x=x0;x<=x1;x++){const px=x+.5,wb=((px-ax)*(cy-ay)-(py-ay)*(cx-ax))/D,wc=((bx-ax)*(py-ay)-(by-ay)*(px-ax))/D,wa=1-wb-wc;
+      if(wa<-1e-6||wb<-1e-6||wc<-1e-6)continue;const k=base+Math.min(3.95,Math.max(0,wa*az+wb*bz+wc*cz)),i=y*w+x;if(M[i]&&K[i]>=k)continue;
+      M[i]=mat;this.cls[i]=cls;K[i]=k;this.nx[i]=nx;this.ny[i]=ny;this.ss[i]=wa*as+wb*bs+wc*cs;this.ll[i]=wa*al+wb*bl+wc*cl;}}
     this.touch(x0,y0,x1,y1);
   }
   // oriented rectangle with bevelled edges (chunky carved blocks); same channels as cap()
@@ -2544,6 +2564,12 @@ const SPECIES={
   wisp:{label:"Will-o'-wisp",latin:'Ignis fatuus',
     blurb:'A living flame of foxfire. Floats and flickers, glows in the dark and absorbs its food in a flare of sparks. Hates water.',
     names:['Flicker','Ember','Lumen','Wick','Glim','Foxfire','Pip','Spark'],outline:'#0a1240'},
+  manta:{label:'Manta ray',latin:'Mobula birostris',
+    blurb:'A great dark diamond of a fish with white shoulder patches. Glides on slow wingbeats, banks into its turns, turns somersaults while it feeds and leaps clean out of the water when spooked.',
+    names:['Kite','Domino','Oreo','Glider','Velvet','Comet','Wave','Batty'],outline:'#0e1828'},
+  tiel:{label:'Cockatiel',latin:'Nymphicus hollandicus',
+    blurb:'A little grey parrot with a sunny face and orange cheeks. Its crest shows how it feels. Whistles tunes, bobs its head to music, loves a shower and bows its head for scritches.',
+    names:['Kiwi','Mango','Tiki','Biscuit','Pickles','Sunny','Peaches','Cheddar'],outline:'#30343c'},
   chick:{label:'Baby chick',latin:'Gallus gallus (very small)',
     blurb:'A round puff of yellow fluff. Trots about bobbing its head, pecks at everything, peeps a lot and follows your hand around like a duckling.',
     names:['Peep','Nugget','Sunny','Puff','Butter','Chirp','Pip','Mochi'],outline:'#3a2604'},
@@ -2571,6 +2597,8 @@ const DIET={
   frog:{fly:9,cricket:6,waxworm:7,worm:4,roach:5,snail:0,fruit:0,egg:0,greens:0,bloodworm:6,shrimp:3,minnow:5,moonberry:0,geode:0},
   fuzzworm:{gummy:10,fruit:8,grape:8,honey:7,stars:7,moonberry:6,flower:5,butter:4,seeds:3},
   wisp:{firefly:10,moonberry:9,stars:9,geode:5,flower:3,honey:3,gummy:4},
+  manta:{shrimp:10,bloodworm:10,stars:8,minnow:4,egg:3,worm:3,moonberry:3,waxworm:2,gummy:2},
+  tiel:{seeds:10,greens:8,fruit:7,grape:6,moonberry:6,flower:5,egg:4,stars:4,worm:3,gummy:2},
   chick:{seeds:10,worm:9,waxworm:9,cricket:7,greens:6,grape:5,fruit:5,flower:3,gummy:3,fly:3,roach:2},
   dart:{fly:10,cricket:6,waxworm:5,worm:3,roach:3,snail:0,fruit:0,egg:0,greens:0,bloodworm:6,shrimp:2,minnow:0,moonberry:0,geode:0},
   lizard:{cricket:9,roach:8,waxworm:8,worm:6,fly:4,snail:3,fruit:3,egg:0,greens:2,bloodworm:3,shrimp:0,minnow:0,moonberry:3,geode:0},
@@ -2600,9 +2628,9 @@ const CRUMB={cricket:hex('#6a4a2a'),worm:hex('#c89a4a'),waxworm:hex('#f0e0c0'),s
 Object.assign(CRUMB,{seeds:hex('#d8b870'),firefly:hex('#c8e860'),gummy:hex('#ff5a6a')});
 // Hunting styles: how long they stalk, how close before they commit, and how they rush.
 const HUNT={shark:{st:[0.6,1.5],near:30,rush:'run'},nudi:{st:[0,0.2],near:80,rush:'slow'},mush:{st:[0.4,1.2],near:20,rush:'walk'},puffer:{st:[0.3,1.0],near:26,rush:'walk'},bee:{st:[0.1,0.5],near:40,rush:'walk'},lizard:{st:[0.3,1.4],near:42,rush:'run'},salamander:{st:[0.6,2.0],near:28,rush:'run'},snake:{st:[0.8,2.2],near:32,rush:'run'},
-  chameleon:{st:[1.0,2.4],near:40,rush:'run'},dragon:{st:[0.5,1.6],near:36,rush:'run'},gecko:{st:[0.8,2.0],near:30,rush:'run'},slime:{st:[0.2,0.8],near:40,rush:'run'},axolotl:{st:[0.3,1.0],near:26,rush:'run'},millipede:{st:[0,0],near:0,rush:'walk'},frog:{st:[0.2,1.0],near:40,rush:'run'},dart:{st:[0.1,0.6],near:30,rush:'run'},chick:{st:[0.1,0.5],near:28,rush:'run'},wisp:{st:[0.2,0.6],near:40,rush:'walk'},fuzzworm:{st:[0.1,0.5],near:30,rush:'run'},tarantula:{st:[0.6,1.8],near:40,rush:'pounce',ambush:true},scorpion:{st:[0.5,1.6],near:36,rush:'pounce',ambush:true},kraken:{st:[0.2,0.7],near:44,rush:'run'},cuttle:{st:[0.9,2.0],near:32,rush:'run'},golem:{st:[0,0.3],near:60,rush:'walk'},
+  chameleon:{st:[1.0,2.4],near:40,rush:'run'},dragon:{st:[0.5,1.6],near:36,rush:'run'},gecko:{st:[0.8,2.0],near:30,rush:'run'},slime:{st:[0.2,0.8],near:40,rush:'run'},axolotl:{st:[0.3,1.0],near:26,rush:'run'},millipede:{st:[0,0],near:0,rush:'walk'},frog:{st:[0.2,1.0],near:40,rush:'run'},dart:{st:[0.1,0.6],near:30,rush:'run'},tiel:{st:[0.1,0.6],near:28,rush:'run'},manta:{st:[0,0.4],near:34,rush:'run'},chick:{st:[0.1,0.5],near:28,rush:'run'},wisp:{st:[0.2,0.6],near:40,rush:'walk'},fuzzworm:{st:[0.1,0.5],near:30,rush:'run'},tarantula:{st:[0.6,1.8],near:40,rush:'pounce',ambush:true},scorpion:{st:[0.5,1.6],near:36,rush:'pounce',ambush:true},kraken:{st:[0.2,0.7],near:44,rush:'run'},cuttle:{st:[0.9,2.0],near:32,rush:'run'},golem:{st:[0,0.3],near:60,rush:'walk'},
   crab:{st:[0,0.5],near:30,rush:'run'},turtle:{st:[0,0],near:0,rush:'walk'},gsnail:{st:[0,0],near:0,rush:'walk'}};
-const BITER={fuzzworm:{iv:.35,snd:'slurp',t:1.2},wisp:{iv:.5,snd:'tink2',t:1.6},chick:{iv:.28,snd:'peck',t:1.0},shark:{iv:.35,snd:'chomp',t:1.4},nudi:{iv:.8,snd:'plip',t:3},mush:{iv:.5,snd:'chew',t:2.4},puffer:{iv:.4,snd:'crunch',t:2.2},bee:{iv:.55,snd:'plip',t:2.4},crab:{iv:.62,snd:'snap',t:2.6},turtle:{iv:.6,snd:'chomp',t:2.4},gsnail:{iv:.9,snd:'squelch',t:3.2},tarantula:{iv:.35,snd:'chew',t:2.2},scorpion:{iv:.42,snd:'snap',t:2.4},kraken:{iv:.4,snd:'chew',t:2.2},cuttle:{iv:.45,snd:'chew',t:2},golem:{iv:.55,snd:'chomp',t:2.6}};
+const BITER={manta:{iv:.45,snd:'mantaGulp',t:1.7},fuzzworm:{iv:.35,snd:'slurp',t:1.2},tiel:{iv:.3,snd:'peck',t:1.4},wisp:{iv:.5,snd:'tink2',t:1.6},chick:{iv:.28,snd:'peck',t:1.0},shark:{iv:.35,snd:'chomp',t:1.4},nudi:{iv:.8,snd:'plip',t:3},mush:{iv:.5,snd:'chew',t:2.4},puffer:{iv:.4,snd:'crunch',t:2.2},bee:{iv:.55,snd:'plip',t:2.4},crab:{iv:.62,snd:'snap',t:2.6},turtle:{iv:.6,snd:'chomp',t:2.4},gsnail:{iv:.9,snd:'squelch',t:3.2},tarantula:{iv:.35,snd:'chew',t:2.2},scorpion:{iv:.42,snd:'snap',t:2.4},kraken:{iv:.4,snd:'chew',t:2.2},cuttle:{iv:.45,snd:'chew',t:2},golem:{iv:.55,snd:'chomp',t:2.6}};
 const PREY_NAME=Object.fromEntries(Object.entries(FOODS).map(([k,v])=>[k,v.name]));
 
 // =====================================================================
@@ -2938,6 +2966,8 @@ const MIND={
   frog:{sight:[110,3.0,1.0],motionOnly:true,smell:12,vib:0,think:0.3,cur:0.4,bold:0.4,smart:0.4,focus:0.7,energy:0.4,patience:0.9},
   fuzzworm:{sight:[150,3.0,1.2],smell:12,vib:20,think:0.3,cur:0.9,bold:0.7,smart:0.3,focus:0.5,energy:0.9,patience:0.4},
   wisp:{sight:[160,3.4,1.0],smell:0,vib:0,think:0.7,cur:0.9,bold:0.6,smart:0.7,focus:0.6,energy:0.6,patience:0.7},
+  manta:{sight:[150,3.0,1.4],smell:25,vib:30,think:0.6,cur:0.95,bold:0.6,smart:0.85,focus:0.5,energy:0.6,patience:0.6},
+  tiel:{sight:[140,2.8,1.4],smell:8,vib:20,think:0.5,cur:0.9,bold:0.55,smart:0.75,focus:0.5,energy:0.7,patience:0.5},
   chick:{sight:[140,2.8,1.4],smell:10,vib:20,think:0.4,cur:0.85,bold:0.35,smart:0.3,focus:0.5,energy:0.85,patience:0.4},
   dart:{sight:[100,3.0,1.0],motionOnly:true,smell:10,vib:0,think:0.25,cur:0.7,bold:0.7,smart:0.4,focus:0.8,energy:0.8,patience:0.6},
   tarantula:{sight:[30,3.0,1.3],smell:14,vib:85,think:0.6,cur:0.35,bold:0.7,smart:0.65,focus:0.85,energy:0.35,patience:0.9},
@@ -4658,6 +4688,16 @@ const SWATCHES={
   {id:'black',name:'Black',price:40,dot:['#2a2a30','#f0e6c0'],outline:'#060608',pal:{chick:{down:ramp('#0e0e12','#1c1c22','#2e2e36','#4a4a54'),beak:ramp('#5a4a2a','#8a7448','#bca46e','#e4d4a8')}}},
   {id:'lavender',name:'Lavender',price:40,dot:['#b4aac4','#ffa83a'],outline:'#2a2434',pal:{chick:{down:ramp('#6e6480','#958aa8','#bcb2cc','#e6e0f0')}}},
   {id:'silkie',name:'Silkie white',price:60,dot:['#f6f2ea','#4a4a5a'],outline:'#3a3630',pal:{chick:{down:ramp('#b4aea2','#dcd6ca','#f6f2ea','#ffffff'),beak:ramp('#3a3a4a','#5a5a6e','#7e7e94','#a8a8bc')}}}],
+ tiel:[
+  {id:'lutino',name:'Lutino',price:40,dot:['#f8f0d4','#ffe262'],outline:'#4a3c1c',pal:{tiel:{body:ramp('#bcae86','#e0d4ac','#f6eed0','#fffcee'),dark:ramp('#b8a46e','#d8c48c','#eedcac','#fff2d4'),white:ramp('#ccc4a4','#ece6cc','#fcf8e8','#ffffff')}}},
+  {id:'cinnamon',name:'Cinnamon',price:40,dot:['#a89482','#ffe262'],outline:'#3a2c20',pal:{tiel:{body:ramp('#5c4a3c','#84705e','#a89482','#cebcaa'),dark:ramp('#3c2e24','#584638','#76624e','#98846e')}}},
+  {id:'whiteface',name:'Whiteface',price:40,dot:['#aab0b8','#f4f5f6'],pal:{tiel:{face:ramp('#b4b8be','#dadde0','#f2f3f4','#ffffff'),cheek:ramp('#b4b8be','#dadde0','#f2f3f4','#ffffff')}}},
+  {id:'albino',name:'Albino',price:60,dot:['#fbfbf8','#e8e4dc'],outline:'#4a4a50',pal:{tiel:{body:ramp('#c2c2c0','#e2e2de','#f6f6f2','#ffffff'),dark:ramp('#bcbcb6','#dcdcd4','#f0f0ea','#fcfcf8'),white:ramp('#c8c8c4','#e8e8e4','#fafaf8','#ffffff'),face:ramp('#c2c2c0','#e2e2de','#f6f6f2','#ffffff'),cheek:ramp('#c2c2c0','#e2e2de','#f6f6f2','#ffffff')}}}],
+ manta:[
+  {id:'black',name:'Black',price:40,dot:['#141820','#3a4452'],pal:{manta:{back:ramp('#0c1018','#161c26','#222a36','#343e4c'),white:ramp('#161c26','#222a36','#323c4a','#46505e'),belly:ramp('#1a222c','#28323e','#3a4652','#4e5a68'),spot:ramp('#0a0e14','#121820','#1c242e','#28323e')}}},
+  {id:'reef',name:'Reef manta',price:40,dot:['#566474','#e4eaf0'],outline:'#1a2634',pal:{manta:{back:ramp('#26303c','#3a4654','#525f6e','#6e7c8c'),white:ramp('#7a8694','#a2aebb','#c6d0da','#e6ecf2')}}},
+  {id:'sandy',name:'Sandy',price:40,dot:['#6a5a48','#efe6da'],outline:'#2a2018',pal:{manta:{back:ramp('#2e261e','#463a2e','#625244','#806e5c'),white:ramp('#a69684','#c8baa8','#e2d8cc','#f8f2ea'),belly:ramp('#b4aa9c','#d4ccc0','#ece6de','#fcfaf6')}}},
+  {id:'pink',name:'Pink',price:60,dot:['#54384a','#ffbccc'],outline:'#24142a',pal:{manta:{back:ramp('#2a1a26','#3c2836','#54384a','#704c62'),white:ramp('#d07890','#ee9ab0','#ffbccc','#ffdce4'),belly:ramp('#d09aa8','#eab8c4','#f8d2dc','#ffeef2'),spot:ramp('#5a2e3e','#7a4252','#9a5a6a','#b87888')}}}],
  puffer:[
   {id:'golden',name:'Golden',price:40,dot:['#e8c030','#3a2a0a'],outline:'#1a1204',pal:{puffer:{body:ramp('#6a4a06','#b08410','#e8c030','#fff07a'),spot:ramp('#1e1404','#30220a','#463210','#5a4418'),fin:ramp('#8a7a3a','#c4b064','#ecdc98','#fff8d0')}}},
   {id:'pea',name:'Pea puffer',price:40,dot:['#c8d04a','#5a5a1a'],pal:{puffer:{body:ramp('#5a6014','#94a02a','#c8d04a','#f0f494'),spot:ramp('#2a2a0a','#46440e','#646014','#82801e'),belly:ramp('#9a9a6a','#d0d0a0','#f0f0cc','#fffff0')}}},
@@ -5559,7 +5599,7 @@ const SWATCHES={
 const SWATCH_BASE={frog:['#56c23b','#ea3b2b'],dart:['#509cff','#0e1636'],salamander:['#2e2b38','#f1b81f'],axolotl:['#f6a8b6','#ff5c84'],
   lizard:['#46a049','#35a37f'],snake:['#3e4d2b','#e0d072'],turtle:['#664222','#dcae3c'],chameleon:['#4ea03a','#34a07a'],dragon:['#bb8a4c','#e08c3c'],gecko:['#e8c246','#2c2620'],
   slime:['#5fe08a','#c8f8d8'],bun:['#a85816','#f0dcb6'],golem:['#6e675d','#44802e'],mush:['#dc3a2e','#f6eedc'],kraken:['#7a3c80','#bc80ac'],wisp:['#38c8ff','#56f0c0'],fuzzworm:['#ff6eae','#ffb6d8'],
-  chick:['#ffe050','#ffa83a'],puffer:['#8cb832','#243616'],shark:['#6088a6','#f4f8fa'],
+  chick:['#ffe050','#ffa83a'],tiel:['#aab0b8','#ffe262'],manta:['#2e3846','#f6f9fb'],puffer:['#8cb832','#243616'],shark:['#6088a6','#f4f8fa'],
   gsnail:['#bca890','#d49a48'],cuttle:['#a07a5a','#e6dccc'],nudi:['#5470f0','#ffa22e'],
   tarantula:['#2c2624','#f06a1a'],scorpion:['#e0bc5c','#5a4e2a'],crab:['#cc5a26','#d4bc94'],millipede:['#361c10','#c6621c'],bee:['#f0c030','#4a4034']};
 // Higher tiers. Vivid: a themed look with its own pattern (paint() colours the body from body coordinates, so the
@@ -8725,6 +8765,197 @@ class Chick extends Pet{
     return Pet.prototype.statusText.call(this);}
 }
 // =====================================================================
+//  Cockatiel: a little grey parrot with a sunny yellow face, orange cheek spots and a crest that shows how it feels
+//  (straight up when it's startled or curious, swept back when it's content, laid flat when it's sleepy or being scratched).
+//  Waddles about, flutters up and flies off when spooked, bobs its head in time to the music, whistles little tunes,
+//  bows its head for scritches, spreads its wings under a misting shower, preens, stretches a wing and sleeps fluffed up
+//  on one foot with its head tucked into its back. Parts are 3D: everything sits at a height (z) above the ground, and
+//  spread wings swing up and down about the body, so from above they foreshorten and catch the light as they flap.
+// =====================================================================
+PAL.tiel={body:ramp('#444a54','#5e646e','#7a808a','#989ea8'),dark:ramp('#2c3039','#3e434d','#555b65','#6e747e'),white:ramp('#a8acb2','#cdd0d4','#e8eaec','#f8f9fa'),
+  face:ramp('#c8960e','#f0c626','#ffe262','#fff6b4'),cheek:ramp('#b84408','#e86c16','#ff9636','#ffc484'),beak:ramp('#6a6464','#969090','#c2bcba','#e6e2de'),
+  foot:ramp('#786668','#a49296','#c8b6ba','#eadadc'),eye:ramp('#140a06','#2a180e','#4a2c18','#7a5636'),outline:'#30343c'};
+class Cockatiel extends Pet{
+  constructor(world,x,y){super();this.initCommon(world,'tiel');
+    this.x=x;this.y=y;this.ang=rand(TAU);this.h=0;this.vh=0;this.speed=0;this.sc=1.3;this.outline=hex(PAL.tiel.outline);this.n=1;this.pts=[{x,y}];this.gt=0;this.seam=3;
+    this.step=0;this.peck=0;this.pk=0;this.peckT=rand(1,3);this.beak=0;this.callT=rand(3,7);this.whT=rand(14,26);this.sing=0;this.crest=0.3;this.crestW=0.3;
+    this.wo=[0,0];this.flapPh=0;this.stretch=0;this.stretchT=rand(14,26);this.stSide=1;this.preen=0;this.preenT=rand(8,16);this.preenSide=1;this.fluffK=0;this.wet=0;this.shake=0;this.tuck=0;
+    this.bob=0;this.sway=0;this.swayS=1;this.hA=0;this.hAT=0;this.glT=rand(0.5,2);this.bow=0;this.fly=null;this.beatI=-1;this.bph=0;this.danceT=rand(15,30);this.startleT=0;this.grindT=rand(3,6);}
+  isActive(){return this.preview||this.world.dayness>0.3;}
+  // body space (u forward, v to the right, z up) to the screen; height shows as a lift up the screen
+  W(u,v,z=0){const S=this.sc,c=Math.cos(this.ang)*S,s=Math.sin(this.ang)*S;return[this.x+c*u-s*v,this.y-this.h+s*u+c*v-z*S];}
+  // the head turns on its neck (snappy, like a real bird): head-space points rotate about a pivot just in front of the body
+  HW(u,v,z=0){const S=this.sc,[nx,ny]=this.W(1.6,0),a=this.ang+this.hA,c=Math.cos(a)*S,s=Math.sin(a)*S,uu=u-1.6;return[nx+c*uu-s*v,ny+s*uu+c*v-z*S];}
+  hu(){return lerp(4.6+this.peck*1.4+this.bob*0.9+this.bow*0.7,0.6,this.tuck);}
+  hz(){return 1.7-this.peck*1.9-this.bob*0.6-this.bow*0.9+this.tuck*0.6;}
+  headPos(){const[x,y]=this.HW(this.hu()+1,0);return{x,y:y+this.h};}
+  mouthScreen(){const[x,y]=this.HW(this.hu()+4.0,0,this.hz()-0.6);return{x,y};}
+  hatAnchor(){const[x,y]=this.HW(this.hu()-0.3,0,this.hz()+1.2);return{x,y:y-1.6,a:this.ang+this.hA,s:0.9};}
+  noise(){return clamp(this.speed/20,0,0.6);}
+  headAim(dt){const P=game.pointer,T=(this.state==='hunt'||this.state==='notice'||this.state==='strike')?(this.prey||this.att?.t):null;let want=null;
+    if(this.tuck>0.3){this.hAT=Math.PI*0.92;}
+    else if(this.preen>0){this.hAT=this.preenSide*(2.3+Math.sin(this.t*7)*0.15);}
+    else{if(T&&T.x!=null)want=wrapA(Math.atan2(T.y-this.y,T.x-this.x)-this.ang);
+      else if(this.state!=='sleeping'&&this.state!=='petted'&&this.handInterest(dt,70))want=wrapA(Math.atan2(P.y-this.y,P.x-this.x)-this.ang);
+      if(want!=null)this.hAT=clamp(want,-1.3,1.3);
+      else if(this.state==='petted')this.hAT=Math.sin(this.t*1.7)*0.35;// leaning into the scratch
+      else if(this.speed>4||this.state==='dance')this.hAT=0;
+      else{this.glT-=dt;if(this.glT<=0){this.glT=rand(0.4,1.8);this.hAT=Math.random()<0.3?0:rand(-1.2,1.2);}}}
+    this.hA+=wrapA(this.hAT-this.hA)*Math.min(1,dt*(this.tuck>0.3||this.preen>0?5:15));}
+  goTo(tx,ty,dt,mode,arrive=3){const hd=this.headPos(),d=Math.hypot(tx-hd.x,ty-hd.y),diff=wrapA(Math.atan2(ty-this.y,tx-this.x)-this.ang);this.ang+=clamp(diff,-4.5*dt,4.5*dt);
+    const max=mode==='run'||mode==='lunge'?24:mode==='slow'||mode==='stalk'?7:13,want=d>arrive?max*(Math.abs(diff)>1.1?0.25:1):0;this.speed+=(want-this.speed)*Math.min(1,dt*6);return d<=arrive;}
+  stop(dt){this.speed+=(0-this.speed)*Math.min(1,dt*8);}
+  faceToward(x,y,dt){this.ang+=clamp(wrapA(Math.atan2(y-this.y,x-this.x)-this.ang),-4.5*dt,4.5*dt);}
+  decide(){const P=game.pointer,w=this.world;
+    // a social bird: it often wanders over to see what your hand is doing
+    if(!this.preview&&P.inside&&Math.random()<0.15){this.tx=P.x;this.ty=P.y;this.pace='walk';this.state='wander';this.timer=4;return;}
+    if(!this.preview&&this.isActive()&&w.stats.happy>45&&Math.random()<0.1){const[x,y]=this.randomSpot(24);this.takeOff(x,y);return;}// a little flight across the tank, just because
+    super.decide();}
+  canStrike(p){const m=this.mouthScreen(),fy=p.y-p.h,d=Math.hypot(p.x-m.x,fy-m.y);if(d<7&&p.h<3)return true;
+    return !!p.inHand&&p.h<12&&Math.abs(p.x-m.x)<6&&m.y-fy>-3&&m.y-fy<12;}
+  startStrike(p){this.tg={t:0,p};const gap=this.mouthScreen().y-(p.y-p.h);if(p.inHand&&gap>2&&this.h<0.5){this.vh=Math.sqrt(2*200*(gap+1));this.h=0.1;this.flapK=0.6;}}
+  updateStrike(dt){const T=this.tg;if(!T)return 'miss';const p=T.p;T.t+=dt;if(p.dead||p.caught){this.tg=null;return 'miss';}
+    const held=!!p.inHand;this.faceToward(p.x,p.y,dt*2);this.peck=Math.sin(Math.min(1,T.t/0.16)*Math.PI);if(T.t>0.08&&T.t<(held?0.45:0.2)){const m=this.mouthScreen();if(Math.hypot(p.x-m.x,(p.y-p.h)-m.y)<(held?7:5)){p.caught=true;this.held=p;this.tg=null;catchFx(this,p);if(!this.preview)SFX.play('peck');return 'caught';}}
+    if(T.t>0.5){this.tg=null;this.goTo(p.x,p.y,dt,'walk',1);return 'miss';}return null;}
+  syncHeld(){if(this.held){const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
+  finishEating(){super.finishEating();if(!this.preview){this.crestW=1;this.startleT=0.6;SFX.play('tielChirp');}}
+  // flights: up off the ground, wings beating, across the tank and down again
+  takeOff(tx,ty){const B=this.world.bounds;tx=clamp(tx,B.x0+10,B.x1-10);ty=clamp(ty,B.y0+10,B.y1-10);const d=Math.hypot(tx-this.x,ty-this.y);if(d<12)return;
+    this.fly={x0:this.x,y0:this.y,x1:tx,y1:ty,t:0,dur:clamp(d/48,0.7,2.2)};this.state='flying';this.timer=5;this.held=null;this.tg=null;this.prey=null;if(!this.preview)SFX.play('tielFlap');}
+  startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.startleT=2.2;this.crestW=1;
+    const a=Math.atan2(this.y-y,this.x-x)+rand(-0.4,0.4);if(!this.preview){SFX.play('tielSquawk');think(this,'!');this.feathers(4);}
+    this.takeOff(this.x+Math.cos(a)*rand(45,70),this.y+Math.sin(a)*rand(30,50));if(this.state!=='flying'){this.state='flee';this.timer=1.5;this.tx=this.x+Math.cos(a)*30;this.ty=this.y+Math.sin(a)*30;}}
+  feathers(n){const w=this.world;for(let i=0;i<n;i++)spawn(w,'down',this.x+rand(-4,4),this.y+rand(-3,3),{h:this.h+rand(3,8),vx:rand(-6,6),vy:rand(-4,4),ph:rand(TAU),life:rand(1.2,2),c:Math.random()<0.6?hex('#e4e6ea'):hex('#a8aeb6')});}
+  petMe(){if(this.state==='flying')return false;const r=super.petMe();if(r&&!this.preview){this.pT=(this.pT||0)-1/60;if(this.pT<=0){this.pT=rand(1.6,2.8);SFX.play(Math.random()<0.5?'tielGrind':'tielChirp');}}return r;}
+  hitTest(x,y){const[cx,cy]=this.W(-0.5,0,0.5);return Math.hypot(x-cx,y-cy)<10?0:-1;}
+  tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.fly=null;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;this.crestW=1;if(!this.preview)SFX.play('tielSquawk');return true;}
+  dragTo(x,y){this.grabX=x;this.grabY=y;}
+  release(){if(this.state!=='grabbed')return;this.state='fall';this.vh=0;}
+  // the music's beat: in time with the song that's playing (its own steady count when there's no music)
+  beat(dt){const m=SFX.mus,k=SFX.track,T=k&&TRACKS[k],on=!!(m&&T&&save.set.music&&!SFX.muted),bpm=on?T.bpm:96;
+    if(on&&typeof m.step==='number'){const bi=Math.floor(m.step/(T.sub||4));if(bi!==this.beatI){this.beatI=bi;this.bph=0;this.bStale=0;return true;}
+      this.bStale=(this.bStale||0)+dt;if(this.bStale<90/bpm){this.bph=Math.min(1,this.bph+dt*bpm/60);return false;}}// (a clock that has stopped falls back to its own count)
+    this.bph+=dt*bpm/60;if(this.bph>=1){this.bph-=1;return true;}return false;}
+  musicOn(){return!!(SFX.mus&&SFX.track&&save.set.music&&!SFX.muted);}
+  update(dt){const w=this.world,P=game.pointer;if(this.preview&&!this.posed){this.posed=1;this.ang=rand(-0.4,0.4)+(Math.random()<0.5?0:Math.PI);}// side-on in menu previews
+    this.t+=dt;this.blinkT-=dt;if(this.blinkT<0){this.blink=0.12;this.blinkT=rand(2,5);}if(this.blink>0)this.blink-=dt;
+    this.sing=Math.max(0,this.sing-dt);this.shake=Math.max(0,this.shake-dt*1.6);this.stretch=Math.max(0,this.stretch-dt*0.6);this.preen=Math.max(0,this.preen-dt);this.startleT=Math.max(0,this.startleT-dt);
+    this.beak=this.sing>0?0.5+0.5*Math.sin(this.t*26):Math.max(0,this.beak-dt*6);
+    this.tuck+=((this.state==='sleeping'?1:0)-this.tuck)*Math.min(1,dt*3);this.bow+=((this.state==='petted'?1:0)-this.bow)*Math.min(1,dt*5);
+    // misting: it loves a shower, lifting its wings and fluffing up to catch the drops, then gives itself a good shake
+    const misted=!this.preview&&game.tool==='mist'&&P.down&&P.inside&&Math.hypot(P.x-this.x,P.y-this.y)<30;
+    if(misted){this.wet=Math.min(1,this.wet+dt*1.5);if(this.state==='idle'||this.state==='wander'){this.state='idle';this.timer=Math.max(this.timer,1);}}
+    else if(this.wet>0.4&&this.shake<=0){this.shake=1;this.wet=0;if(!this.preview){SFX.play('shakeoff');this.feathers(3);for(let i=0;i<6;i++)spawn(w,'drop',this.x,this.y,{h:4,vh:rand(10,30),vx:rand(-30,30),vy:rand(-20,20),life:1});}}
+    else this.wet=Math.max(0,this.wet-dt*0.2);
+    const shower=misted&&this.wet>0.2;
+    // wings: how far each is open, and how they beat
+    let wl=0,wr=0,amp=0,fs=0;
+    if(this.state==='grabbed'||this.state==='fall'||this.state==='flying'||this.h>1.5){wl=wr=1;amp=this.state==='flying'?0.75:0.65;fs=this.state==='grabbed'?30:24;}
+    else if(shower){wl=wr=0.55;amp=0.2;fs=9;}
+    else if(this.stretch>0){const k=Math.sin(Math.min(1,this.stretch/1.6)*Math.PI);if(this.stSide<0)wl=k*0.85;else wr=k*0.85;}
+    const kw=Math.min(1,dt*9);this.wo[0]+=(wl-this.wo[0])*kw;this.wo[1]+=(wr-this.wo[1])*kw;this.amp=lerp(this.amp||0,amp,kw);this.flapPh+=dt*(fs||8);
+    if(amp>0.5&&!this.preview){this.flT=(this.flT||0)-dt;if(this.flT<=0){this.flT=0.55;SFX.play('tielFlap');}}
+    this.fluffK+=((this.tuck>0.3||shower?1:this.state==='petted'?0.6:w.mood==='grumpy'?0.5:0)-this.fluffK)*Math.min(1,dt*3);
+    if(this.state==='grabbed'){this.gt+=dt;this.h+=(10-this.h)*Math.min(1,dt*8);this.x=this.grabX;this.y=this.grabY+this.h;this.callT-=dt*3;if(this.callT<=0){this.callT=rand(0.6,1.1);if(!this.preview)SFX.play('tielSquawk');this.beak=1;}this.pts[0].x=this.x;this.pts[0].y=this.y;this.crestUpd(dt);this.headAim(dt);return;}
+    if(this.state==='fall'){this.h=Math.max(0,this.h-dt*16);if(this.h<=0){this.state='idle';this.timer=1;if(!this.preview){SFX.play('land');dust(w,this.x,this.y,4);}}this.pts[0].x=this.x;this.pts[0].y=this.y;this.crestUpd(dt);return;}
+    if(this.state==='flying'&&this.fly){const F=this.fly;F.t+=dt;const u=Math.min(1,F.t/F.dur),e=u*u*(3-2*u),nx=lerp(F.x0,F.x1,e),ny=lerp(F.y0,F.y1,e);
+      if(Math.hypot(nx-this.x,ny-this.y)>0.05)this.ang+=clamp(wrapA(Math.atan2(ny-this.y,nx-this.x)-this.ang),-8*dt,8*dt);this.x=nx;this.y=ny;this.h=Math.sin(u*Math.PI)*11+(u<0.15?u*8:0);this.speed=0;
+      if(u>=1){this.fly=null;this.h=0;this.state='idle';this.timer=rand(1,2);if(!this.preview){SFX.play('land');dust(w,this.x,this.y,4);}}
+      this.pts[0].x=this.x;this.pts[0].y=this.y;this.crestUpd(dt);this.headAim(dt);return;}
+    if(this.state==='flying')this.state='idle';
+    if(this.h>0||this.vh>0){this.vh-=200*dt;this.h+=this.vh*dt;if(this.h<=0){this.h=0;this.vh=0;}}
+    // it can't resist a good song: now and then it breaks into a head-bobbing dance in time with the music
+    this.danceT-=dt;if(this.state==='idle'&&this.isActive()&&!this.preview&&this.danceT<=0&&this.musicOn()&&w.stats.happy>45&&!shower){this.danceT=rand(30,60);this.state='dance';this.timer=rand(5,9);this.musicDance=true;if(Math.random()<0.5){this.sing=1.6;SFX.play('tielWhistle');}}
+    this.brain(dt);this.headAim(dt);
+    // dancing: on every beat the head bobs down and forward, the crest bounces and it rocks side to side
+    const onBeat=this.beat(dt);if(this.state==='dance'){if(onBeat){this.bob=1;this.swayS=-this.swayS;this.crestW=1;}}
+    else if(this.speed>1)this.bob=Math.max(0,Math.sin(this.step*2))*0.5;
+    this.bob=Math.max(0,this.bob-dt*(this.state==='dance'?5:3));this.sway+=((this.state==='dance'?this.swayS*0.9:this.speed>1?Math.sin(this.step)*0.5:0)-this.sway)*Math.min(1,dt*10);
+    this.step+=this.speed*dt*0.8;
+    if(this.state!=='strike'&&this.state!=='chew')this.peck*=1-Math.min(1,dt*10);
+    if(this.state==='chew'){this.peck=0.3+0.25*Math.max(0,Math.sin(this.t*14));this.beak=0.5+0.5*Math.sin(this.t*20);}// hulling seeds
+    if(this.state==='idle'&&this.isActive()&&this.speed<1&&!shower){
+      this.peckT-=dt;if(this.peckT<=0){this.peckT=rand(1,3.4);this.pk=0.001;}// foraging on the ground
+      if(this.pk>0){this.pk+=dt;this.peck=Math.max(this.peck,Math.sin(Math.min(1,this.pk/0.2)*Math.PI));if(this.pk>0.2)this.pk=0;}
+      this.preenT-=dt;if(this.preenT<=0){this.preenT=rand(10,20);this.preen=rand(1.6,2.6);this.preenSide=Math.random()<0.5?-1:1;}
+      this.stretchT-=dt;if(this.stretchT<=0){this.stretchT=rand(16,30);this.stretch=1.6;this.stSide=Math.random()<0.5?-1:1;}}
+    if(this.state==='sleeping'){this.grindT-=dt;if(this.grindT<=0){this.grindT=rand(4,8);if(!this.preview&&Math.random()<0.5)SFX.play('tielGrind');}}// grinding its beak as it drifts off
+    if(this.isActive()&&this.state!=='sleeping'&&this.state!=='petted'){
+      this.callT-=dt*(w.stats.fed<30?2:1);if(this.callT<=0){this.callT=rand(4,9);this.beak=1;if(!this.preview)SFX.play('tielChirp');}
+      this.whT-=dt;if(this.whT<=0){this.whT=rand(20,40);if(w.stats.happy>40){this.sing=1.6;if(!this.preview)SFX.play('tielWhistle');}}}
+    this.crestUpd(dt);
+    const B=w.bounds;this.x+=Math.cos(this.ang)*this.speed*dt;this.y+=Math.sin(this.ang)*this.speed*dt;this.x=clamp(this.x,B.x0+7,B.x1-7);this.y=clamp(this.y,B.y0+7,B.y1-7);
+    this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();}
+  // the crest says it all: up when alarmed or curious, half up when singing or happy, swept back when content, flat when sleepy or being scratched
+  crestUpd(dt){const s=this.state,mood=this.world.mood;let c=0.26+Math.sin(this.t*0.5)*0.05;
+    if(s==='flying')c=0.08;else if(s==='grabbed'||this.startleT>0||s==='notice'||s==='hunt'||s==='strike')c=1;else if(s==='dance'||this.wet>0.2)c=0.85;else if(this.sing>0)c=0.7;
+    else if(s==='petted'||s==='sleeping'||this.tuck>0.3)c=0.04;else if(mood==='grumpy')c=0.08;else if(mood==='thriving')c=0.4;
+    this.crestW=Math.max(c,this.crestW-dt*1.6);this.crest+=(this.crestW-this.crest)*Math.min(1,dt*(this.crestW>this.crest?14:4));}
+  // body space and head space coordinates of a pixel, for painting the face, cheeks and wing patches
+  loc(x,y){const F=this._bf;if(!F)return[0,0];const dx=x+0.5-F[0],dy=y+0.5-F[1],c=Math.cos(F[2]),s=Math.sin(F[2]);return[(dx*c+dy*s)/F[3],(-dx*s+dy*c)/F[3]];}
+  hloc(x,y){const F=this._hf;if(!F)return[0,0];const dx=x+0.5-F[0],dy=y+0.5-F[1],c=Math.cos(F[2]),s=Math.sin(F[2]);return[(dx*c+dy*s)/F[3],(-dx*s+dy*c)/F[3]];}
+  color(m,q,s,l,x,y){const P=PAL.tiel,wt=this.wet>0.3&&hash(x*3,y*5)>0.6;
+    switch(m){
+      case M.BODY:if(s>=2){const[u,v]=this.hloc(x,y),ck=Math.hypot(u+0.7,Math.abs(v)-2.3);
+          if(ck<1.3)return P.cheek[Math.min(3,q+(ck<0.55?1:0))];// the orange cheek spots
+          if(u>-2.3)return P.face[wt?Math.max(0,q-1):q];if(u>-3.0)return mixc(P.face[q],P.body[q],0.55);return P.body[q];}// a sunny yellow face fading to a grey nape
+        if(wt)return P.body[Math.max(0,q-1)];return P.body[q];
+      case M.LIMB:{if(s>=10)return s>10.75?P.dark[Math.max(0,q-1)]:P.dark[q];// the long tail
+        const[u,v]=this.loc(x,y),k=clamp((u+10.2)/9.6,0,1),vc=lerp(0.8,2.8,k),r=lerp(0.9,2.1,k),e=(Math.abs(v)-vc)/r;
+        if(u<-6.6)return P.dark[q];if(e>0.4&&u>-5.6&&u<-0.4)return P.white[q];return P.body[q];}// folded wings: white shoulder patches, dark wingtips
+      case M.LID:case M.TONGUE:case M.PUPIL:{const[,v]=this.loc(x,y),d=this._wq?this._wq[v<0?0:1]:0,qq=clamp(q+d,0,3);// spread wings, lit by how they're tilted
+        return m===M.LID?P.white[qq]:m===M.TONGUE?P.body[qq]:P.dark[Math.max(0,qq-1)];}
+      case M.CLAW:return s>0.7?P.body[Math.min(3,q+1)]:P.face[Math.min(3,q+(s<0.3?1:0))];// the crest, yellow with grey tips
+      case M.CLAW2:return P.beak[q];
+      case M.TOE:return P.foot[q];
+    }return INK;}
+  // one spread wing (sd: -1 left, 1 right): coverts with the white patch, the grey secondaries and the long dark primaries, each a separate layer.
+  // o: how open (folding back along the body as it closes), ph/amp: the beat, which swings the wing up and down about the body
+  wingSpread(fb,sd,o,ph,amp,lift,sweep=0){const bt=fr=>amp*Math.sin(ph-fr*1.1)*(0.55+0.45*fr)+lift;
+    const T=(u,v)=>{const fu=u-(v-2.2)*0.75,fv=2.2+(v-2.2)*0.12,r0=v-2.2,uu=lerp(fu,u,o)-r0*sweep*o,vv=lerp(fv,v,o),r=vv-2.2,b=bt(clamp(r/13,0,1));return this.W(uu,sd*(2.2+r*Math.cos(b)),1.2+r*Math.sin(b)*0.5);};
+    // a long pointed wing: the white covert patch along the inner leading edge, grey secondaries, dark primaries with a ragged trailing edge
+    const WG=[[1.0,2.2],[1.8,5],[2.0,8],[0.8,11],[-1.0,14],[-2.8,15.8],[-3.6,14.8],[-3.3,14.0],[-4.1,13.0],[-3.8,12.2],[-4.5,11.2],[-4.2,10.4],[-4.7,9.4],[-4.2,8.4],[-4.6,7.4],[-4.1,6.2],[-4.4,5.0],[-3.7,3.6],[-3.2,2.2]],
+      PR=[[2.0,8],[0.8,11],[-1.0,14],[-2.8,15.8],[-3.6,14.8],[-3.3,14.0],[-4.1,13.0],[-3.8,12.2],[-4.5,11.2],[-4.2,10.4],[-4.6,9.6],[-1.4,8.8]],
+      CV=[[1.0,2.2],[1.8,5],[2.0,8],[-0.2,8.5],[-1.1,6.2],[-1.6,3.8],[-1.4,2.2]];
+    const pt=L=>L.map(([u,v])=>T(u,v)),[ax,ay]=T(0,2.2),[bx,by]=T(-2,15);
+    fb.poly(pt(WG),M.TONGUE,3,ax,ay,bx,by,0.8,1.1);fb.poly(pt(PR),M.PUPIL,3,ax,ay,bx,by,0.9,1.0);fb.poly(pt(CV),M.LID,3,ax,ay,bx,by,1.0,1.0);
+    // how much the wing's tilt turns it toward or away from the light
+    const b=bt(0.6),sa=Math.sin(this.ang),ca=Math.cos(this.ang),nx=sd*Math.sin(b)*sa,ny=-sd*Math.sin(b)*ca;return Math.round((nx*LX+ny*LY+(Math.cos(b)-1)*LZ)*3.4);}
+  draw(fb){const P=PAL.tiel,t=this.t,S=this.sc,W=(u,v,z=0)=>this.W(u,v,z),HW=(u,v,z=0)=>this.HW(u,v,z),air=this.h>1.5||this.state==='flying'||this.state==='grabbed'||this.state==='fall',
+      fl=this.fluffK*0.55,sh=Math.sin(t*40)*this.shake*1.0,sw=this.sway*0.6+sh;
+    this._bf=[this.W(0,0)[0],this.W(0,0)[1],this.ang,S];
+    // feet: zygodactyl, two toes forward and two back; tucked up in flight, one foot when it sleeps
+    if(!air)for(const sd of[-1,1]){if(this.tuck>0.6&&sd<0)continue;const st=Math.sin(this.step*2+(sd>0?0:Math.PI))*Math.min(1,this.speed/6)+(this.state==='dance'&&this.swayS===sd?0.6*this.bob:0);
+      const[fx,fy]=W(0.6+st*1.8,sd*1.9);fb.cap(fx,fy,0.6,fx,fy,0.6,M.TOE,1);for(const a of[-0.4,0.4,Math.PI-0.45,Math.PI+0.45]){const aa=this.ang+a;fb.cap(fx,fy,0.4,fx+Math.cos(aa)*1.8*S,fy+Math.sin(aa)*1.8*S,0.32,M.TOE,1);}}
+    // the long tail, fanned a little in flight
+    {const fan=air?0.5:0.12,wag=Math.sin(t*1.7)*0.12+sw*0.2;for(const k of[-1,1]){const[a0,a1]=W(-5.2,k*0.5+sw*0.5,0.2),[b0,b1]=W(-14.8,k*fan*2.2+wag*4,air?0.6:-0.3);fb.cap(a0,a1,1.7,b0,b1,0.55,M.LIMB,2,10,11,0.3);}}
+    // the body: a soft teardrop, fluffing up when it's cosy, wet or cross
+    {const[b0,b1]=W(-4.8,sw*0.4,0.2),[b2,b3]=W(-0.3,sw*0.4,0.5);fb.cap(b0,b1,3.8+fl,b2,b3,4.4+fl,M.BODY,2,0,1,0.6);}
+    // wings: folded along its back, or spread
+    const wq=[0,0];for(const[i,sd]of[[0,-1],[1,1]]){const o=this.wo[i];
+      if(o<0.14){const[a0,a1]=W(-0.6,sd*(2.8+fl*0.6)+sw*0.4,1.0),[b0,b1]=W(-10.2,sd*(0.8+fl*0.3)+sw*0.3,0.5);fb.cap(a0,a1,2.1+fl*0.3,b0,b1,0.9,M.LIMB,3,0,1,1.0);}
+      else wq[i]=this.wingSpread(fb,sd,o,this.flapPh+(sd>0?0:0.05),this.amp||0,this.stretch>0?-0.3:this.wet>0.2?0.45:0.12,this.stretch>0?0.55:0);}
+    this._wq=wq;
+    // the head: round, with the face and cheeks painted on; it bows for a scratch, tucks into its back to sleep
+    const hu=this.hu(),hz=this.hz(),[hx,hy]=HW(hu,sh*0.5,hz),hr=3.6+this.fluffK*0.25;this._hf=[hx,hy,this.ang+this.hA,S];
+    fb.cap(hx,hy,hr,hx,hy,hr,M.BODY,3,2,2,2.4);
+    // the crest: long feathers springing from the forehead, raised and curled forward when it's alert, swept back when it's calm
+    {const cr=this.crest,base=lerp(-0.12,1.5,cr);for(const o of[-1,1,0]){const L=(o?5.0:6.6)*(1-this.tuck*0.4),a=base+o*0.12,curl=0.5*cr+0.1,
+        u0=hu+0.9-Math.abs(o)*0.5,z0=hz+2.4,u1=u0-Math.cos(a)*L*0.55,z1=z0+Math.sin(a)*L*0.55,u2=u1-Math.cos(a+curl)*L*0.45,z2=z1+Math.sin(a+curl)*L*0.45,v=o*0.7;
+        const[p0,p1]=HW(u0,v,z0),[m0,m1]=HW(u1,v*1.4,z1),[q0,q1]=HW(u2,v*1.8,z2),b=o?3.4:3.5;fb.cap(p0,p1,0.75,m0,m1,0.6,M.CLAW,3,0,0.55,b);fb.cap(m0,m1,0.6,q0,q1,0.4,M.CLAW,3,0.55,1,b);}}
+    // the hooked beak (it opens to call and whistle)
+    if(this.tuck<0.7){const op=this.beak*0.6;for(const k of(op>0.1?[-1,1]:[0])){const[b0,b1]=HW(hu+2.9,k*op,hz-0.1),[b2,b3]=HW(hu+4.2,k*op*1.4,hz-0.9);fb.cap(b0,b1,1.0,b2,b3,0.42,M.CLAW2,3,0,1,3.6);}}
+    this.eyes=this.tuck>0.6?null:[-1,1].map(sd=>HW(hu+0.7,sd*2.0,hz+0.7));}
+  drawExtras(fb){if(!this.eyes)return;const P=PAL.tiel,K=P.eye[0],shut=this.blink>0||this.tuck>0.5||this.state==='petted'||this.eyesClosed;
+    for(const[ex,ey]of this.eyes){const ix=Math.round(ex-0.5),iy=Math.round(ey-0.5);if(shut){pset(fb,ix,iy+1,P.eye[1]);pset(fb,ix+1,iy+1,P.eye[1]);continue;}pset(fb,ix+1,iy,P.eye[1]);pset(fb,ix,iy+1,P.eye[1]);pset(fb,ix+1,iy+1,P.eye[2]);pset(fb,ix,iy,hex('#ffffff'));}}
+  statusText(){const s=this.state;if(this.shake>0.3)return 'is shaking off the water';if(this.wet>0.2)return 'is holding its wings up for a shower';
+    if(s==='grabbed')return 'is flapping and squawking, crest straight up';if(s==='flying')return 'is flying across the tank';if(this.tuck>0.5)return 'is asleep on one foot with its head tucked into its back';
+    if(s==='petted')return 'is bowing its head for scritches, crest laid flat';if(s==='dance')return this.musicOn()?'is bobbing its head in time to the music':'is bobbing its head to the tune';
+    if(s==='chew')return `is hulling ${PREY_NAME[this.held?.type]||'something'}`;if(this.sing>0)return 'is whistling a little tune';if(this.preen>0)return 'is preening its feathers';if(this.stretch>0)return 'is stretching out a wing';
+    if(s==='wander'&&game.pointer.inside&&Math.hypot(this.tx-game.pointer.x,this.ty-game.pointer.y)<6)return 'is waddling over to see your hand';if(s==='idle'&&this.isActive())return 'is foraging about, crest half up';
+    return Pet.prototype.statusText.call(this);}
+}
+// =====================================================================
 //  Bumblebee: a chunky, fluffy flier. Bumbles around on blurred wings, lands to sip from flowers
 //  and fruit, trundles about on foot, does a waggle dance and naps with its wings folded.
 // =====================================================================
@@ -9131,6 +9362,153 @@ class Puffer extends Pet{
 }
 function w_splash(p){const w=p.world;w.ripples.push({x:p.x,y:p.y,age:0});if(!p.preview)SFX.play('plip');}
 
+// =====================================================================
+//  Manta ray: a great dark diamond of a fish with white shoulder patches, gliding through the water on slow wingbeats.
+//  It is drawn as a real 3D sheet: a mesh of triangles whose wings bend in a travelling wave from root to tip, so they
+//  rise, fall and catch the light as it flies. It banks into its turns, somersaults over and over while it feeds (showing
+//  its white, spotted belly and gill slits), barrel-rolls under your hand when you pet it, unrolls its horn-like cephalic
+//  fins into scoops when it's after food, glides in slow circles at night and, when spooked, leaps clean out of the water
+//  and belly-flops back in with a great splash.
+// =====================================================================
+PAL.manta={back:ramp('#121822','#1e2632','#2e3846','#465262'),white:ramp('#8e9aa8','#bcc6d0','#dde4ea','#f6f9fb'),
+  belly:ramp('#a4aeb8','#c8d0d8','#e6ebf0','#fbfdfe'),spot:ramp('#1a222c','#2a3440','#3c4856','#56626e'),mouth:ramp('#0a0e16','#141a24','#1e2632','#2c3644'),
+  eye:ramp('#1a2430','#36485a','#6a8296','#c8d4dc'),outline:'#0e1828'};
+// the wing's outline: leading and trailing edge (u, forward) at each distance out from the middle (v), wingtips at v=16
+const MANTA_V=[0,1.3,2.6,4.4,6.4,8.6,10.8,12.9,14.7,16],MANTA_C=[0,0.24,0.5,0.76,1];
+const mantaLE=v=>v<2.6?5.8-v*0.05:5.67-6.6*Math.pow(Math.min(1,(v-2.6)/13.4),1.25);
+const mantaTE=v=>v<3?-7.6-(3-v)*0.45:-0.93-6.67*Math.pow(Math.max(0,1-(v-3)/13),1.7);
+class Manta extends Pet{
+  constructor(world,x,y){super();this.initCommon(world,'manta');
+    this.x=x;this.y=y;this.ang=rand(TAU);this.h=0;this.vh=0;this.vx=0;this.vy=0;this.speed=0;this.sc=1.05;this.outline=hex(PAL.manta.outline);this.n=1;this.pts=[{x,y}];this.gt=0;this.seam=0;
+    this.ph=rand(TAU);this.amp=3;this.pitch=0;this.roll=0;this.bank=0;this.lu=0;this.lz=0;this.loop=0;this.loopOn=false;this.barrel=0;this.ceph=0;this.mouth=0;this.lastA=this.ang;this.turn=0;
+    this.breach=null;this.breachT=0;this.glide=0;this.glideT=rand(4,8);this.circ=Math.random()<0.5?-1:1;this.seed=rand(100);this.rollT=0;}
+  isActive(){return this.preview||this.world.dayness>0.35;}
+  submerge(){return 0.3;}
+  noise(){return clamp(this.speed/24,0,0.7);}
+  // body space (u forward, v to the right, z up) to the world: rolled about its long axis (banking, barrel rolls), pitched about
+  // its middle (somersaults) and turned to its heading. Returns ground x, y and height (pixels); the height lifts it up the screen
+  T(u,v,z){const S=this.sc,uc=u+1.2,cr=Math.cos(this.roll),sr=Math.sin(this.roll),v1=v*cr-z*sr,z1=v*sr+z*cr,
+      cp=Math.cos(this.pitch),sp=Math.sin(this.pitch),u2=uc*cp-z1*sp+this.lu,z2=uc*sp+z1*cp+this.lz,c=Math.cos(this.ang),s=Math.sin(this.ang);
+    return[this.x+(c*u2-s*v1)*S,this.y+(s*u2+c*v1)*S,z2*S];}
+  P(u,v,z){const p=this.T(u,v,z);return[p[0],p[1]-this.h-p[2]*0.55];}
+  headPos(){const p=this.T(4.4,0,0);return{x:p[0],y:p[1]};}
+  mouthScreen(){const[x,y]=this.P(6.2,0,0);return{x,y};}
+  hatAnchor(){const[x,y]=this.P(2.4,0,2.2);return{x,y,a:this.ang,s:1.1};}
+  goTo(tx,ty,dt,mode,arrive=4){const hd=this.headPos(),d=Math.hypot(tx-hd.x,ty-hd.y),a=Math.atan2(ty-this.y,tx-this.x),diff=wrapA(a-this.ang);this.ang+=clamp(diff,-1.7*dt,1.7*dt);
+    const max=mode==='run'||mode==='lunge'?30:mode==='slow'?8:mode==='stalk'?7:15;let want=d>arrive?max*clamp(d/20,0.35,1):5;if(Math.abs(diff)>1.2)want*=0.55;
+    const k=Math.min(1,dt*1.8);this.vx+=(Math.cos(this.ang)*want-this.vx)*k;this.vy+=(Math.sin(this.ang)*want-this.vy)*k;return d<=arrive;}
+  // a manta never really stops: "standing still" is a slow glide in lazy circles
+  stop(dt){const k=Math.min(1,dt*1.5),want=this.state==='notice'?2.5:this.state==='sleeping'?4:5.5;this.ang+=this.circ*dt*(this.state==='visiting'?0.75:0.45);
+    this.vx+=(Math.cos(this.ang)*want-this.vx)*k;this.vy+=(Math.sin(this.ang)*want-this.vy)*k;}
+  faceToward(x,y,dt){this.ang+=clamp(wrapA(Math.atan2(y-this.y,x-this.x)-this.ang),-1.5*dt,1.5*dt);}
+  decide(){const w=this.world;
+    if(!this.isActive()&&!this.preview&&Math.random()<0.6){[this.tx,this.ty]=randomWaterSpot(w,0.4)||this.randomSpot();this.state='sleep';this.timer=20;return;}
+    if(this.visitDecor&&this.visitDecor())return;// circling a rock or a castle like a reef cleaning station
+    if(Math.random()<0.2){this.state='idle';this.timer=rand(2,5);this.circ=Math.random()<0.5?-1:1;return;}
+    [this.tx,this.ty]=randomWaterSpot(w,0.4)||this.randomSpot();this.pace=Math.random()<0.55?'slow':'walk';this.state='wander';this.timer=14;}
+  canStrike(p){const m=this.mouthScreen(),fy=p.y-(p.h||0),d=Math.hypot(p.x-m.x,fy-m.y);
+    return d<8.5&&(p.h<3||(p.inHand&&p.h<12)||(p.play&&p.h<9))&&Math.abs(wrapA(Math.atan2(p.y-this.y,p.x-this.x)-this.ang))<1.1;}
+  startStrike(p){this.tg={t:0,p};}
+  updateStrike(dt){const T=this.tg;if(!T)return 'miss';const p=T.p;T.t+=dt;if(p.dead||p.caught){this.tg=null;return 'miss';}
+    this.faceToward(p.x,p.y,dt*2);this.mouth=1;if(T.t<0.2){this.vx+=Math.cos(this.ang)*50*dt;this.vy+=Math.sin(this.ang)*50*dt;}
+    if(T.t>=0.26){this.tg=null;const m=this.mouthScreen();if(Math.hypot(p.x-m.x,(p.y-(p.h||0))-m.y)<9){p.caught=true;this.held=p;catchFx(this,p);if(!this.preview)SFX.play('mantaGulp');this.loopOn=true;return 'caught';}return 'miss';}
+    return null;}
+  syncHeld(){if(this.held){const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
+  // spooked: it turns away, beats hard, and a moment later bursts clean out of the water
+  startle(x,y){if(this.state==='grabbed'||this.breach)return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.loopOn=false;
+    const a=Math.atan2(this.y-y,this.x-x),B=this.world.bounds;this.tx=clamp(this.x+Math.cos(a)*70,B.x0+14,B.x1-14);this.ty=clamp(this.y+Math.sin(a)*70,B.y0+14,B.y1-14);
+    this.state='flee';this.timer=2.4;this.pace='run';this.breachT=Math.random()<0.8?0.45:0;if(!this.preview){SFX.play('mantaWhoosh');think(this,'!');}}
+  leap(){this.breach={t:0};this.vh=44;this.h=Math.max(this.h,0.5);const sp=Math.max(this.speed,22);this.vx=Math.cos(this.ang)*sp;this.vy=Math.sin(this.ang)*sp;
+    const w=this.world;w.ripples.push({x:this.x,y:this.y,age:0,s:1.2});if(!this.preview)SFX.play('mantaWhoosh');}
+  splashDown(){const w=this.world;this.breach=null;this.h=0;this.vh=0;this.pitch=0;
+    for(let i=0;i<4;i++)w.ripples.push({x:this.x+rand(-4,4),y:this.y+rand(-3,3),age:i*0.12,s:1.3});
+    for(let i=0;i<14;i++){const a=rand(TAU),r=rand(4,16);spawn(w,'drop',this.x+Math.cos(a)*r,this.y+Math.sin(a)*r*0.7,{h:2,vh:rand(25,50),vx:Math.cos(a)*rand(15,40),vy:Math.sin(a)*rand(10,26),life:1.2});}
+    if(!this.preview){SFX.play('mantaSplash');if(save.set.shake)game.shake=Math.max(game.shake,0.3);}}
+  // petting: it rolls over under your hand, showing off its spotted belly
+  petMe(){if(this.breach)return false;const r=super.petMe();if(r){this.rollT-=1/60;if(this.rollT<=0&&this.barrel<=0){this.rollT=rand(2.4,3.6);this.barrel=0.001;if(!this.preview)SFX.play('mantaWhoosh');}}return r;}
+  local(x,y){const dx=x-this.x,dy=y-(this.y-this.h),c=Math.cos(this.ang),s=Math.sin(this.ang);return[(dx*c+dy*s)/this.sc,(-dx*s+dy*c)/this.sc];}
+  hitTest(x,y){const[uu,v]=this.local(x,y),u=uu-1.2,a=Math.abs(v);return a<16.5&&u<mantaLE(Math.min(a,16))+1.5&&u>mantaTE(Math.min(a,16))-1.5?0:-1;}
+  tryGrab(x,y){if(this.breach||this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.loopOn=false;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;if(!this.preview)SFX.play('mantaWhoosh');return true;}
+  dragTo(x,y){this.grabX=x;this.grabY=y;}
+  release(){if(this.state!=='grabbed')return;this.state='flee';this.timer=1.5;this.pace='walk';[this.tx,this.ty]=randomWaterSpot(this.world,0.4)||this.randomSpot();w_splash(this);}
+  finishEating(){super.finishEating();}
+  update(dt){const w=this.world;if(this.preview&&!this.posed){this.posed=1;this.ang=this.lastA=-Math.PI/2+rand(-0.5,0.5);}// wings spread across menu previews
+    this.t+=dt;this.blinkT-=dt;if(this.blinkT<0){this.blink=0.15;this.blinkT=rand(3,7);}if(this.blink>0)this.blink-=dt;
+    const S=this.state;
+    // cephalic fins: rolled into horns when cruising, unrolled into scoops when it's after food; the mouth opens with them
+    const feed=S==='hunt'||S==='strike'||S==='chew'||S==='notice'&&this.att&&this.att.kind==='prey';this.ceph+=((feed?1:0)-this.ceph)*Math.min(1,dt*3);
+    this.mouth+=((S==='chew'||S==='strike'?1:feed?0.45:0)-this.mouth)*Math.min(1,dt*5);
+    // the wings: slow, majestic beats when cruising (with a glide now and then), hard beats in a hurry, a frantic flutter in your hand
+    const fast=clamp(this.speed/26,0,1);this.glideT-=dt;if(this.glideT<=0){if(this.glide>0){this.glide=0;this.glideT=rand(4,9);}else if(fast<0.5){this.glide=1;this.glideT=rand(1.5,3);}else this.glideT=1;}
+    const ampT=S==='grabbed'?5.2:this.breach?5.8:lerp(3.8,6,fast)*(this.glide>0?0.25:1);this.amp+=(ampT-this.amp)*Math.min(1,dt*2);
+    this.ph+=dt*(S==='grabbed'?8:this.breach?7:lerp(2.3,5.8,fast)*(this.glide>0?0.5:1));
+    if(S==='grabbed'){this.gt+=dt;this.h+=(4-this.h)*Math.min(1,dt*6);this.x=this.grabX;this.y=this.grabY+this.h;this.vx=this.vy=0;this.speed=0;this.pitch*=1-Math.min(1,dt*4);this.bank*=1-Math.min(1,dt*4);this.roll=this.bank;this.lu=this.lz=0;this.loop=0;this.barrel=0;this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();return;}
+    // the leap: up out of the water, nose high, then over the top and down for a belly flop
+    if(this.breachT>0){this.breachT-=dt;if(this.breachT<=0&&!this.breach&&(w.allWater||waterAt(w,this.x,this.y)>0.2))this.leap();}
+    if(this.breach){this.breach.t+=dt;this.vh-=100*dt;this.h+=this.vh*dt;this.pitch=clamp(this.vh/44,-1,1)*0.6;this.ph+=dt*2;if(this.h<=0&&this.vh<0)this.splashDown();}
+    else{this.h=Math.max(0,this.h-dt*20);this.brain(dt);}
+    if(this.state!==S&&S==='grabbed')this.h=0;
+    // feeding: cyclone somersaults, over and over while it eats
+    if(this.state==='chew')this.loopOn=true;
+    if(this.loopOn||this.loop>0){this.loop+=dt/1.7;if(this.loop>=1){this.loop=this.state==='chew'?this.loop-1:0;if(this.state!=='chew')this.loopOn=false;}}
+    if(this.barrel>0){this.barrel+=dt/1.4;if(this.barrel>=1)this.barrel=0;}
+    const th=this.loop*TAU,R=5;if(!this.breach)this.pitch=this.loop>0?th:this.pitch*(1-Math.min(1,dt*4));this.lu=this.loop>0?R*Math.sin(th):0;this.lz=this.loop>0?R*(1-Math.cos(th)):0;
+    // banking into turns
+    const dA=wrapA(this.ang-this.lastA);this.lastA=this.ang;this.turn=lerp(this.turn,dA/Math.max(dt,1e-3),Math.min(1,dt*4));
+    this.bank+=(clamp(this.turn*0.5,-0.75,0.75)-this.bank)*Math.min(1,dt*3);const eb=this.barrel>0?this.barrel*this.barrel*(3-2*this.barrel):0;this.roll=this.bank+eb*TAU;
+    const B=w.bounds,m=13;this.x+=this.vx*dt;this.y+=this.vy*dt;if(this.loop>0){this.vx*=1-Math.min(1,dt*1.2);this.vy*=1-Math.min(1,dt*1.2);}
+    const bump=this.x<B.x0+m||this.x>B.x1-m||this.y<B.y0+m||this.y>B.y1-m;this.x=clamp(this.x,B.x0+m,B.x1-m);this.y=clamp(this.y,B.y0+m,B.y1-m);
+    if(bump&&(this.state==='wander'||this.state==='idle'||this.state==='sleeping')){[this.tx,this.ty]=randomWaterSpot(w,0.4)||this.randomSpot();if(this.state!=='sleeping'){this.state='wander';this.timer=10;}this.circ=-this.circ;}
+    if(bump&&this.state==='sleeping'){const a=Math.atan2(this.ty-this.y,this.tx-this.x);this.ang+=clamp(wrapA(a-this.ang),-2*dt,2*dt);}
+    this.speed=Math.hypot(this.vx,this.vy);this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();}
+  color(m,q,s,l,x,y){const P=PAL.manta,a=Math.abs(l),u=s;
+    switch(m){
+      case M.BODY:{// the back: near black, with the big white shoulder patches of an oceanic manta and a dark mouth slot at the front
+        const le=mantaLE(Math.min(a,16));if(a<2.5&&u>le-0.7-this.mouth*1.1)return P.mouth[q];
+        if(a>2.3&&a<11){const e=Math.min(le-1.3-u,u-(-1.6+0.5*(a-2.3)),(a-2.3)*1.4,(11-a)*0.55);if(e>0.45)return P.white[q];if(e>0)return(x+y)&1?P.white[Math.max(0,q-1)]:P.back[Math.min(3,q+1)];}
+        return P.back[q];}
+      case M.LIMB:{// the belly: white with dark spots between the gills, five gill slits a side, dark trailing edges and mouth
+        const le=mantaLE(Math.min(a,16)),te=mantaTE(Math.min(a,16));if(a<2.5&&u>le-0.8-this.mouth*0.9)return P.mouth[q];
+        if(a>2.1&&a<4.7&&u>-0.6&&u<3.8){const g=u+0.6+(a-2.1)*0.3,k=g/0.85;if(Math.abs(k-Math.round(k))<0.22&&Math.round(k)>=1&&Math.round(k)<=5)return P.spot[q];}
+        if(u<te+0.9||(a>12&&u<te+1.6))return P.spot[Math.min(3,q+1)];
+        if(a<6&&u>-6&&u<1&&hash(Math.floor(u*1.3+40),Math.floor(l*1.3+40))>0.82)return P.spot[Math.min(3,q+1)];
+        return P.belly[q];}
+      case M.CLAW:return this.ceph>0.4&&l<0.5?P.white[Math.max(0,q-1)]:P.back[Math.min(3,q+(s>0.5?1:0))];// cephalic fins (pale on the inside, which shows when they're unrolled)
+      case M.TOE:return P.back[q];// the whip tail and its little dorsal fin
+    }return INK;}
+  draw(fb){const NV=MANTA_V.length,NC=MANTA_C.length,A=this.amp,ph=this.ph,yk=0.55;this.inner=undefined;
+    const o=this.T(0,0,0),r1=this.T(0,0,1),ref=[r1[0]-o[0],r1[1]-o[1],r1[2]-o[2]];
+    // a point of the sheet: its world position, where it lands on screen, its depth and its body coords for painting
+    const V=(u,v,z)=>{const p=this.T(u,v,z);return{p,x:p[0],y:p[1]-this.h-p[2]*yk,d:clamp(2+(p[2]+(p[1]-this.y)*yk)*0.06,0.02,3.95),u,v};};
+    const quad=(a,b,c,d,mat,cls,up)=>{const d1=[c.p[0]-a.p[0],c.p[1]-a.p[1],c.p[2]-a.p[2]],d2=[d.p[0]-b.p[0],d.p[1]-b.p[1],d.p[2]-b.p[2]];
+      let nx=d1[1]*d2[2]-d1[2]*d2[1],ny=d1[2]*d2[0]-d1[0]*d2[2],nz=d1[0]*d2[1]-d1[1]*d2[0];const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;
+      if((nx*ref[0]+ny*ref[1]+nz*ref[2])*up<0){nx=-nx;ny=-ny;nz=-nz;}if(nz+ny*yk<-0.05)return;// facing away
+      const f=Math.min(1.7,0.94/Math.max(1e-3,Math.hypot(nx,ny))),sx=nx*f,sy=ny*f;
+      fb.tri(a.x,a.y,a.d,a.u,a.v,b.x,b.y,b.d,b.u,b.v,c.x,c.y,c.d,c.u,c.v,mat,cls,sx,sy);fb.tri(a.x,a.y,a.d,a.u,a.v,c.x,c.y,c.d,c.u,c.v,d.x,d.y,d.d,d.u,d.v,mat,cls,sx,sy);};
+    // the whip tail and the little dorsal fin at its root
+    {const tw=Math.sin(ph*0.5)*0.6;let[px,py]=this.P(-8.4,0,0.4);for(let k=1;k<=5;k++){const u=-8.4-k*2.5,[qx,qy]=this.P(u,Math.sin(ph*0.6-k*0.7)*k*0.22+tw*k*0.1,0.4-k*0.08);fb.cap(px,py,0.85-k*0.1,qx,qy,0.8-k*0.11,M.TOE,2,0,0,0.5);px=qx;py=qy;}}
+    // the two wings, top and underside: the wingbeat is a wave running out to the tips and back across the wing, and the
+    // wing keeps its length as it bends, so a raised wing gets shorter from above
+    for(const sd of[-1,1]){const G=[];
+      for(let j=0;j<NC;j++){const c=MANTA_C[j],col=[];let ve=0,pz=0,pv=0;
+        for(let i=0;i<NV;i++){const v=MANTA_V[i],u=lerp(mantaLE(v),mantaTE(v),c),f=Math.max(0,(v-2.4)/13.6),z=A*Math.pow(f,1.5)*Math.sin(ph-1.1*f-0.9*c)
+          if(i>0){const dv=v-pv,dz=z-pz;ve+=Math.sqrt(Math.max(dv*dv*0.35,dv*dv-dz*dz));}pv=v;pz=z;
+          const th=(3.4*Math.exp(-v*v/12)+0.5*(1-v/16))*Math.sqrt(Math.max(0,4*c*(1-c)));col.push([u,sd*ve,z,th,v]);}
+        G.push(col);}
+      for(const[up,mat]of[[1,M.BODY],[-1,M.LIMB]]){const Q=G.map(col=>col.map(([u,vv,z,th,v])=>{const r=V(u,vv,up>0?z+th:z-th*0.45);r.v=sd*v;return r;}));
+        for(let j=0;j<NC-1;j++)for(let i=0;i<NV-1;i++)quad(Q[j][i],Q[j][i+1],Q[j+1][i+1],Q[j+1][i],mat,3,up);}}
+    // cephalic fins: rolled into horns, or unrolled into scoops that funnel food to the mouth
+    {const k=this.ceph;for(const sd of[-1,1]){const st=[[5.0,0],[6.7,0.5],[8.2,1]].map(([u,t])=>{const vc=sd*lerp(lerp(3.0,2.5,t),lerp(3.2,3.6,t),k),wd=lerp(0.75,1.6,k)*(1-t*0.2),z=lerp(0.6+t*0.7,0.2-t*0.8,k),a=V(u,vc-wd,z),b=V(u,vc+wd,z);
+        a.v=sd>0?0:1;b.v=sd>0?1:0;return[a,b,t];});
+      for(let i=0;i<2;i++){const[a0,b0,t0]=st[i],[a1,b1,t1]=st[i+1];a0.u=b0.u=t0;a1.u=b1.u=t1;quad(a0,a1,b1,b0,M.CLAW,4,1);quad(a0,a1,b1,b0,M.CLAW,4,-1);}}}
+    this.eyeP=[-1,1].map(sd=>this.P(4.6,sd*3.85,0.9));}
+  drawExtras(fb){if(!this.eyeP)return;const P=PAL.manta,shut=this.blink>0||this.state==='sleeping'||this.eyesClosed;
+    for(const[ex,ey]of this.eyeP){const ix=Math.round(ex-0.5),iy=Math.round(ey-0.5);if(!fb.mat[iy*fb.w+ix])continue;pset(fb,ix,iy,shut?P.eye[1]:P.eye[3]);if(!shut)pset(fb,ix+1,iy,P.eye[1]);}}
+  statusText(){const s=this.state;if(s==='grabbed')return 'is flapping its great wings in your hand';if(this.breach)return 'leapt clean out of the water!';
+    if(s==='chew'||this.loop>0)return 'is turning somersaults as it feeds';if(this.barrel>0)return 'is barrel-rolling under your hand';if(s==='petted')return 'is gliding under your hand';
+    if(s==='sleeping')return 'is gliding in slow circles, half asleep';if(s==='visiting')return 'is circling round and round, getting a clean';if(s==='hunt')return 'has unrolled its fins to scoop up food';
+    if(this.glide>0&&s!=='flee')return 'is gliding on still wings';if(s==='idle')return 'is gliding in lazy circles';return Pet.prototype.statusText.call(this);}
+}
 // =====================================================================
 //  Mushroom sprite: a chubby little toadstool on tiny feet. Waddles with a squashy bounce, puffs
 //  glowing spores when petted, ducks under its cap when spooked, and plants itself for naps,
@@ -10860,7 +11238,7 @@ const TOY_LABEL={ball:'the beach ball',squeaky:'the squeaky duck',bell:'the jing
   yarn:'the yarn ball',dice:'the foam die',plush:'the octopus plush',spinner:'the spinning top',rc:'the RC car',musicbox:'the music box',bubbler:'the bubble machine',butterfly:'the clockwork butterfly'};
 const TOY_TOOLS=['laser','bubbles','feather','remote'];
 const toolOwned=x=>x==='remote'?(save.inv.rc||0)>0:(save.inv[x]||0)>0;
-const ROSTER=['bun','shark','nudi','fuzzworm','wisp','chick','dart','frog','lizard','salamander','snake','chameleon','dragon','golem','mush','gecko','axolotl','millipede','bee','slime','tarantula','scorpion','kraken','cuttle','puffer','crab','turtle','gsnail'];
+const ROSTER=['bun','shark','nudi','fuzzworm','wisp','chick','tiel','dart','frog','lizard','salamander','snake','chameleon','dragon','golem','mush','gecko','axolotl','millipede','bee','slime','tarantula','scorpion','kraken','cuttle','puffer','manta','crab','turtle','gsnail'];
 
 // =====================================================================
 //  Save (localStorage, wrapped so the game still works without it)
@@ -10888,7 +11266,7 @@ function writeSave(){if(game.resetting)return;// mid-reset: the reload's pagehid
 function petSave(kind=game.kind){return save.pets[kind]||(save.pets[kind]={name:pick(SPECIES[kind].names),xp:0,lvl:1,hat:null,stats:null});}
 const xpNeed=l=>40+l*25;
 // Frog, lizard and salamander are free; the rest cost coins (anyone adopted before pricing stays owned).
-const FREE_PETS=['frog','lizard','salamander'],PET_PRICE=100,PET_PRICES={shark:180,nudi:140,dart:130,chick:110,wisp:160,fuzzworm:130,bun:150,golem:150,kraken:200,cuttle:150,bee:120,puffer:150,mush:150};
+const FREE_PETS=['frog','lizard','salamander'],PET_PRICE=100,PET_PRICES={tiel:160,manta:220,shark:180,nudi:140,dart:130,chick:110,wisp:160,fuzzworm:130,bun:150,golem:150,kraken:200,cuttle:150,bee:120,puffer:150,mush:150};
 const petPrice=k=>PET_PRICES[k]||PET_PRICE;
 const petOwned=k=>FREE_PETS.includes(k)||!!save.pets[k]||save.owned.includes(k);
 
@@ -11402,8 +11780,8 @@ const $=id=>document.getElementById(id);
 const game={mode:'boot',tool:'feed',food:'cricket',toyTool:null,world:null,pointer:{x:-99,y:-99,down:false,inside:false,moved:0,sprayT:0,vx:0,vy:0,lt:0},
   shake:0,flashT:0,flashMsg:'',name:'',kind:'',uiT:0,grabbing:false,chirpT:4,croakT:6,held:null,placing:null,dragObj:null,
   coinT:rand(15,30),thinkT:6,thought:null,hearts:0,bubbleT:0,trayOpen:true,firstRun:false};
-const makePet=(w,kind,x,y)=>kind==='frog'?new Frog(w,x,y):kind==='dart'?new DartFrog(w,x,y):kind==='chick'?new Chick(w,x,y):kind==='wisp'?new Wisp(w,x,y):kind==='fuzzworm'?new FuzzWorm(w,x,y):kind==='crab'?new Crab(w,x,y):kind==='turtle'?new Turtle(w,x,y):kind==='gsnail'?new GSnail(w,x,y):
-  kind==='tarantula'?new Spider(w,x,y):kind==='scorpion'?new Scorpion(w,x,y):kind==='kraken'?new Kraken(w,x,y):kind==='cuttle'?new Cuttle(w,x,y):kind==='bun'?new Bun(w,x,y):kind==='shark'?new Shark(w,x,y):kind==='nudi'?new Nudi(w,x,y):kind==='golem'?new Golem(w,x,y):kind==='bee'?new Bee(w,x,y):kind==='mush'?new Mush(w,x,y):kind==='puffer'?new Puffer(w,x,y):kind==='chameleon'?new Chameleon(w,x,y):kind==='dragon'?new Dragon(w,x,y):kind==='gecko'?new Gecko(w,x,y):kind==='axolotl'?new Axolotl(w,x,y):kind==='millipede'?new Millipede(w,x,y):kind==='slime'?new Slime(w,x,y):kind==='salamander'?new Salamander(w,x,y):kind==='lizard'?new Lizard(w,x,y):kind==='snake'?new Snake(w,x,y):new Walker(w,kind,x,y);
+const makePet=(w,kind,x,y)=>kind==='frog'?new Frog(w,x,y):kind==='dart'?new DartFrog(w,x,y):kind==='chick'?new Chick(w,x,y):kind==='tiel'?new Cockatiel(w,x,y):kind==='wisp'?new Wisp(w,x,y):kind==='fuzzworm'?new FuzzWorm(w,x,y):kind==='crab'?new Crab(w,x,y):kind==='turtle'?new Turtle(w,x,y):kind==='gsnail'?new GSnail(w,x,y):
+  kind==='tarantula'?new Spider(w,x,y):kind==='scorpion'?new Scorpion(w,x,y):kind==='kraken'?new Kraken(w,x,y):kind==='cuttle'?new Cuttle(w,x,y):kind==='bun'?new Bun(w,x,y):kind==='shark'?new Shark(w,x,y):kind==='nudi'?new Nudi(w,x,y):kind==='golem'?new Golem(w,x,y):kind==='bee'?new Bee(w,x,y):kind==='mush'?new Mush(w,x,y):kind==='puffer'?new Puffer(w,x,y):kind==='manta'?new Manta(w,x,y):kind==='chameleon'?new Chameleon(w,x,y):kind==='dragon'?new Dragon(w,x,y):kind==='gecko'?new Gecko(w,x,y):kind==='axolotl'?new Axolotl(w,x,y):kind==='millipede'?new Millipede(w,x,y):kind==='slime'?new Slime(w,x,y):kind==='salamander'?new Salamander(w,x,y):kind==='lizard'?new Lizard(w,x,y):kind==='snake'?new Snake(w,x,y):new Walker(w,kind,x,y);
 function createWorld(){
   const w={stats:{fed:72,happy:70,water:68},prey:[],parts:[],ripples:[],glassDrops:[],glassRings:[],fireflies:[],motes:[],
     bounds:{x0:TANK.x0+6,y0:TANK.y0+6,x1:TANK.x1-6,y1:TANK.y1-6},tank:null,pads:[],weeds:[],
@@ -11423,9 +11801,9 @@ function createWorld(){
 }
 // Which tank a pet lives in. Amphibious pets default to the paludarium but can be moved back.
 const AMPHI=['turtle','axolotl','frog','salamander','crab','snake'],AMPHI_TERRA=['crab','snake'];
-const DIVE_TEND={shark:0.25,nudi:0.9,puffer:0.5,cuttle:0.55,axolotl:0.8,kraken:0.85,crab:1,turtle:0.35,salamander:0.4,frog:0.22,snake:0.2};
-const WATERPREF={shark:1,nudi:1,puffer:1,cuttle:1,axolotl:0.8,frog:0.5,turtle:0.5,salamander:0.35,crab:0.3,snake:0.3,kraken:1};
-const SEA_PETS=['cuttle','puffer','shark','nudi'];
+const DIVE_TEND={manta:0.45,shark:0.25,nudi:0.9,puffer:0.5,cuttle:0.55,axolotl:0.8,kraken:0.85,crab:1,turtle:0.35,salamander:0.4,frog:0.22,snake:0.2};
+const WATERPREF={manta:1,shark:1,nudi:1,puffer:1,cuttle:1,axolotl:0.8,frog:0.5,turtle:0.5,salamander:0.35,crab:0.3,snake:0.3,kraken:1};
+const SEA_PETS=['cuttle','puffer','shark','nudi','manta'];
 // sea critters have no water need; the dinner roll's 'water' meter is a honey meter (honey fills it, misting never does)
 const noWater=w=>!!(w&&(w.sea||(w.pet&&(w.pet.kind==='wisp'||SEA_PETS.includes(w.pet.kind)))));
 const NO_HAT=['wisp'];// a living flame can't wear a hat
@@ -11744,7 +12122,7 @@ function dailyProgress(k,n){const D=save.daily;if(!D||D.date!==todayKey())return
   if(!D.bonus&&D.tasks.length&&D.tasks.every(t=>t.done)){D.bonus=true;addCoins(20);track('dailyAll');ui.goalToast('★ All daily tasks done!','Bonus +20 coins. See you tomorrow!');}
   if(ui.open==='mGoals')ui.renderGoals();}
 // ---- critter requests: now and then your critter asks for something; do it for a little reward ----
-const MIST_LOVERS=['frog','dart','salamander','axolotl','mush','gsnail','chameleon'];
+const MIST_LOVERS=['tiel','frog','dart','salamander','axolotl','mush','gsnail','chameleon'];
 function wpick(L){let s=0;for(const o of L)s+=o.w;let r=Math.random()*s;for(const o of L){r-=o.w;if(r<=0)return o;}return L[L.length-1];}
 function favFood(kind){const D=DIET[kind]||{},L=Object.entries(D).filter(([f])=>FOOD_PRICE[f]!==undefined).sort((a,b)=>b[1]-a[1]);const ok=L.filter(([f])=>save.coins>=(FOOD_PRICE[f]||0));return((ok[0]||L[0])||['cricket'])[0];}
 function newRequest(){const w=game.world,pet=w.pet,M=pet.mind,S=w.stats,D=DIET[game.kind]||{},L=[];
@@ -12230,7 +12608,7 @@ function renderPlay(){
   if(game.held&&!game.cursorUI){const q=game.held;if(q.layered){fb.clearLayer();q.drawL(fb);composite(fb,FOOD_PAINTER);}else q.draw(fb,w.t);}
   for(const p of w.parts){if(p.type==='drop'){pset(fb,p.x,p.y-p.h,drop);if(p.rain){pmix(fb,p.x,p.y-p.h-1,drop,0.7);pmix(fb,p.x,p.y-p.h-2,drop,0.35);}}else if(p.type==='mist')pmix(fb,p.x,p.y,mistc,clamp(p.life,0,1)*0.6);
     else if(p.type==='fdrop')pmix(fb,p.x,p.y-p.h,hex('#bfefff'),0.85);
-    else if(p.type==='down'){const f=clamp(p.life,0,1);pmix(fb,p.x,p.y-p.h,hex('#fff2a0'),0.9*f);pmix(fb,p.x+1,p.y-p.h,hex('#ffe060'),0.5*f);}
+    else if(p.type==='down'){const f=clamp(p.life,0,1);pmix(fb,p.x,p.y-p.h,p.c||hex('#fff2a0'),0.9*f);pmix(fb,p.x+1,p.y-p.h,p.c?shade(p.c,0.85):hex('#ffe060'),0.5*f);}
     else if(p.type==='steam'){// a soft vapour puff: swells as it rises, ragged at the edge, brightest on its upper side, fading away
       const k=clamp(p.life/p.max,0,1),a=1-k,r=0.9+a*2.8,f=Math.pow(Math.sin(Math.min(1,k*1.15)*Math.PI),0.7)*0.62,S=hex('#fbf6ee'),R2=Math.ceil(r);
       for(let yy=-R2;yy<=R2;yy++)for(let xx=-R2;xx<=R2;xx++){const d=Math.hypot(xx,yy*1.1)/r;if(d>=1)continue;const n=vnoise((p.x+xx)*0.7+p.ph*3,(p.y+yy)*0.7-p.life*2);const al=f*(1-d*d)*(0.55+0.6*n)*(yy<0?1:0.75);if(al>0.04)pmix(fb,p.x+xx,p.y+yy,S,Math.min(0.85,al));}}
@@ -12952,7 +13330,7 @@ const SPR={
   speech:['.kkkkkkkkkk.','kwwwwwwwwwwk','kwkkwkkwkkwk','kwwwwwwwwwwk','kwkkkkwkkkwk','kwwwwwwwwwwk','.kkkwwkkkkk.','...kwk......','...kk.......','............','............','............'],
 };
 // which little icon goes with each task / achievement (by the stat it counts)
-const PET_GROUPS=[['Amphibians',['frog','dart','salamander','axolotl']],['Reptiles',['lizard','gecko','chameleon','dragon','snake','turtle']],['Bugs',['tarantula','scorpion','crab','millipede','bee']],['Molluscs',['gsnail','cuttle','nudi']],['Birds',['chick']],['Fish',['puffer','shark']],['Fantasy',['slime','golem','mush','kraken','bun','wisp','fuzzworm']]];
+const PET_GROUPS=[['Amphibians',['frog','dart','salamander','axolotl']],['Reptiles',['lizard','gecko','chameleon','dragon','snake','turtle']],['Bugs',['tarantula','scorpion','crab','millipede','bee']],['Molluscs',['gsnail','cuttle','nudi']],['Birds',['chick','tiel']],['Fish',['puffer','shark','manta']],['Fantasy',['slime','golem','mush','kraken','bun','wisp','fuzzworm']]];
 const MENU_TIPS={
   firstPets:`Frog, lizard and salamander are free. Pick one to start, the rest can be adopted with coins later.`,
   mPets:'Visiting another critter is free. Everyone keeps their name, bond and hat while you are away.',
