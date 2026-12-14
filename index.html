@@ -1868,6 +1868,14 @@ const SFX=(()=>{
     petalSwirl:()=>{noise(0.8,{filter:'bandpass',freq:1200,to:3000,q:1,gain:0.03,attack:0.2});arp([1319,1568,1976,2349],0.09,{type:'sine',gain:0.018,dur:0.7});},
     popCrackle:()=>{for(let i=0;i<6;i++)noise(0.012,{filter:'highpass',freq:rand(3500,7000),gain:0.035,delay:i*0.025+Math.random()*0.02});},
     popBurst:()=>{for(let i=0;i<18;i++)noise(0.014,{filter:'highpass',freq:rand(3000,8000),gain:0.05,delay:i*0.022+Math.random()*0.02});tone(600,0.15,{type:'sine',to:1600,gain:0.02});},
+    boatRev:()=>{tone(70,0.7,{type:'sawtooth',to:190,gain:0.035,vib:[28,6]});tone(140,0.6,{type:'square',to:300,gain:0.012,vib:[28,10]});noise(0.6,{filter:'lowpass',freq:500,to:1400,gain:0.03,attack:0.05});},
+    boatSplash:()=>{noise(0.35,{filter:'bandpass',freq:1600,to:400,q:0.8,gain:0.06});tone(380,0.12,{type:'sine',to:140,gain:0.03,delay:0.03});},
+    neonZap:()=>{tone(2200,0.16,{type:'square',to:500,gain:0.016});arp([659,988,1319],0.045,{type:'square',gain:0.012,dur:0.12,delay:0.05});},
+    lanternFlash:()=>{tone(1320,0.7,{type:'sine',gain:0.03});tone(1980,0.6,{type:'sine',gain:0.016,delay:0.06});tone(2640,0.5,{type:'triangle',gain:0.008,delay:0.12});},
+    spoutWhoosh:()=>{noise(0.9,{filter:'bandpass',freq:300,to:2600,q:0.7,gain:0.07,attack:0.25});noise(0.7,{filter:'bandpass',freq:2600,to:600,q:0.9,gain:0.035,attack:0.1,delay:0.45});},
+    spoutSplash:()=>{noise(0.5,{filter:'bandpass',freq:1800,to:300,q:0.7,gain:0.07});tone(220,0.25,{type:'sine',to:70,gain:0.04,delay:0.02});noise(0.3,{filter:'highpass',freq:4000,gain:0.02,delay:0.12});},
+    spoutBurble:()=>{arp([196,247,294,233],0.07,{type:'sine',gain:0.025,dur:0.12});noise(0.4,{filter:'lowpass',freq:500,gain:0.025,attack:0.1});},
+    spoutThunder:()=>{noise(0.12,{filter:'highpass',freq:2200,gain:0.05});noise(1.8,{filter:'lowpass',freq:140,to:60,gain:0.09,attack:0.08,delay:0.08});tone(48,1.4,{type:'sine',to:36,gain:0.04,delay:0.1});},
     hydraRoar:()=>{for(const[f,d]of[[95,0],[130,0.06],[78,0.12]])tone(f,0.8,{type:'sawtooth',to:f*0.7,gain:0.03,vib:[16,9],delay:d});noise(0.7,{filter:'bandpass',freq:700,to:300,q:0.8,gain:0.06,attack:0.05});},
     hydraGurgle:()=>{tone(110,0.6,{type:'sawtooth',to:80,gain:0.03,vib:[22,10]});tone(165,0.5,{type:'triangle',to:120,gain:0.02,delay:0.15,vib:[18,8]});noise(0.5,{filter:'lowpass',freq:400,gain:0.03,attack:0.1});},
     solarFlare:()=>{noise(0.9,{filter:'bandpass',freq:500,to:2600,q:0.8,gain:0.08,attack:0.02});tone(220,0.9,{type:'sawtooth',to:110,gain:0.03});arp([880,1320,1760],0.07,{type:'sine',gain:0.025,dur:0.6});},
@@ -2009,7 +2017,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={anglerPing:6,anglerBloop:0.15,anglerChomp:0.3,swampBellow:4,swampSquelch:0.2,swampBurble:5,coinClink:0.06,coinShower:1,lotusBloom:0.4,petalSwirl:1,popCrackle:0.08,popBurst:1,hydraRoar:1.5,hydraHiss:1,hydraSnap:0.2,hydraGurgle:5,solarFlare:1.5,sunCharged:4,foxYelp:0.6,foxfireCrackle:0.4,foxHiss:1.2,basiliskHiss:1,frillRattle:1,basiliskGrowl:6,suitHiss:1,moonStep:0.12,jetPuff:0.5,radioBeep:4,bubbleBlow:0.15,bubblePop:0.06,bubbleBurst:1,boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={spoutWhoosh:1,spoutSplash:0.3,spoutBurble:3,spoutThunder:6,boatRev:0.8,boatSplash:0.3,neonZap:0.4,lanternFlash:0.8,anglerPing:6,anglerBloop:0.15,anglerChomp:0.3,swampBellow:4,swampSquelch:0.2,swampBurble:5,coinClink:0.06,coinShower:1,lotusBloom:0.4,petalSwirl:1,popCrackle:0.08,popBurst:1,hydraRoar:1.5,hydraHiss:1,hydraSnap:0.2,hydraGurgle:5,solarFlare:1.5,sunCharged:4,foxYelp:0.6,foxfireCrackle:0.4,foxHiss:1.2,basiliskHiss:1,frillRattle:1,basiliskGrowl:6,suitHiss:1,moonStep:0.12,jetPuff:0.5,radioBeep:4,bubbleBlow:0.15,bubblePop:0.06,bubbleBurst:1,boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -4714,7 +4722,212 @@ const SWATCHES={
   {id:'whitetip',name:'Whitetip',price:40,dot:['#6a7a84','#ffffff'],pal:{shark:{body:ramp('#2e3a42','#48585e','#6a7a84','#94a4ac'),tip:ramp('#a8b4ba','#d4dce0','#f2f6f8','#ffffff')}}},
   {id:'lemon',name:'Lemon',price:40,dot:['#c8a858','#f4f0dc'],outline:'#1a1408',pal:{shark:{body:ramp('#5a4618','#8a7030','#bca050','#e0c880'),tip:ramp('#4a3a14','#6e5824','#94783a','#b49a56'),belly:ramp('#b4aa88','#dcd4b4','#f4f0dc','#fffef6')}}},
   {id:'dusky',name:'Dusky',price:40,dot:['#2a3038','#0a0c10'],outline:'#030406',pal:{shark:{body:ramp('#0e1216','#1a2026','#2a3038','#40484e'),tip:ramp('#020304','#06080a','#0c0e12','#14181c'),belly:ramp('#8a9098','#b8bec4','#dce0e4','#f4f6f8')}}},
-  {id:'albino',name:'Albino',price:60,dot:['#f0e8ec','#e05a6a'],outline:'#3a2a2e',pal:{shark:{body:ramp('#a8969c','#d0c0c6','#f0e4e8','#fff8fa'),tip:ramp('#b8a4ac','#dccad0','#f4e8ec','#ffffff'),belly:ramp('#c8bcc0','#ece4e6','#fcf8f8','#ffffff'),eye:ramp('#5a0a14','#a01a28','#e04050','#ff9aa4')}}}],
+  {id:'albino',name:'Albino',price:60,dot:['#f0e8ec','#e05a6a'],outline:'#3a2a2e',pal:{shark:{body:ramp('#a8969c','#d0c0c6','#f0e4e8','#fff8fa'),tip:ramp('#b8a4ac','#dccad0','#f4e8ec','#ffffff'),belly:ramp('#c8bcc0','#ece4e6','#fcf8f8','#ffffff'),eye:ramp('#5a0a14','#a01a28','#e04050','#ff9aa4')}}},
+  // vivid skins paint the body themselves (s -2 snout .. 7 tail, l -1..1 across); sharkE splits back from belly as it rolls, so each has its own belly that sweeps into view
+  // an aloha shirt: teal shirt print with two big hibiscus flowers and broad palm leaves across its back, sunny yellow fin tips;
+  // its belly is a white undershirt buttoned down the middle with coconut buttons, so rolling over flashes its buttons
+  {id:'aloha',name:'Aloha shirt',tier:'vivid',dot:['#1cc0c8','#ff5a7a'],outline:'#063a44',ink:'#063a44',eye:ramp('#3a1a06','#6a3410','#9a5a22','#c88a4a'),
+   Tl:ramp('#0a5a6a','#0e8a9a','#1cc0c8','#8af0ec'),Hb:ramp('#a00a3a','#e0204e','#ff5a7a','#ffb4c4'),Yl:ramp('#c89a10','#f0c820','#ffe85a','#fff8c0'),Lf:ramp('#0a5a34','#178a44','#3ec864','#a0f0a0'),
+   Wt:ramp('#b8c4c8','#e0e8ea','#f6fafa','#ffffff'),Cn:ramp('#4a2a10','#6e421c','#9a6430','#c89458'),
+   FL:[[-0.55,-0.08,3.4,0.3],[1.35,0.4,2.9,0.9],[2.95,-0.3,2.7,1.4],[4.7,0.22,2,0.5]],LV:[[0.45,-0.5,0.6],[2.15,0.5,-0.5],[3.85,0.15,0.35],[5.6,-0.25,-0.3]],
+   paint(m,q,s,l,x,y,f){
+     if(m===M.BODY){const e=sharkE(f,l);
+       if(e>0){const b=sharkB(f,l),d=Math.abs(b-0.5);if(d<0.2&&s>-1.3&&s<5.4){const u=fract(s*0.55+0.2);if(d<0.17&&Math.abs(u-0.5)<0.24)return Math.abs(u-0.5)<0.09&&d<0.06?this.Cn[0]:this.Cn[Math.max(2,q)];return this.Tl[Math.min(3,q+1)];}return this.Wt[Math.min(3,q+1)];}// a white undershirt with the teal placket and its coconut buttons down the middle
+       const R=sharkRad(s);for(const[u,v,r0,ph]of this.FL){const dx=(s-u)*SHARK_SEG,dy=(l-v)*R,r=Math.hypot(dx,dy),th=Math.atan2(dy,dx);// big hibiscus flowers
+         if(r<0.9)return this.Yl[Math.max(2,q)];if(r<r0*(0.55+0.45*Math.abs(Math.cos(th*2.5+ph))))return r<r0*0.42?this.Hb[1]:this.Hb[q];}
+       for(const[u,v,a]of this.LV){const dx=(s-u)*SHARK_SEG,dy=(l-v)*R,c=Math.cos(a),sn=Math.sin(a),p=dx*c+dy*sn,o=-dx*sn+dy*c;// broad palm leaves
+         if((p/3.6)**2+(o/1.25)**2<1)return Math.abs(o)<0.32?this.Lf[3]:this.Lf[clamp(q,1,2)];}
+       return this.Tl[q];}
+     if(m===M.LIMB||m===M.CLAW){if(f.roll>0.6&&m===M.LIMB)return this.Wt[Math.min(3,q+1)];return s>0.72?this.Yl[Math.max(1,q)]:this.Tl[q];}}},
+  // a surfboard: a glossy cream retro board with a wooden stringer down its spine and twin sunset racing stripes (coral, orange, gold) down its length,
+  // its fins painted like bright turquoise board fins; underneath is the glossy turquoise bottom of the board with a white pinline
+  {id:'surf',name:'Surfboard',tier:'vivid',dot:['#f6ead0','#ff8a3a'],outline:'#3a2a10',ink:'#5a3a1a',eye:ramp('#0a3a4a','#145a6a','#1e8a9a','#4ac0c8'),
+   Cr:ramp('#b8a070','#e2cfa0','#f8edd4','#fffbf2'),St:ramp('#5a3410','#7e4c1c','#a46a2e','#c8904c'),Tq:ramp('#0a6a7a','#12a2b2','#3ad8e0','#b4fcff'),
+   SB:[[1.4,ramp('#9a1a2a','#d8384a','#ff6070','#ffb0b4')],[2.05,ramp('#b0400a','#e8681a','#ff9a3a','#ffd09a')],[2.8,ramp('#b0800a','#e8b41a','#ffd84a','#fff4b0')]],
+   paint(m,q,s,l,x,y,f){
+     if(m===M.BODY){const e=sharkE(f,l);
+       if(e>0){const b=sharkB(f,l);if(Math.abs(b-0.5)<0.07&&s>-1.4&&s<6)return hex('#f4ffff');return this.Tq[q];}// the board's glossy bottom and its pinline
+       if(e>-0.12)return this.Tq[Math.max(1,q)];// a turquoise rail along its side
+       if(Math.abs(l)<0.07&&s>-1.6)return this.St[Math.min(3,q+1)];// the stringer
+       {const a=Math.abs(l)-Math.max(0,-0.9-s)*0.25;if(s>-1.5&&s<5.6&&a>0.13){const k=a<0.27?0:a<0.37?1:a<0.44?2:-1;if(k>=0)return this.SB[k][1][q];}}// twin sunset racing stripes running nose to tail
+       return this.Cr[q];}
+     if(m===M.LIMB||m===M.CLAW){if(f.roll>0.6&&m===M.LIMB)return this.Tq[q];return s>0.8?this.Cr[Math.max(2,q)]:this.Tq[q];}}},
+  // a warbird: an olive-drab fighter plane with the famous shark-mouth nose art (a red grin full of white teeth and a painted eye on each side of its snout),
+  // a red, white and blue roundel on its back and yellow fin tips; underneath it's a plane's pale sky-blue belly with another roundel
+  {id:'warbird',name:'Warbird',tier:'vivid',dot:['#7e8a34','#ee3030'],outline:'#262c0a',ink:'#262c0a',eye:ramp('#3a2606','#6a4a10','#9a7020','#c89a3a'),
+   Ol:ramp('#3a4214','#56601e','#7a8630','#a4b05a'),Sk:ramp('#6a98b8','#98c2dc','#c4e2f2','#eef8ff'),Rd:ramp('#7a0a14','#c0181e','#ee3030','#ff8a7a'),Nv:ramp('#0e1e5a','#1a3488','#2a50b8','#5a80e0'),Ye:ramp('#b08a08','#e0b414','#ffd23a','#fff0a0'),
+   paint(m,q,s,l,x,y,f){
+     if(m===M.BODY){const e=sharkE(f,l);if(e>0){const b=sharkB(f,l),dx=(s-1.6)*SHARK_SEG,dy=(b-0.5)*2*sharkRad(s),r=Math.hypot(dx,dy);if(r<3.2&&f.roll>0.5)return r<1.2?this.Rd[Math.max(2,q)]:r<2.2?hex('#fffaf0'):this.Nv[Math.max(1,q)];return this.Sk[q];}// the pale sky-blue belly with a roundel under it
+       const al=Math.abs(l);
+       if(s<0.1){const u=(s+1.95)/2.05,lip=0.1+0.66*Math.pow(u,1.15);// the nose art: a red grin along each side of the snout, white teeth on its upper lip
+         if(al>lip){const d=al-lip;if(d<0.24&&fract(u*5)<0.6-d*1.6)return hex('#fffaf0');return this.Rd[Math.max(1,q)];}
+         if(Math.hypot((s+0.2)/0.36,(al-0.38)/0.2)<1)return Math.hypot((s+0.12)/0.17,(al-0.4)/0.1)<1?this.Ol[0]:hex('#fffaf0');}// a painted eye
+       {const dx=(s-2.85)*SHARK_SEG,dy=l*sharkRad(s)*1.15,r=Math.hypot(dx,dy);if(r<2.8)return r<1.05?this.Rd[Math.max(2,q)]:r<1.95?hex('#fffaf0'):this.Nv[Math.max(1,q)];}// a red, white and blue roundel
+       return this.Ol[q];}
+     if(m===M.LIMB||m===M.CLAW){if(f.roll>0.6&&m===M.LIMB)return this.Sk[q];return s>0.78?this.Ye[Math.max(1,q)]:this.Ol[q];}}},
+  // a rocket pop: the striped ice lolly, cherry red at the snout, white in the middle and blue raspberry to the tail, with an icy shine;
+  // its belly is the melty side, the colours running together in soft pastel drips
+  {id:'rocketpop',name:'Rocket pop',tier:'vivid',dot:['#ff3a3a','#3a9aff'],outline:'#141a4a',ink:'#2a0a3a',eye:ramp('#0a1a5a','#14308a','#2a4ab8','#5a7ae0'),
+   Rd:ramp('#8a0a1a','#d01a2a','#ff3a40','#ff9a8a'),Wh:ramp('#b8c4d4','#e2eaf4','#f8fbff','#ffffff'),Bl:ramp('#0a3a9a','#1a5ad8','#3a9aff','#a8d8ff'),
+   Rp:ramp('#c04a64','#ff7a90','#ffaab8','#ffdce2'),Bp:ramp('#3a7ac8','#6aaaf0','#9acaff','#d4ecff'),
+   band(s,w){return s<1.25+w?0:s<3.55+w?1:2;},
+   paint(m,q,s,l,x,y,f){
+     if(m===M.BODY){const e=sharkE(f,l);
+       if(e>0){const b=sharkB(f,l),dr=0.9*Math.max(0,Math.sin(b*11))**4;const k=this.band(s-dr,0.18*Math.sin(b*9));return[this.Rp,this.Wh,this.Bp][k][Math.min(3,q+1)];}// pastel drips running down the melty side
+       const k=this.band(s,0.22*Math.sin(l*5));const R=[this.Rd,this.Wh,this.Bl][k];if(q>=2&&l<-0.25&&l>-0.55)return k===1?hex('#ffffff'):R[3];return R[q];}// red, white and blue, an icy shine down one side
+     if(m===M.LIMB||m===M.CLAW){if(f.roll>0.6&&m===M.LIMB)return this.Wh[q];const k=this.band(sharkAlong(f,x+.5,y+.5),0);return[this.Rd,this.Wh,this.Bl][k][q];}}},
+  // a speedboat that rides on top of the water (nothing washes over it, it never dives): a glossy white hull, red racing stripes edged in navy, a tinted windscreen,
+  // white fins tipped red; underneath, red anti-fouling paint below a navy boot stripe. A frothy wake fans out behind it as it cruises and foam hugs its hull;
+  // spray flies off the bow when it guns it (spooked or striking) and a chomp throws up a splash. Rubbed, it capsizes: hull-up, its propeller ticking round
+  {id:'speedboat',name:'Speedboat',tier:'special',fx:'boat',afloat:1,gills:false,dot:['#f4f8fc','#e8283a'],outline:'#14204a',ink:'#14204a',eye:ramp('#0a1440','#14246a','#22389a','#4a64c8'),
+   snd:{swish:'boatRev',chomp:'boatSplash'},rollText:'capsized and is bobbing hull-up, its propeller ticking round',
+   Wt:ramp('#a8b4c4','#d8e2ec','#f4f8fc','#ffffff'),Rd:ramp('#7a0a14','#c0141e','#e8283a','#ff7a7a'),Nv:ramp('#0a1440','#14246a','#22389a','#4a64c8'),
+   Gl:ramp('#0a3a5a','#145a7e','#2a8ab0','#9ae4ff'),Br:ramp('#6a4a0a','#a8781a','#e0b040','#fff0a0'),Af:ramp('#5a0a14','#8e141c','#b82424','#e05448'),
+   paint(m,q,s,l,x,y,f){
+     if(m===M.BODY){const e=sharkE(f,l);
+       if(e>0)return e<0.12?this.Nv[Math.max(1,q)]:e<0.22?this.Wt[Math.min(3,q+1)]:this.Af[q];// a navy boot stripe, a white line, then red anti-fouling paint
+       const al=Math.abs(l),d=s+0.62-al*al*0.45;
+       if(Math.abs(d)<0.2&&al<0.74)return d<-0.1?this.Wt[3]:this.Gl[q>=2&&al<0.3?3:Math.max(1,q-1)];// a tinted windscreen curving across in front of the fin
+       if(al>0.34&&al<0.62&&s>-1.5&&s<6)return al>0.53?this.Nv[Math.max(1,q)]:this.Rd[q];// racing stripes along each side, edged navy
+       return this.Wt[q];}// glossy white hull
+     if(m===M.LIMB||m===M.CLAW){if(f.roll>0.6&&m===M.LIMB)return this.Af[q];return s>0.74?this.Rd[Math.max(1,q)]:this.Wt[Math.max(1,q)];}
+     if(m===M.F_GEM)return this.Br[q];},// the brass propeller
+   spray(n,x,y,v,up){const S=this.spr||(this.spr=[]);for(let i=0;i<n;i++){const a=rand(TAU),s2=rand(v*0.4,v);S.push({x,y,h:1,vh:rand(up*0.6,up),vx:Math.cos(a)*s2,vy:Math.sin(a)*s2*0.6,t:0,life:1.4});}},
+   onStartle(){const[x,y]=this.W(4,0);this.sw.spray.call(this,24,x,y,42,40);},
+   onChomp(hd){this.sw.spray.call(this,18,hd.x,hd.y,26,38);},
+   upd(dt){const n=this.spine.length,K=this.wk||(this.wk=[]);for(const k of K)k.t+=dt;this.wk=K.filter(k=>k.t<k.life);
+     const go=this.roll<0.3&&this.state!=='grabbed',sp=this.spineeed;
+     if(go){this.wkT=(this.wkT||0)-dt*(0.6+sp/9);if(this.wkT<0&&this.wk.length<70){this.wkT=0.06;const S0=this.spine,sx=S0[n-1].x,sy=S0[n-1].y-this.h,ax=S0[n-3].x,ay=S0[n-3].y-this.h,dx=sx-ax,dy=sy-ay,d=Math.hypot(dx,dy)||1;
+       this.wk.push({x:sx,y:sy,px:-dy/d,py:dx/d,t:0,life:1.2+Math.min(1,sp*0.03),v:sp});}}// the wake: each point spreads out sideways as it falls behind
+     const S=this.spr||(this.spr=[]);for(const p of S){p.t+=dt;p.vh-=95*dt;p.h=Math.max(0,p.h+p.vh*dt);p.x+=p.vx*dt;p.y+=p.vy*dt;}this.spr=S.filter(p=>p.t<p.life&&!(p.h<=0&&p.t>0.2));
+     if(go&&sp>20&&Math.random()<dt*28){const sd=Math.random()<0.5?-1:1,[bx,by]=this.W(5.2,sd*2.8),c=Math.cos(this.ang),sn=Math.sin(this.ang),v=rand(14,26);
+       this.spr.push({x:bx,y:by,h:1,vh:rand(16,30),vx:-sn*sd*v-c*5,vy:c*sd*v-sn*5,t:0,life:0.9});}// spray off the bow when it guns it
+     this.prop=(this.prop||0)+dt*(this.roll>0.6?3.5:0);const B=this.bub||(this.bub=[]);for(const b of B){b.t+=dt;b.y-=dt*6;b.x+=Math.sin(b.t*7+b.ph)*dt*3;}this.bub=B.filter(b=>b.t<1.4);
+     if(this.roll>0.6){this.bbT=(this.bbT||0)-dt;if(this.bbT<0){this.bbT=rand(0.25,0.6);const[x,y]=this.bentF(n-1.7);this.bub.push({x:x+rand(-1,1),y:y-1,t:0,ph:rand(TAU)});}}},// bubbles from the prop while it's capsized
+   under(fb){const F=hex('#f4fbff'),n=this.spine.length;
+     for(const k of this.wk||[]){const u=k.t/k.life,a=(1-u)*(0.5+Math.min(0.4,k.v*0.014)),sp=1.6+k.t*(4+k.v*0.22);
+       for(const sd of[-1,1]){const x=k.x+k.px*sp*sd,y=k.y+k.py*sp*sd;pmix(fb,x,y,F,a);pmix(fb,x+k.px*sd*0.9,y+k.py*sd*0.9,F,a*0.5);}// the two arms of the wake spreading out
+       if(u<0.55){const c=0.75*(1-u/0.55);pmix(fb,k.x,k.y,F,c);pmix(fb,k.x+Math.sin(k.t*40+k.x),k.y+Math.cos(k.t*37+k.y),F,c*0.6);}}// a churned white trail straight behind the propeller
+     for(let i=0;i<n-1;i++){const[x,y]=this.bent(i),[x2,y2]=this.bent(i+1),dx=x2-x,dy=y2-y,d=Math.hypot(dx,dy)||1,r=SHARK_R[i]*this.sc+0.9;// foam hugging the hull where it sits in the water
+       for(const sd of[-1,1])pmix(fb,x-dy/d*r*sd,y+dx/d*r*sd,F,0.28+0.14*Math.sin(this.t*5+i*1.3+sd));}
+     {const[x,y]=this.W(8.2,0);pmix(fb,x,y,F,0.45);}},
+   post(fb){if(this.roll<0.55)return;const n=this.spine.length,[x,y]=this.bentF(n-1.7),a=this.prop||0;// capsized: the propeller and its hub turn up at the stern
+     for(let k=0;k<3;k++){const b=a+k*TAU/3;fb.cap(x,y,0.55,x+Math.cos(b)*2.3,y+Math.sin(b)*1.7,0.75,M.F_GEM,4,0,1,1);}fb.cap(x,y,0.85,x,y,0.85,M.F_GEM,5,0,0,1.6);},
+   extras(fb){for(const p of this.spr||[]){const f=1-p.t/p.life;pmix(fb,p.x,p.y-p.h,hex('#ffffff'),0.95*f);if(p.h>1.5)pmix(fb,p.x,p.y,hex('#0a2030'),0.1*f);}
+     for(const b of this.bub||[]){const f=1-b.t/1.4;pmix(fb,b.x,b.y,hex('#e8fbff'),0.8*f);}}},
+  // a neon runner: synthwave, a deep violet body traced in hot pink neon down its flanks and a cyan line down its spine, neon-tipped fins.
+  // Its tail lays a glowing pink light ribbon along its path, so its lazy loops draw shining rings round the tank (lovely at night);
+  // spooked it flashes a neon shockwave, a chomp sparks. Rubbed, it rolls over into sleep mode: a striped synthwave sun glows on its belly and its neon breathes slowly
+  {id:'neon',name:'Neon runner',tier:'special',fx:'neon',selfLit:1,dot:['#ff3ac8','#3af0ff'],outline:'#1a0636',ink:'#2a0a4a',eye:ramp('#0a4a6a','#14a0c8','#5af0ff','#e0ffff'),
+   snd:{swish:'neonZap'},rollText:'rolled over into sleep mode, its neon pulsing slowly over a glowing synthwave sun',
+   Vi:ramp('#1c0a3c','#2c1260','#421e84','#6030aa'),Pk:ramp('#b01488','#ff3ac8','#ff8ae4','#ffe0f8'),Cy:ramp('#0a7aa0','#3af0ff','#9af8ff','#f0ffff'),
+   lit(f){return f.roll>0.5?0.5+0.5*Math.sin(f.t*2.2):1;},// asleep, the neon breathes
+   paint(m,q,s,l,x,y,f){const k=this.lit(f)>0.55?2:1;
+     if(m===M.BODY){const e=sharkE(f,l),al=Math.abs(l);
+       if(e>0){const b=sharkB(f,l),dx=(s-1.9)*SHARK_SEG,dy=(b-0.5)*2*sharkRad(s),r=Math.hypot(dx*0.85,dy);
+         if(r<3.9&&f.roll>0.4){if(dy>0.2&&fract(dy*0.62)<0.36)return this.Vi[2];return dy<-1.6?hex('#ffe85a'):dy<0?hex('#ffac3a'):dy<1.6?hex('#ff6a8a'):hex('#ee3ab8');}// a striped synthwave sun
+         if(fract(s*1.4)<0.13||Math.abs(fract(b*3)-0.5)<0.07)return this.Cy[0];return this.Vi[Math.max(1,q)];}// on a neon grid
+       if(e>-0.12)return this.Pk[k];
+       if(al<0.1&&s>-1.7)return this.Cy[k];// a cyan line down its spine
+       if(al>0.5&&al<0.66&&s>-1.4)return this.Pk[k];// hot pink neon down each flank
+       return this.Vi[q];}
+     if(m===M.LIMB){if(f.roll>0.6)return s>0.7?this.Cy[k]:this.Vi[Math.max(1,q)];return s>0.72?this.Pk[k]:this.Vi[q];}
+     if(m===M.CLAW)return s>0.66?this.Cy[k]:this.Vi[q];},
+   upd(dt){const T=this.trail||(this.trail=[]);for(const p of T)p.t+=dt;while(T.length&&T[0].t>2)T.shift();
+     if(this.roll<0.3&&this.state!=='grabbed'){const n=this.spine.length,q=this.spine[n-1],x=q.x,y=q.y-this.h,L=T[T.length-1];if(!L||Math.hypot(x-L.x,y-L.y)>0.7)T.push({x,y,t:0});}// the light ribbon off its tail, along the path it swam
+     const G=this.rg||(this.rg=[]);for(const r of G)r.t+=dt;this.rg=G.filter(r=>r.t<0.9);MFX.step(this,dt);},
+   zap(n,x,y,v){for(let i=0;i<n;i++){const a=rand(TAU),s2=rand(v*0.4,v);MFX.add(this,{k:'csp',x,y,vx:Math.cos(a)*s2,vy:Math.sin(a)*s2*0.7,c:hex(i%2?'#3af0ff':'#ff3ac8'),life:rand(0.4,0.8)});}},
+   onStartle(){const[x,y]=this.W(1,0);this.rg.push({x,y,t:0});this.sw.zap.call(this,22,x,y,55);},
+   onChomp(hd){this.sw.zap.call(this,12,hd.x,hd.y,35);},
+   under(fb){const T=this.trail||[],P=hex('#ff3ac8'),C=hex('#ffe4fa');for(let i=1;i<T.length;i++){const a=T[i-1],b=T[i],f=1-b.t/2,d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d));// a glowing ribbon: a pale core edged in pink
+       for(let k=0;k<n;k++){const x=lerp(a.x,b.x,k/n),y=lerp(a.y,b.y,k/n);pmix(fb,x,y,C,0.9*f);pmix(fb,x,y-1,P,0.75*f);pmix(fb,x,y+1,P,0.75*f);}}},
+   extras(fb){MFX.draw(fb,this);for(const r of this.rg||[]){const R=4+r.t*30,a=(1-r.t/0.9)*0.8;for(let k=0;k<72;k++){const th=k/72*TAU;pmix(fb,r.x+Math.cos(th)*R,r.y+Math.sin(th)*R*0.55,hex(k%2?'#3af0ff':'#ff3ac8'),a);}}},// a neon shockwave
+   glow(fb,night){const k=0.3+night*0.9,lt=this.sw.lit(this),n=this.spine.length,T=this.trail||[];
+     for(let i=0;i<T.length;i++){const f=1-T[i].t/2;padd(fb,T[i].x,T[i].y,150*f*k,40*f*k,120*f*k);if(i%3===0)MFX.pool(fb,T[i].x,T[i].y,2.5+night*1.5,[255,60,200],0.22*f*k);}
+     for(let i=0;i<n-1;i++){const[x,y]=this.bent(i),[x2,y2]=this.bent(i+1),dx=x2-x,dy=y2-y,d=Math.hypot(dx,dy)||1,r=SHARK_R[i]*0.58;
+       for(const sd of[-1,1])MFX.pool(fb,x-dy/d*r*sd,y+dx/d*r*sd,2.6+night*1.5,[255,60,200],0.32*k*lt);MFX.pool(fb,x,y,2.2+night,[60,230,255],0.25*k*lt);}
+     if(this.roll>0.4){const[x,y]=this.bentF(1.9);MFX.pool(fb,x,y,6+night*8,[255,150,60],0.4*k*this.roll*lt);}
+     for(const p of this.fxp||[])if(p.k==='csp'){const a=1-p.t/p.life,c=p.c;padd(fb,p.x,p.y,(c&255)*0.4*a*k,(c>>8&255)*0.4*a*k,(c>>16&255)*0.4*a*k);}}},
+  // a lantern shark: real lanternsharks glow from their bellies. Deep velvet indigo with big green eyes and glowing flank marks, its belly speckled with photophores
+  // that twinkle; the belly light shines down onto the floor, so a soft pool of blue light follows it round the tank. Spooked, it gives a bright flash.
+  // Rubbed, it rolls belly-up and shines up like a lamp, lighting up the tank round it
+  {id:'lantern',name:'Lantern shark',tier:'special',fx:'lantern',selfLit:1,dot:['#3c3070','#5ae0ff'],outline:'#0e0a24',ink:'#120c2e',eye:ramp('#0a4a2a','#14905a','#3ae08a','#b0ffd8'),
+   rollText:'rolled belly-up and is shining up like a lamp',
+   In:ramp('#1a1438','#2a2052','#3c3070','#56489a'),Nv:ramp('#0c1430','#142048','#1c2c60','#2a3e7a'),Gl:ramp('#1a6a9a','#3ab4e8','#8ae8ff','#f0ffff'),
+   paint(m,q,s,l,x,y,f){
+     if(m===M.BODY){const e=sharkE(f,l);
+       if(e>0){const b=sharkB(f,l),u=s*1.7+b*0.85,v=b*4.4,cu=Math.floor(u),cv=Math.floor(v),fu=u-cu-0.5,fv=v-cv-0.5,tw=0.5+0.5*Math.sin(f.t*2.4+cu*1.7+cv*2.3);// photophores twinkling over its belly
+         if(fu*fu+fv*fv*1.3<0.09&&s>-1.5)return this.Gl[tw>0.4?3:2];return e<0.1?this.Gl[0]:this.Nv[q];}
+       const al=Math.abs(l);if(((s-4.0)/1.15)**2+((al-0.68)/0.17)**2<1||((s-0.6)/0.7)**2+((al-0.74)/0.13)**2<1)return this.Gl[q>=2?3:2];// glowing flank marks
+       if(s>-0.8&&s<5.6){const u=s/0.62,cu=Math.round(u),du=(u-cu)*0.62,dl=al-0.46;if(du*du/0.03+dl*dl/0.012<1){const tw=0.5+0.5*Math.sin(f.t*3+cu*2.1+(l>0?1.3:0));return this.Gl[tw>0.35?3:2];}}// a twinkling row of lights down each side
+       if(q===3&&l<-0.3)return this.In[3];return this.In[Math.min(2,q)];}// soft velvet indigo
+     if(m===M.LIMB||m===M.CLAW){if(f.roll>0.6&&m===M.LIMB)return this.Nv[q];return s>0.8?this.Gl[1]:this.In[q];}},
+   onStartle(){this.flash=1;if(!this.preview)SFX.play('lanternFlash');},
+   upd(dt){this.flash=Math.max(0,(this.flash||0)-dt*1.6);},
+   glow(fb,night){const k=0.35+night*0.95,R=this.roll,n=this.spine.length,F=this.flash||0;
+     for(let i=0;i<n-1;i++){const[x,y]=this.bent(i);MFX.pool(fb,x+1,y+5,4.5+night*3.5,[70,190,255],(0.16+0.22*night)*(1-R*0.6)*k,0.55);}// the belly light shining down on the floor under it
+     for(let i=0;i<n-1;i++){const[x,y]=this.bent(i),[x2,y2]=this.bent(i+1),dx=x2-x,dy=y2-y,d=Math.hypot(dx,dy)||1,r=SHARK_R[i]*(1-R*1.1);MFX.pool(fb,x+dy/d*r,y-dx/d*r,1.6+night,[90,210,255],0.35*k);}// its glowing belly edge
+     if(R>0.25){const[x,y]=this.bentF(1.5);MFX.pool(fb,x,y,(10+night*30)*R,[90,200,255],(0.32+0.3*night)*R*k,0.75);MFX.pool(fb,x,y,6*R,[200,245,255],0.4*R*k,0.7);}// rolled belly-up it shines up like a lamp
+     if(F>0.01){const[x,y]=this.bentF(1);MFX.pool(fb,x,y,14+30*F,[150,225,255],0.7*F*k,0.75);}}},
+  // the waterspout: a shark of the storm sea riding inside a spinning waterspout. Deep sea blue, a wave breaking white along each flank,
+  // a pale sea-foam belly, foam-tipped fins, and its dorsal fin is a wave curling over and breaking on its back.
+  // Round it spins a funnel of spray (behind it and in front, so it rides inside), and out of it a twisting column of water climbs to a
+  // storm cloud trailing rain; now and then lightning forks down beside it with a crack of thunder. Spooked, the spout whips wide;
+  // a chomp throws up a splash. Rubbed, the spout sinks back into a calm whirlpool and it floats belly-up in the eye, turning slowly
+  {id:'spout',name:'Waterspout',tier:'mythic',fx:'spout',selfLit:1,dot:['#1e4e7a','#e8fbff'],outline:'#0a2440',ink:'#0a2440',eye:ramp('#0a5a7a','#2ab4e0','#8ae8ff','#ffffff'),
+   snd:{swish:'spoutWhoosh',chomp:'spoutSplash',bloop:'spoutBurble'},rollText:'is floating belly-up in the eye of a calm whirlpool, turning slowly',
+   Sb:ramp('#0c2442','#163e68','#245c8e','#3c7cb2'),Fm:ramp('#9ccce0','#cdeaf4','#eefaff','#ffffff'),Wa:ramp('#145a86','#2a86b4','#5ab8d8','#a8e4f2'),Cl:ramp('#1a2644','#2a3a60','#435a86','#6a86b2'),
+   paint(m,q,s,l,x,y,f){
+     switch(m){
+       case M.BODY:{const e=sharkE(f,l);if(e>0)return e<0.1?this.Fm[2]:this.Fm[Math.max(0,q-1)];// sea-foam belly
+         const cr=-0.36+0.11*Math.sin(s*2.7-f.t*2.4);if(e>cr)return e<cr+0.08?this.Fm[Math.max(2,q)]:this.Wa[Math.min(2,q)];// a wave breaking white along each flank
+         return this.Sb[q];}// deep storm-sea blue
+       case M.LIMB:if(f.roll>0.6)return this.Fm[q];return s>0.62?this.Fm[Math.max(1,q)]:s>0.4?this.Wa[q]:this.Sb[q];// foam-tipped fins
+       case M.CLAW:return s>0.8?this.Fm[Math.max(1,q)]:s>0.64?this.Wa[q]:this.Sb[q];// the wave curling over its back
+       case M.LEAF1:{const v=fract(s*4.2+l*0.45-f.t*1.8);if(v<0.17)return this.Fm[Math.max(1,q)];const a=Math.abs(l);return a>0.7?this.Wa[0]:a>0.38?this.Wa[1]:this.Wa[Math.min(3,q+1)];}// the twisting column, foam bands winding up it
+       case M.F_PETAL:if((f.ltn||0)>0.45)return q>=2?hex('#ffffff'):hex('#c4d0ee');return y>(f._cb||0)?this.Cl[Math.min(1,q)]:this.Cl[q];}},// the storm cloud (lit up by the lightning)
+   geo(){const t=this.t,hf=this.spH??1,Wp=this.whip||0,[cx,cy]=this.bentF(2.4),Ht=Math.max(16,Math.min(48,cy-12))*hf,k=0.45+0.55*hf;
+     return{cx,cy,t,hf,Wp,Ht,rx:(12+Wp*6)*k,ry:(5+Wp*2.5)*k,Hc:9*hf};},
+   col(G){const{cx,cy,t,Ht,Wp,Hc}=G,P=[];for(let k=0;k<=12;k++){const u=k/12,sw=(Math.sin(t*1.1+u*3.1)*(1+u*4.2)+Math.sin(t*2.7+u*6.5)*3.2*u*(1-u))*(1+Wp*2.2);
+       const lx=clamp(-(this.vx||0)*0.3,-9,9)*u*u;P.push([cx+sw+lx,cy-3-u*(Ht-3),1.5+3.6*Math.pow(u,2.4)+1.6*Math.pow(1-u,5),u]);}return P;},
+   // the spray funnel spinning round it: half behind (drawn under it), half in front (drawn over it)
+   casc(fb,G,front){const{cx,cy,rx,ry,hf}=G,F=hex('#f2fcff'),C=hex('#c8ecf6'),A=Math.min(1,hf*1.5);if(A<0.03)return;
+     for(const p of this.sk||[]){const sa=Math.sin(p.a);if(front!==(sa>0))continue;const f=Math.min(1,p.t*4)*(1-p.t/p.life),r=p.r*(1-0.55*p.u),x=cx+Math.cos(p.a)*rx*r,y=cy+sa*ry*r-p.u*G.Hc;
+       pmix(fb,x,y,p.c?C:F,0.85*f*A);if(p.big)pmix(fb,x+1,y,F,0.55*f*A);}
+     for(let k=0;k<36;k++){const a=k/36*TAU+G.t*1.3,sa=Math.sin(a);if(front!==(sa>0))continue;const w=Math.sin(a*4+G.t*5);if(w<-0.3)continue;const x=cx+Math.cos(a)*rx*1.05,y=cy+sa*ry*1.05+1;pmix(fb,x,y,F,(0.35+0.4*w)*A);if(w>0.3)pmix(fb,x,y-1,F,0.3*w*A);}},// churned foam round its foot
+   under(fb){const V=this.sw,G=V.geo.call(this),{cx,cy,t,hf}=G,F=hex('#f2fcff');
+     {const wp=0.25+0.75*(1-hf),D=hex('#0a3050');for(let j=0;j<30;j++){const a=j/30*TAU,r=1-0.4*Math.abs(Math.sin(a*2+t));pmix(fb,cx+Math.cos(a)*4.5*r,cy+Math.sin(a)*2*r,D,0.3*wp);pmix(fb,cx+Math.cos(a)*2.5*r,cy+Math.sin(a)*1.1*r,D,0.35*wp);}// the dark eye
+       for(let k=0;k<4;k++)for(let j=0;j<80;j++){const u=j/80,r=(0.1+0.9*u)*(20+8*wp),a=t*1.5+k*TAU/4-u*3.8,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*0.42,al=0.8*wp*(1-u*0.35);pmix(fb,x,y,F,al);pmix(fb,x,y+1,hex('#bfe6f2'),al*(u>0.3?0.7:0.4));}
+       if(wp>0.4)for(let j=0;j<90;j++){const a=j/90*TAU-t*0.8,w=0.5+0.5*Math.sin(a*6+t*2),R=29;pmix(fb,cx+Math.cos(a)*R,cy+Math.sin(a)*R*0.42,F,(wp-0.4)*0.6*w);}}// the rim of the whirlpool// a whirlpool turning on the water
+     V.casc.call(this,fb,G,false);if(hf<0.05){this._cl=null;return;}
+     const P=V.col.call(this,G),T=P[P.length-1],cs=0.5+0.5*hf,tx=T[0],ty=T[1]-2;this._cl=[tx,ty];this._cb=ty+2.2*cs;
+     for(let k=0;k<10;k++){const ph=fract(t*1.3+k*0.37),x0=tx+(k-4.5)*3.3*cs+Math.sin(k*3.7)*1.4,y0=ty+3*cs+ph*16;if(Math.abs(x0-T[0])<T[2]+1)continue;for(let q=0;q<3;q++)pmix(fb,x0-q*0.5,y0+q,hex('#a8c4dc'),0.4*(1-ph)*hf);}// rain trailing from the cloud
+     const o=this.outline;this.outline=hex('#0e4a72');
+     freshLayer(fb,()=>{for(let k=0;k<P.length-1;k++){const[a0,a1,r0,u0]=P[k],[b0,b1,r1,u1]=P[k+1];fb.cap(a0,a1,r0,b0,b1,r1,M.LEAF1,3,u0,u1,0.4);}compositeFade(fb,this,0.62);});// the twisting column
+     this.outline=o;
+     freshLayer(fb,()=>{for(const[dx,dy,r]of[[-11,2.2,3.4],[-5,2.6,4],[2,2.8,4.2],[8.5,2.4,3.8],[14,2.6,2.8],[-15.5,2.8,2.2],[-7.5,-1,4],[-1,-2.6,5],[5.5,-1.6,4.4],[10.5,0.2,3.2]])fb.cap(tx+dx*cs,ty+dy*cs,r*cs,tx+dx*cs,ty+dy*cs,r*cs,M.F_PETAL,4,0,0,0.5);
+       composite(fb,this,{sAmt:0,outline:hex('#1e2838')});});},// the storm cloud on top
+   // the dorsal fin keeps the shark's own shape but is a breaking wave: deep water at the root, a white crest, spindrift blowing back off it
+   post(fb){const R=this.roll;if(R>=0.5){this._crest=null;return;}const rA=R*Math.PI,[b0,b1]=this.bentF(0.55),[c0,c1]=this.bentF(2.1),hgt=7.2*Math.max(0,Math.cos(rA*1.6))*(0.55+0.45*Math.abs(Math.cos(this.ang)));
+     let x1=b0,x2=c0;if(Math.abs(x2-x1)<3.4){const m=(x1+x2)/2,sg=x2>=x1?1:-1;x1=m-1.7*sg;x2=m+1.7*sg;}this._crest=hgt>2?[x1+(x2-x1)*0.78+Math.sin(rA)*5,b1+(c1-b1)*0.78-hgt]:null;this._fx=Math.sign(x2-x1)||1;},
+   upd(dt){const tg=this.roll>0.4||this.state==='grabbed'?0:1;this.spH=(this.spH??1)+(tg-(this.spH??1))*Math.min(1,dt*(tg?1.2:2));this.whip=Math.max(0,(this.whip||0)-dt*0.8);
+     if(this.roll>0.5)this.ang+=dt*0.6*this.roll;// turning slowly in the eye of the whirlpool
+     this.ltn=Math.max(0,(this.ltn||0)-dt*2.2);this.lT=(this.lT??rand(5,9))-dt;if(this.lT<0&&this.spH>0.6){this.lT=rand(10,17);this.ltn=1;this.bolt=rand(1000);this.bside=Math.random()<0.5?-1:1;if(!this.preview)SFX.play('spoutThunder');}
+     if(this.ltn>0.3&&this.ltn<0.42&&!this.l2){this.l2=1;this.ltn=0.9;}if(this.ltn<0.05)this.l2=0;// a double flicker
+     {const K=this.sk||(this.sk=[]),sp=3.4+(this.whip||0)*4;for(const p of K){p.t+=dt;p.a+=dt*sp*(1.2-0.5*p.r);p.u=Math.min(1,p.u+dt*p.vu);}this.sk=K.filter(p=>p.t<p.life);// the spray skirt spinning up round it
+       while(this.sk.length<(this.preview?40:70))this.sk.push({a:rand(TAU),r:rand(0.55,1.1),u:rand(0,0.3),vu:rand(0.4,1),t:this._skI?0:rand(0,0.9),life:rand(0.9,1.6),c:Math.random()<0.4,big:Math.random()<0.3});this._skI=1;}
+     const S=this.spr||(this.spr=[]);for(const p of S){p.t+=dt;p.vh-=70*dt;p.h=Math.max(0,p.h+p.vh*dt);p.x+=p.vx*dt;p.y+=p.vy*dt;}this.spr=S.filter(p=>p.t<p.life&&!(p.h<=0&&p.t>0.25));
+     if((this.spH||0)>0.5&&this.spr.length<70&&Math.random()<dt*(12+this.whip*50)){const G=this.sw.geo.call(this),a=rand(TAU),u=rand(0.15,1),r=1-0.62*u,v=rand(14,30);// spray flung off the spinning funnel
+       this.spr.push({x:G.cx+Math.cos(a)*G.rx*r,y:G.cy+Math.sin(a)*G.ry*r,h:u*G.Hc,vh:rand(0,14),vx:-Math.sin(a)*v+Math.cos(a)*6,vy:(Math.cos(a)*v+Math.sin(a)*6)*0.45,t:0,life:1.4});}},
+   onStartle(){this.whip=1.3;const G=this.sw.geo.call(this);for(let i=0;i<24;i++){const a=rand(TAU),v=rand(20,45);this.spr.push({x:G.cx+Math.cos(a)*G.rx,y:G.cy+Math.sin(a)*G.ry,h:rand(1,12),vh:rand(10,30),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.5,t:0,life:1.5});}},
+   onChomp(hd){for(let i=0;i<22;i++){const a=rand(TAU),v=rand(10,30);this.spr.push({x:hd.x,y:hd.y,h:1,vh:rand(25,45),vx:Math.cos(a)*v,vy:Math.sin(a)*v*0.5,t:0,life:1.4});}},
+   over(fb){const V=this.sw,G=V.geo.call(this),Fw=hex('#f4fdff');V.casc.call(this,fb,G,true);
+     for(const p of this.spr||[]){const f=1-p.t/p.life;pmix(fb,p.x,p.y-p.h,Fw,0.85*f);}
+     if(this._crest){const[x,y]=this._crest;for(let k=0;k<4;k++){const ph=fract(this.t*1.5+k*0.25);pmix(fb,x+this._fx*(1+ph*6),y+0.5-ph*2.5+ph*ph*5,Fw,0.9*(1-ph));}}// spindrift blowing off the breaking crest
+     if((this.ltn||0)>0.55&&this._cl){const[tx,ty]=this._cl,sd=this.bside||1,ex=G.cx+sd*(G.rx+6),ey=G.cy+3;let x=tx+sd*7,y=this._cb;const n=9;// a fork of lightning down to the sea beside it
+       for(let k=1;k<=n;k++){const u=k/n,nx=lerp(tx+sd*7,ex,u)+(k<n?(hash(k,this.bolt|0)-0.5)*6:0),ny=lerp(this._cb,ey,u),st=Math.max(1,Math.ceil(Math.hypot(nx-x,ny-y)));
+         for(let q=0;q<st;q++){const X=lerp(x,nx,q/st),Y=lerp(y,ny,q/st);pmix(fb,X,Y,hex('#ffffff'),0.95);pmix(fb,X+1,Y,hex('#b8d0ff'),0.35);pmix(fb,X-1,Y,hex('#b8d0ff'),0.35);}x=nx;y=ny;}this._bs=[ex,ey];}},
+   glow(fb,night){const k=0.35+night*0.9,L=this.ltn||0;if(L>0.05&&(this.spH||0)>0.3&&this._cl){const[x,y]=this._cl;MFX.pool(fb,x,y,20+night*24,[190,210,255],0.8*L*k,0.8);if(this._bs)MFX.pool(fb,this._bs[0],this._bs[1],14+night*18,[200,220,255],0.6*L*k,0.7);}}}],
 
  gsnail:[
   {id:'whitejade',name:'White jade',price:40,dot:['#f2ece0','#d49a48'],outline:'#2a2218',pal:{gsnail:{skin:ramp('#a8a090','#d4ccbc','#f2ece0','#ffffff'),skinD:ramp('#948c7e','#bcb4a4','#ddd6c8','#f4f0e8')}}},
@@ -7816,6 +8029,12 @@ class Bun extends Slime{
 //  and goes all floppy and calm. Tap the glass and it zigzags away. Naps on the sand at night.
 // =====================================================================
 const SHARK_R=[4.5,4.6,4.2,3.5,2.7,1.9,1.25,0.8],SHARK_SEG=3.7;
+// for shark skins: the line between back and belly moves as it rolls. sharkE < 0 is back, > 0 is belly; sharkB is 0..1 across the belly (0.5 = its middle line)
+// how wide the body is at s (spine units, about -2 at the snout to 7 at the tail), and how far along the body a fin pixel sits
+const sharkRad=s=>s<-1.08?lerp(1.8,3.5,(s+1.95)/0.87):s<0?lerp(3.5,4.5,(s+1.08)/1.08):s>=SHARK_R.length-1?SHARK_R[SHARK_R.length-1]:lerp(SHARK_R[Math.floor(s)],SHARK_R[Math.floor(s)+1],s-Math.floor(s)),
+  sharkAlong=(f,x,y)=>{let best=1e9,bs=0;const P=[[f.W(7.2,0),-1.95],[f.W(4,0),-1.08]];for(let i=0;i<f.spine.length;i++)P.push([f.bent(i),i]);
+    for(let i=0;i<P.length-1;i++){const[[ax,ay],sa]=P[i],[[bx,by],sb]=P[i+1],dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy||1,t=clamp(((x-ax)*dx+(y-ay)*dy)/L2,0,1),d=Math.hypot(x-ax-dx*t,y-ay-dy*t);if(d<best){best=d;bs=sa+(sb-sa)*t;}}return bs;};
+const sharkTh=f=>0.84-1.95*f.roll,sharkE=(f,l)=>l-sharkTh(f),sharkB=(f,l)=>{const th=sharkTh(f);return clamp((l-th)/Math.max(0.05,1-Math.max(-1,th)),0,1);};
 class Shark extends Pet{
   constructor(world,x,y){super();this.initCommon(world,'shark');
     this.x=x;this.y=y;this.ang=rand(TAU);this.h=0;this.vx=0;this.vy=0;this.spineeed=0;this.sc=1;
@@ -7824,6 +8043,14 @@ class Shark extends Pet{
     // a spine of nodes trailing the head, so the body bends and swims in an S-curve
     this.spine=[];for(let i=0;i<SHARK_R.length;i++)this.spine.push({x:x-Math.cos(this.ang)*i*SHARK_SEG,y:y-Math.sin(this.ang)*i*SHARK_SEG});}
   isActive(){return this.preview||this.world.dayness>0.35;}
+  get fx(){return this.sw&&this.sw.fx;}
+  get selfLit(){return!!(this.sw&&this.sw.selfLit);}
+  get afloat(){return!!(this.sw&&this.sw.afloat);}// a skin that rides on top of the water (no water over it, never dives)
+  // a skin may repaint (paint), draw more (pre / post), add effects (upd, extras, glow, onStartle, onChomp), retheme the belly roll (rollText) and swap sounds (snd)
+  skinSnd(n){const S=this.sw&&this.sw.snd;return S&&S[n]||n;}
+  glow(fb,night){const V=this.sw;if(V&&V.glow)V.glow.call(this,fb,night);}
+  drawUnder(fb){const V=this.sw;if(V&&V.under)V.under.call(this,fb);}
+  drawOver(fb){const V=this.sw;if(V&&V.over)V.over.call(this,fb);}// drawn after the water pass: spray in the air, lightning
   W(lx,ly){const c=Math.cos(this.ang)*this.sc,s=Math.sin(this.ang)*this.sc;return[this.x+c*lx-s*ly,this.y-this.h+s*lx+c*ly];}
   headPos(){const[x,y]=this.W(8.0,0);return{x,y:y+this.h};}
   mouthScreen(){const[x,y]=this.W(7.0,0);return{x,y};}
@@ -7843,23 +8070,23 @@ class Shark extends Pet{
     if(Math.random()<0.15){this.state='idle';this.timer=rand(1.5,3);return;}
     const t=randomWaterSpot(w,0.3)||this.randomSpot();[this.tx,this.ty]=t;this.pace=Math.random()<0.5?'slow':'walk';this.state='wander';this.timer=12;}
   canStrike(p){if(this.roll>0.3)return false;const hd=this.headPos(),d=Math.hypot(p.x-hd.x,p.y-hd.y);return d<11&&(p.h<3||(p.inHand&&p.h<12)||(p.play&&p.h<9))&&Math.abs(wrapA(Math.atan2(p.y-this.y,p.x-this.x)-this.ang))<0.8;}
-  startStrike(p){this.tg={t:0,p};if(!this.preview)SFX.play('swish');}
+  startStrike(p){this.tg={t:0,p};if(!this.preview)SFX.play(this.skinSnd('swish'));}
   updateStrike(dt){const T=this.tg;if(!T)return 'miss';const p=T.p;T.t+=dt;if(p.dead||p.caught){this.tg=null;return 'miss';}
     this.faceToward(p.x,p.y,dt*3);this.jaw=Math.min(1,T.t/0.1);if(T.t<0.2){this.vx+=Math.cos(this.ang)*120*dt;this.vy+=Math.sin(this.ang)*120*dt;}
     const hd=this.headPos();if(T.t>0.1&&Math.hypot(p.x-hd.x,(p.y-p.h)-hd.y)<8){p.caught=true;this.held=p;this.tg=null;catchFx(this,p);
-      if(!this.preview){SFX.play('chomp');this.world.ripples.push({x:hd.x,y:hd.y,age:0,s:0.6});}this.jaw=0;this.grin=1;return 'caught';}
+      if(!this.preview){SFX.play(this.skinSnd('chomp'));this.world.ripples.push({x:hd.x,y:hd.y,age:0,s:0.6});}const V=this.sw;if(V&&V.onChomp)V.onChomp.call(this,hd);this.jaw=0;this.grin=1;return 'caught';}
     if(T.t>0.4){this.tg=null;return 'miss';}return null;}
   syncHeld(){if(this.held){const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
   startle(x,y){if(this.state==='grabbed')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.roll=0;this.calmT=0;
     const a=Math.atan2(this.y-y,this.x-x),B=this.world.bounds;this.ang=a+rand(-0.5,0.5);this.vx+=Math.cos(a)*30;this.vy+=Math.sin(a)*30;
     this.tx=clamp(this.x+Math.cos(a)*50,B.x0+8,B.x1-8);this.ty=clamp(this.y+Math.sin(a)*50,B.y0+8,B.y1-8);this.state='wander';this.pace='run';this.timer=1.5;this.zig=1.2;
-    if(!this.preview){SFX.play('swish');think(this,'!');}}
-  petMe(){const r=super.petMe();if(r&&!this.preview){if(this.calmT<=0.3&&this.roll<0.2)SFX.play('bloop');this.calmT=1.2;}return r;}
+    if(!this.preview){SFX.play(this.skinSnd('swish'));think(this,'!');}const V=this.sw;if(V&&V.onStartle)V.onStartle.call(this,x,y);}
+  petMe(){const r=super.petMe();if(r&&!this.preview){if(this.calmT<=0.3&&this.roll<0.2)SFX.play(this.skinSnd('bloop'));this.calmT=1.2;}return r;}
   hitTest(x,y){const yy=y+this.h;for(let i=0;i<5;i++){const n=this.spine[i];if(Math.hypot(x-n.x,yy-n.y)<5.5)return 0;}const[hx,hy]=this.W(4.5,0);return Math.hypot(x-hx,y-hy)<5?0:-1;}
   tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;this.roll=0;if(!this.preview)SFX.play('plip');return true;}
   dragTo(x,y){this.grabX=x;this.grabY=y;}
   release(){if(this.state!=='grabbed')return;this.state='idle';this.timer=1;w_splash(this);}
-  update(dt){const w=this.world;this.t+=dt;this.blinkT-=dt;if(this.blinkT<0){this.blink=0.13;this.blinkT=rand(3,6);}if(this.blink>0)this.blink-=dt;
+  update(dt){const w=this.world;this.t+=dt;this.blinkT-=dt;if(this.blinkT<0){this.blink=0.13;this.blinkT=rand(3,6);}if(this.blink>0)this.blink-=dt;{const V=this.sw;if(V&&V.upd)V.upd.call(this,dt);}
     // rubbed: rolls belly-up and goes floppy and calm ("tonic immobility")
     if(this.calmT>0)this.calmT-=dt;const calm=this.calmT>0&&this.state==='petted';
     const r0=this.roll;this.roll+=((calm?1:0)-this.roll)*Math.min(1,dt*(calm?2.2:1.6));this.wig=Math.max(this.wig,Math.min(1,Math.abs(this.roll-r0)/Math.max(dt,1e-3)*0.6));
@@ -7883,20 +8110,21 @@ class Shark extends Pet{
     const relax=Math.min(1,(1.6+this.spineeed*0.12)*dt);
     for(let i=1;i<S.length;i++){const a=S[i-1],b=S[i];let ang=Math.atan2(b.y-a.y,b.x-a.x);ang+=wrapA(pa-ang)*relax;const df=wrapA(ang-pa),lim=0.26;if(df>lim)ang=pa+lim;else if(df<-lim)ang=pa-lim;
       b.x=a.x+Math.cos(ang)*SHARK_SEG;b.y=a.y+Math.sin(ang)*SHARK_SEG;pa=ang;}}
-  color(m,q,s,l,x,y){const P=PAL.shark,R=this.roll;
+  color(m,q,s,l,x,y){const V=this.sw;if(V&&V.paint){const r=V.paint(m,q,s,l,x,y,this);if(r!==undefined)return r;}const P=PAL.shark,R=this.roll;
     switch(m){
       case M.BODY:{// blue back, white belly; as it rolls over the belly sweeps across from one flank to the other
         const th=0.84-1.95*R,e=l-th;if(e>0.08||(l<-0.86&&R<0.35))return P.belly[Math.min(3,q+1)];if(e>-0.06)return mixc(P.body[q],P.belly[q],0.5);return P.body[q];}
       case M.LIMB:if(R>0.6)return P.belly[q];return s>0.78?P.tip[Math.min(3,q+1)]:P.body[q];// fins with the black tips it's named for
       case M.CLAW:return s>0.75?P.tip[q]:P.body[Math.max(0,q-1)];// the dorsal fin: a shade darker, black-tipped
-      case M.EYE:return P.eye[q];
+      case M.EYE:return(V&&V.eye||P.eye)[q];
     }return INK;}
   // lateral swim wave added to the spine for drawing: stronger toward the tail
   bentF(f){const i=Math.floor(f),k=f-i,[a0,a1]=this.bent(i),[b0,b1]=this.bent(Math.min(this.spine.length-1,i+1));return[a0+(b0-a0)*k,a1+(b1-a1)*k];}
   bent(i){const S=this.spine,n=S.length,a=S[Math.min(i,n-1)],b=S[Math.max(0,Math.min(i,n-1)-1)]||a,dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||1,f=i/(n-1),
       amp=(0.5+Math.min(1,this.spineeed/16)*1.4)*(1-this.roll*0.85)+this.wig*1.5,o=Math.sin(this.tailPh-i*0.75)*amp*f*f;
     return[a.x+(-dy/d)*o,a.y-this.h+(dx/d)*o];}
-  draw(fb){const R=this.roll,S=this.spine,n=S.length,rA=R*Math.PI,cr=Math.cos(rA),sr=Math.sin(rA),fs=Math.sign(cr||1)*Math.max(0.22,Math.abs(cr));
+  draw(fb){const V=this.sw;if(V&&V.pre)V.pre.call(this,fb);if(V&&V.draw)V.draw.call(this,fb);else this.baseDraw(fb);if(V&&V.post)V.post.call(this,fb);}
+  baseDraw(fb){const R=this.roll,S=this.spine,n=S.length,rA=R*Math.PI,cr=Math.cos(rA),sr=Math.sin(rA),fs=Math.sign(cr||1)*Math.max(0.22,Math.abs(cr));
     // fins are filled shapes: a curved leading edge sweeping back to a pointed tip, a concave trailing edge
     const fin=(F,r0,cL,tp,cT,r1,mat=M.LIMB,cl=1)=>{const P=[],q=(A,C,B,t)=>[(1-t)*(1-t)*A[0]+2*t*(1-t)*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*C[1]+t*t*B[1]];
       for(let i=0;i<=7;i++)P.push(F(...q(r0,cL,tp,i/7)));for(let i=1;i<=7;i++)P.push(F(...q(tp,cT,r1,i/7)));const[ax,ay]=F((r0[0]+r1[0])/2,(r0[1]+r1[1])/2),[bx,by]=F(...tp);fb.poly(P,mat,cl,ax,ay,bx,by,mat===M.CLAW?0.9:0.3,1.3);};
@@ -7915,23 +8143,23 @@ class Shark extends Pet{
       fb.cap(u0,u1,SHARK_R[n-1]+0.1,t0+c*3.8,t1+s*3.8,0.55,M.BODY,2,n-1,n,0.6);}
     // the body: chunky and smooth along the bending spine, with a soft rounded snout
     for(let i=0;i<n-1;i++){const[a0,a1]=this.bent(i),[b0,b1]=this.bent(i+1);fb.cap(a0,a1,SHARK_R[i],b0,b1,SHARK_R[i+1],M.BODY,2,i,i+1,0.6);}
-    const[h0,h1]=this.W(0,0),[m0,m1]=this.W(4.0,0),[n0,n1]=this.W(7.2,0);fb.cap(h0,h1,SHARK_R[0],m0,m1,3.5,M.BODY,2,0,0,0.7);fb.cap(m0,m1,3.5,n0,n1,1.8,M.BODY,2,0,0,0.7);
+    const[h0,h1]=this.W(0,0),[m0,m1]=this.W(4.0,0),[n0,n1]=this.W(7.2,0);fb.cap(h0,h1,SHARK_R[0],m0,m1,3.5,M.BODY,2,0,-1.08,0.7);fb.cap(m0,m1,3.5,n0,n1,1.8,M.BODY,2,-1.08,-1.95,0.7);
     // the dorsal fin stands up off its back (the classic shark fin), leaning over and sinking away as it rolls
-    if(R<0.5){const[b0,b1]=this.bentF(0.55),[c0,c1]=this.bentF(2.1),hgt=7.2*Math.max(0,Math.cos(rA*1.6))*(0.55+0.45*Math.abs(Math.cos(this.ang))),lean=sr*5;let x1=b0,x2=c0;if(Math.abs(x2-x1)<3.4){const m=(x1+x2)/2,sg=x2>=x1?1:-1;x1=m-1.7*sg;x2=m+1.7*sg;}
+    if(R<0.5&&!(this.sw&&this.sw.noDorsal)){const[b0,b1]=this.bentF(0.55),[c0,c1]=this.bentF(2.1),hgt=7.2*Math.max(0,Math.cos(rA*1.6))*(0.55+0.45*Math.abs(Math.cos(this.ang))),lean=sr*5;let x1=b0,x2=c0;if(Math.abs(x2-x1)<3.4){const m=(x1+x2)/2,sg=x2>=x1?1:-1;x1=m-1.7*sg;x2=m+1.7*sg;}
       const ax=x1+(x2-x1)*0.78+lean,ay=b1+(c1-b1)*0.78-this.h*0-hgt,q=(A,C,B,t)=>[(1-t)*(1-t)*A[0]+2*t*(1-t)*C[0]+t*t*B[0],(1-t)*(1-t)*A[1]+2*t*(1-t)*C[1]+t*t*B[1]],P=[],B1=[x1,b1],B2=[x2,c1],AP=[ax,ay];
       const cL=[x1+(ax-x1)*0.25,b1+(ay-b1)*0.75],cT=[(ax+x2)/2-(x2-x1)*0.05,(ay+c1)/2+hgt*0.12];
       for(let i=0;i<=8;i++)P.push(q(B1,cL,AP,i/8));for(let i=1;i<=6;i++)P.push(q(AP,cT,B2,i/6));fb.poly(P,M.CLAW,3,(x1+x2)/2,(b1+c1)/2,ax,ay,0.6,1.1);}
     // friendly eyes on the sides of the head
     if(R>0.6)for(const sd of[-1,1]){const t=sd*1.2+rA;if(Math.cos(t)<-0.55)continue;const[e0,e1]=this.W(4.6,Math.sin(t)*3.0);fb.cap(e0,e1,0.85,e0,e1,0.85,M.EYE,3,0,0,1.5);}}
-  drawExtras(fb){const K=hex('#05080a'),Wh=hex('#ffffff'),c=Math.cos(this.ang),s=Math.sin(this.ang),R=this.roll,rA=R*Math.PI,shut=this.blink>0||this.state==='sleeping'||R>0.8;
+  drawExtras(fb){const V=this.sw;if(V&&V.extrasUnder)V.extrasUnder.call(this,fb);const K=V&&V.ink?hex(V.ink):hex('#05080a'),Wh=hex('#ffffff'),c=Math.cos(this.ang),s=Math.sin(this.ang),R=this.roll,rA=R*Math.PI,shut=this.blink>0||this.state==='sleeping'||R>0.8;
     if(R>0.6)for(const sd of[-1,1]){const t=sd*1.2+rA;if(Math.cos(t)<-0.55)continue;const[e0,e1]=this.W(4.6,Math.sin(t)*3.0);if(shut){for(let k=-1;k<=1;k++)pset(fb,e0-s*k*0.9,e1+c*k*0.9,K);}else{pset(fb,e0-c*0.4-s*sd*0.3,e1-s*0.4+c*sd*0.3,Wh);}}
     // gill slits
-    for(const sd of[-1,1]){const t=sd*1.25+rA;if(Math.cos(t)<-0.2)continue;for(let k=0;k<5;k++){for(const f of[0.78,0.95]){const[g0,g1]=this.W(2.6-k*0.8,Math.sin(t)*4.2*f);pmix(fb,g0,g1,K,0.5);}}}
+    if(!(V&&V.gills===false))for(const sd of[-1,1]){const t=sd*1.25+rA;if(Math.cos(t)<-0.2)continue;for(let k=0;k<5;k++){for(const f of[0.78,0.95]){const[g0,g1]=this.W(2.6-k*0.8,Math.sin(t)*4.2*f);pmix(fb,g0,g1,K,0.5);}}}
     // a soft little smile under the snout, tiny teeth when it chomps
     if(R>0.7)for(let k=-2;k<=2;k++){const[a0,a1]=this.W(6.6-Math.abs(k)*0.4-this.jaw*0.8,k*0.75);pmix(fb,a0,a1,K,0.5);}
     if(this.jaw>0.3||this.grin>0.6)for(const k of[-1,1]){const[a0,a1]=this.W(6.1-this.jaw*0.8,k*0.8);pset(fb,a0,a1,Wh);}
-    if(this.state==='petted'||R>0.3)for(const sd of[-1,1]){const[b0,b1]=this.W(3.4,sd*3.6);pmix(fb,b0,b1,hex('#ff9ab0'),0.45);}}
-  statusText(){if(this.roll>0.5)return 'rolled belly-up and went all floppy and calm';switch(this.state){
+    if(this.state==='petted'||R>0.3)for(const sd of[-1,1]){const[b0,b1]=this.W(3.4,sd*3.6);pmix(fb,b0,b1,hex('#ff9ab0'),0.45);}if(V&&V.extras)V.extras.call(this,fb);}
+  statusText(){if(this.roll>0.5)return this.sw&&this.sw.rollText||'rolled belly-up and went all floppy and calm';switch(this.state){
     case 'idle':case 'wander':return this.spineeed>14?'is zooming around the tank':'is cruising lazy loops';case 'hunt':return 'has spotted something tasty...';case 'strike':return 'CHOMP!';
     case 'chew':return `is munching ${PREY_NAME[this.held?.type]||'something'}`;case 'sleeping':return 'is resting on the sand, gills pumping';case 'grabbed':return 'is wiggling its little tail';}
     return Pet.prototype.statusText.call(this);}
@@ -11311,7 +11539,7 @@ function subMid(pet){if(!subRect)return;const[x0,y0,x1,y1]=subRect;
   if(pet&&pet.translucent){const tr=pet.translucent,px=fb.px,mat=fb.mat;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*W+x;if(mat[i]&&px[i]!==SUBBUF[i])px[i]=mixc(px[i],SUBBUF[i],tr);}}
   for(let y=y0;y<=y1;y++){const o=y*W;SUB1.set(fb.px.subarray(o+x0,o+x1+1),o+x0);MASKM.set(fb.mat.subarray(o+x0,o+x1+1),o+x0);MASKC.set(fb.cls.subarray(o+x0,o+x1+1),o+x0);}}
 function subEnd(w,pet){if(!subRect)return;const[x0,y0,x1,y1]=subRect,px=fb.px,M=MASKM,C=MASKC;
-  if(!(w.tank==='aqua'||w.dish)||(pet.h||0)>2)return;
+  if(!(w.tank==='aqua'||w.dish)||(pet.h||0)>2||pet.afloat)return;// something riding on top of the water stays dry
   const dive=pet.dive||0,T=w.t,AMX=w.sea?0.36:0.58,WC=w.sea&&R.wcol?R.wcol:SUBBUF;
   // pass 1: body, extras and hat pixels; the body floats, so water only reaches about half way up unless it dives
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*W+x;PETM[i]=0;SUBV[i]=0;if(px[i]===SUBBUF[i])continue;
@@ -11708,7 +11936,7 @@ function updatePlay(dt){
       // food on the bottom means diving; anything floating or in the air (bubbles, the laser, a floating toy) has to be reached from the surface
       if(fish)want=Math.max(want,0.38);/* fish stay under water: they come up just below the surface, never out of it */
       if(pt.state!=='puffed'&&tg&&(pt.state==='hunt'||pt.state==='strike'||pt.state==='notice')){if(Math.max(tg.sink||0,tg.sunk||0)>0.5)want=1;else{want=fish?0.38:0;up=true;}}}
-    if(SEA_PETS.includes(pt.kind)&&!(pt.h>2))want=Math.max(want,0.38);want=Math.min(want,cap);
+    if(SEA_PETS.includes(pt.kind)&&!(pt.h>2))want=Math.max(want,0.38);want=Math.min(want,cap);if(pt.afloat)want=0;
     const was=pt.dive||0;let nd=was+(want-was)*Math.min(1,dt*(want<was?(up?4:2.5):1.8));if(nd>cap)nd=Math.max(cap,was-dt*3.5);pt.dive=nd;
     if((was>0.5)!==(pt.dive>0.5)&&wd>0.05){w.ripples.push({x:h.x,y:h.y,age:0});if(!pt.preview&&Math.random()<0.6)SFX.play('plip');}
     if(pt.dive>0.5){pt.bubT=(pt.bubT||0)-dt;if(pt.bubT<=0){pt.bubT=rand(0.6,1.3);w.ripples.push({x:h.x+rand(-2,2),y:h.y+rand(-3,0),age:0.35,s:0.2});}}
@@ -11958,7 +12186,7 @@ function renderPlay(){
   renderObjects(back);
   const hover=(game.tool==='pet'||game.tool==='grab'||funHand())&&P.inside&&!P.touch&&pet.hitTest(P.x,P.y)>=0;
   const hat=NO_HAT.includes(game.kind)?null:petSave().hat;
-  const drawPet=()=>withSkin(pet,()=>{subBegin(w,pet);grumpRect=null;plopRect=null;if(pet.plop>0){const h=pet.headPos(),cx=pet.x??h.x,cy=pet.y??h.y,x0=Math.max(1,Math.floor(cx-34)),x1=Math.min(W-2,Math.ceil(cx+34)),y0=Math.max(1,Math.floor(cy-42-(pet.h||0))),y1=Math.min(H-1,Math.ceil(cy+28));
+  const drawPet=()=>withSkin(pet,()=>{if(pet.drawUnder)pet.drawUnder(fb);subBegin(w,pet);/* drawUnder: things on the water under the critter (a wake, a light trail) that the water pass leaves alone */grumpRect=null;plopRect=null;if(pet.plop>0){const h=pet.headPos(),cx=pet.x??h.x,cy=pet.y??h.y,x0=Math.max(1,Math.floor(cx-34)),x1=Math.min(W-2,Math.ceil(cx+34)),y0=Math.max(1,Math.floor(cy-42-(pet.h||0))),y1=Math.min(H-1,Math.ceil(cy+28));
       for(let y=y0;y<=y1;y++){const o=y*W;PLOPBUF.set(px.subarray(o+x0,o+x1+1),o+x0);}plopRect=[x0,y0,x1,y1];}
     if(w.mood==='grumpy'){const h=pet.headPos(),cx=pet.x??h.x,cy=pet.y??h.y,x0=Math.max(0,Math.floor(cx-32)),x1=Math.min(W-1,Math.ceil(cx+32)),y0=Math.max(0,Math.floor(cy-40-(pet.h||0))),y1=Math.min(H-1,Math.ceil(cy+26));
       for(let y=y0;y<=y1;y++){const o=y*W;GRUMPBUF.set(px.subarray(o+x0,o+x1+1),o+x0);}grumpRect=[x0,y0,x1,y1];}
@@ -11973,7 +12201,7 @@ function renderPlay(){
     if(hat&&hat!=='halo'){fb.clearLayer();drawHat(fb,hat,pet.hatAnchor(),w.t);composite(fb,HAT_PAINTER,{sAmt:.55,sdx:1,sdy:2});}
     for(const q of w.prey)if(q.caught&&!q.layered)q.draw(fb,w.t);
     fb.clearLayer();for(const q of w.prey)if(q.caught&&q.layered)q.drawL(fb);composite(fb,FOOD_PAINTER);
-    subEnd(w,pet);
+    subEnd(w,pet);if(pet.drawOver)pet.drawOver(fb);
     if(plopRect){const[x0,y0,x1,y1]=plopRect,dx=pet.plop>0.1?Math.round(Math.sin(pet.plop*34)):0,sq=pet.plop>0.14&&pet.plop<0.4?1:0;
       // details drawn after the body (eyes, hat, held food) count as the critter too, but not the hat's shadow on the ground
       for(let y=y0;y<=y1;y++){const o=y*W;for(let x=x0;x<=x1;x++){const i=o+x;if(!PLOPM[i]&&px[i]!==PLOPB2[i]&&px[i]!==shade(PLOPB2[i],.55))PLOPM[i]=1;}SUBTMP.set(px.subarray(o+x0,o+x1+1),o+x0);}
@@ -13242,7 +13470,7 @@ function tankThumb(id,kind){const dish=id==='terra'&&AMPHI.includes(kind),key=id
   for(const k of Object.keys(R))delete R[k];Object.assign(R,keep);TANK_THUMB[key]=c;return c;}
 // one frame of a critter preview window (live previews call this every frame, list thumbnails once)
 function drawPreview(p){{p.pw.parts.length=0;p.pw.ripples.length=0;
-      p.fb.px.set(p.bg);withSkin(p.pet,()=>{p.fb.clearLayer();p.pet.draw(p.fb);composite(p.fb,p.pet,{sAmt:.6,sdx:1,sdy:1});if(p.pet.drawExtras)p.pet.drawExtras(p.fb);if(p.pet.selfLit)p.pet.glow(p.fb,0.5);});
+      p.fb.px.set(p.bg);withSkin(p.pet,()=>{if(p.pet.drawUnder)p.pet.drawUnder(p.fb);p.fb.clearLayer();p.pet.draw(p.fb);composite(p.fb,p.pet,{sAmt:.6,sdx:1,sdy:1});if(p.pet.drawExtras)p.pet.drawExtras(p.fb);if(p.pet.drawOver)p.pet.drawOver(p.fb);if(p.pet.selfLit)p.pet.glow(p.fb,0.5);});
       const hat=NO_HAT.includes(p.kind)?null:save.pets[p.kind]?.hat;if(hat){if(hat!=='halo'){p.fb.clearLayer();drawHat(p.fb,hat,p.pet.hatAnchor(),p.pw.t);composite(p.fb,HAT_PAINTER,{sAmt:.55,sdx:1,sdy:2});}hatGlow(p.fb,hat,p.pet.hatAnchor(),p.pw.t);}
       p.ctx.putImageData(p.fb.img,0,0);}
 }
