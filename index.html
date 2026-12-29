@@ -2172,14 +2172,14 @@ class FB{
     this.touch(x0,y0,x1,y1);
   }
   // a lit triangle that carries its own surface coords: s and l are given at each corner and blended across it, z is a depth
-  // per pixel (0..4, higher wins within the class) and nx, ny the facet's normal. A bending sheet (a manta's wings) is drawn as a
+  // per pixel (0..4, higher wins within the class) and nx, ny the facet's normal (or N, one [nx,ny] per corner, blended for smooth light). A bending sheet (a manta's wings) is drawn as a
   // mesh of these and painted in its own body space, however it's flexed
-  tri(ax,ay,az,as,al,bx,by,bz,bs,bl,cx,cy,cz,cs,cl,mat,cls,nx,ny){
+  tri(ax,ay,az,as,al,bx,by,bz,bs,bl,cx,cy,cz,cs,cl,mat,cls,nx,ny,N){
     const w=this.w,h=this.h,x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
     if(x0>x1||y0>y1)return;const D=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(D)<1e-6)return;const M=this.mat,K=this.key,base=cls*4;
     for(let y=y0;y<=y1;y++){const py=y+.5;for(let x=x0;x<=x1;x++){const px=x+.5,wb=((px-ax)*(cy-ay)-(py-ay)*(cx-ax))/D,wc=((bx-ax)*(py-ay)-(by-ay)*(px-ax))/D,wa=1-wb-wc;
       if(wa<-1e-6||wb<-1e-6||wc<-1e-6)continue;const k=base+Math.min(3.95,Math.max(0,wa*az+wb*bz+wc*cz)),i=y*w+x;if(M[i]&&K[i]>=k)continue;
-      M[i]=mat;this.cls[i]=cls;K[i]=k;this.nx[i]=nx;this.ny[i]=ny;this.ss[i]=wa*as+wb*bs+wc*cs;this.ll[i]=wa*al+wb*bl+wc*cl;}}
+      M[i]=mat;this.cls[i]=cls;K[i]=k;this.nx[i]=N?wa*N[0][0]+wb*N[1][0]+wc*N[2][0]:nx;this.ny[i]=N?wa*N[0][1]+wb*N[1][1]+wc*N[2][1]:ny;this.ss[i]=wa*as+wb*bs+wc*cs;this.ll[i]=wa*al+wb*bl+wc*cl;}}
     this.touch(x0,y0,x1,y1);
   }
   // oriented rectangle with bevelled edges (chunky carved blocks); same channels as cap()
@@ -9398,7 +9398,7 @@ class Manta extends Pet{
   constructor(world,x,y){super();this.initCommon(world,'manta');
     this.x=x;this.y=y;this.ang=rand(TAU);this.h=0;this.vh=0;this.vx=0;this.vy=0;this.speed=0;this.sc=1.05;this.outline=hex(PAL.manta.outline);this.n=1;this.pts=[{x,y}];this.gt=0;this.seam=0;
     this.ph=rand(TAU);this.amp=3;this.pitch=0;this.roll=0;this.bank=0;this.lu=0;this.lz=0;this.loop=0;this.loopOn=false;this.barrel=0;this.ceph=0;this.mouth=0;this.lastA=this.ang;this.turn=0;
-    this.breach=null;this.breachT=0;this.glide=0;this.glideT=rand(4,8);this.circ=Math.random()<0.5?-1:1;this.seed=rand(100);this.rollT=0;}
+    this.av=0;this.breach=null;this.breachT=0;this.glide=0;this.glideT=rand(4,8);this.circ=Math.random()<0.5?-1:1;this.seed=rand(100);this.rollT=0;}
   isActive(){return this.preview||this.world.dayness>0.35;}
   submerge(){return 0.3;}
   noise(){return clamp(this.speed/24,0,0.7);}
@@ -9411,13 +9411,15 @@ class Manta extends Pet{
   headPos(){const p=this.T(4.4,0,0);return{x:p[0],y:p[1]};}
   mouthScreen(){const[x,y]=this.P(6.2,0,0);return{x,y};}
   hatAnchor(){const[x,y]=this.P(2.4,0,2.2);return{x,y,a:this.ang,s:1.1};}
-  goTo(tx,ty,dt,mode,arrive=4){const hd=this.headPos(),d=Math.hypot(tx-hd.x,ty-hd.y),a=Math.atan2(ty-this.y,tx-this.x),diff=wrapA(a-this.ang);this.ang+=clamp(diff,-1.7*dt,1.7*dt);
+  // steering eases in and out of a turn, like something big in water: rate is the turn it wants (radians a second)
+  steer(rate,dt,k=6){this.av+=(rate-this.av)*Math.min(1,dt*k);this.ang+=this.av*dt;}
+  goTo(tx,ty,dt,mode,arrive=4){const hd=this.headPos(),d=Math.hypot(tx-hd.x,ty-hd.y),a=Math.atan2(ty-this.y,tx-this.x),diff=wrapA(a-this.ang);this.steer(clamp(diff*2.2,-1.7,1.7),dt);
     const max=mode==='run'||mode==='lunge'?30:mode==='slow'?8:mode==='stalk'?7:15;let want=d>arrive?max*clamp(d/20,0.35,1):5;if(Math.abs(diff)>1.2)want*=0.55;
     const k=Math.min(1,dt*1.8);this.vx+=(Math.cos(this.ang)*want-this.vx)*k;this.vy+=(Math.sin(this.ang)*want-this.vy)*k;return d<=arrive;}
   // a manta never really stops: "standing still" is a slow glide in lazy circles
-  stop(dt){const k=Math.min(1,dt*1.5),want=this.state==='notice'?2.5:this.state==='sleeping'?4:5.5;this.ang+=this.circ*dt*(this.state==='visiting'?0.75:0.45);
+  stop(dt){const k=Math.min(1,dt*1.5),want=this.state==='notice'?2.5:this.state==='sleeping'?4:5.5;this.steer(this.circ*(this.state==='visiting'?0.75:0.45),dt,2.5);
     this.vx+=(Math.cos(this.ang)*want-this.vx)*k;this.vy+=(Math.sin(this.ang)*want-this.vy)*k;}
-  faceToward(x,y,dt){this.ang+=clamp(wrapA(Math.atan2(y-this.y,x-this.x)-this.ang),-1.5*dt,1.5*dt);}
+  faceToward(x,y,dt){this.steer(clamp(wrapA(Math.atan2(y-this.y,x-this.x)-this.ang)*5,-1.6,1.6),dt,14);}
   decide(){const w=this.world;
     if(!this.isActive()&&!this.preview&&Math.random()<0.6){[this.tx,this.ty]=randomWaterSpot(w,0.4)||this.randomSpot();this.state='sleep';this.timer=20;return;}
     if(this.visitDecor&&this.visitDecor())return;// circling a rock or a castle like a reef cleaning station
@@ -9437,7 +9439,7 @@ class Manta extends Pet{
     this.state='flee';this.timer=2.4;this.pace='run';this.breachT=Math.random()<0.8?0.45:0;if(!this.preview){SFX.play('mantaWhoosh');think(this,'!');}}
   leap(){this.breach={t:0};this.vh=44;this.h=Math.max(this.h,0.5);const sp=Math.max(this.speed,22);this.vx=Math.cos(this.ang)*sp;this.vy=Math.sin(this.ang)*sp;
     const w=this.world;w.ripples.push({x:this.x,y:this.y,age:0,s:1.2});if(!this.preview)SFX.play('mantaWhoosh');}
-  splashDown(){const w=this.world;this.breach=null;this.h=0;this.vh=0;this.pitch=0;
+  splashDown(){const w=this.world;this.breach=null;this.h=0;this.vh=0;
     for(let i=0;i<4;i++)w.ripples.push({x:this.x+rand(-4,4),y:this.y+rand(-3,3),age:i*0.12,s:1.3});
     for(let i=0;i<14;i++){const a=rand(TAU),r=rand(4,16);spawn(w,'drop',this.x+Math.cos(a)*r,this.y+Math.sin(a)*r*0.7,{h:2,vh:rand(25,50),vx:Math.cos(a)*rand(15,40),vy:Math.sin(a)*rand(10,26),life:1.2});}
     if(!this.preview){SFX.play('mantaSplash');if(save.set.shake)game.shake=Math.max(game.shake,0.3);}}
@@ -9462,14 +9464,14 @@ class Manta extends Pet{
     if(S==='grabbed'){this.gt+=dt;this.h+=(4-this.h)*Math.min(1,dt*6);this.x=this.grabX;this.y=this.grabY+this.h;this.vx=this.vy=0;this.speed=0;this.pitch*=1-Math.min(1,dt*4);this.bank*=1-Math.min(1,dt*4);this.roll=this.bank;this.lu=this.lz=0;this.loop=0;this.barrel=0;this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();return;}
     // the leap: up out of the water, nose high, then over the top and down for a belly flop
     if(this.breachT>0){this.breachT-=dt;if(this.breachT<=0&&!this.breach&&(w.allWater||waterAt(w,this.x,this.y)>0.2))this.leap();}
-    if(this.breach){this.breach.t+=dt;this.vh-=100*dt;this.h+=this.vh*dt;this.pitch=clamp(this.vh/44,-1,1)*0.6;this.ph+=dt*2;if(this.h<=0&&this.vh<0)this.splashDown();}
+    if(this.breach){this.breach.t+=dt;this.vh-=100*dt;this.h+=this.vh*dt;this.pitch+=(clamp(this.vh/44,-1,1)*0.6-this.pitch)*Math.min(1,dt*12);this.ph+=dt*2;if(this.h<=0&&this.vh<0)this.splashDown();}
     else{this.h=Math.max(0,this.h-dt*20);this.brain(dt);}
     if(this.state!==S&&S==='grabbed')this.h=0;
     // feeding: cyclone somersaults, over and over while it eats
     if(this.state==='chew')this.loopOn=true;
     if(this.loopOn||this.loop>0){this.loop+=dt/1.7;if(this.loop>=1){this.loop=this.state==='chew'?this.loop-1:0;if(this.state!=='chew')this.loopOn=false;}}
     if(this.barrel>0){this.barrel+=dt/1.4;if(this.barrel>=1)this.barrel=0;}
-    const th=this.loop*TAU,R=5;if(!this.breach)this.pitch=this.loop>0?th:this.pitch*(1-Math.min(1,dt*4));this.lu=this.loop>0?R*Math.sin(th):0;this.lz=this.loop>0?R*(1-Math.cos(th)):0;
+    const th=this.loop*TAU,R=5;if(!this.breach)this.pitch=this.loop>0?th:wrapA(this.pitch)*(1-Math.min(1,dt*4));this.lu=this.loop>0?R*Math.sin(th):0;this.lz=this.loop>0?R*(1-Math.cos(th)):0;
     // banking into turns
     const dA=wrapA(this.ang-this.lastA);this.lastA=this.ang;this.turn=lerp(this.turn,dA/Math.max(dt,1e-3),Math.min(1,dt*4));
     this.bank+=(clamp(this.turn*0.5,-0.75,0.75)-this.bank)*Math.min(1,dt*3);const eb=this.barrel>0?this.barrel*this.barrel*(3-2*this.barrel):0;this.roll=this.bank+eb*TAU;
@@ -9497,11 +9499,14 @@ class Manta extends Pet{
     const o=this.T(0,0,0),r1=this.T(0,0,1),ref=[r1[0]-o[0],r1[1]-o[1],r1[2]-o[2]];
     // a point of the sheet: its world position, where it lands on screen, its depth and its body coords for painting
     const V=(u,v,z)=>{const p=this.T(u,v,z);return{p,x:p[0],y:p[1]-this.h-p[2]*yk,d:clamp(2+(p[2]+(p[1]-this.y)*yk)*0.06,0.02,3.95),u,v};};
-    const quad=(a,b,c,d,mat,cls,up)=>{const d1=[c.p[0]-a.p[0],c.p[1]-a.p[1],c.p[2]-a.p[2]],d2=[d.p[0]-b.p[0],d.p[1]-b.p[1],d.p[2]-b.p[2]];
+    const quad=(a,b,c,d,mat,cls,up,N)=>{const d1=[c.p[0]-a.p[0],c.p[1]-a.p[1],c.p[2]-a.p[2]],d2=[d.p[0]-b.p[0],d.p[1]-b.p[1],d.p[2]-b.p[2]];
       let nx=d1[1]*d2[2]-d1[2]*d2[1],ny=d1[2]*d2[0]-d1[0]*d2[2],nz=d1[0]*d2[1]-d1[1]*d2[0];const L=Math.hypot(nx,ny,nz)||1;nx/=L;ny/=L;nz/=L;
       if((nx*ref[0]+ny*ref[1]+nz*ref[2])*up<0){nx=-nx;ny=-ny;nz=-nz;}if(nz+ny*yk<-0.05)return;// facing away
       const f=Math.min(1.7,0.94/Math.max(1e-3,Math.hypot(nx,ny))),sx=nx*f,sy=ny*f;
-      fb.tri(a.x,a.y,a.d,a.u,a.v,b.x,b.y,b.d,b.u,b.v,c.x,c.y,c.d,c.u,c.v,mat,cls,sx,sy);fb.tri(a.x,a.y,a.d,a.u,a.v,c.x,c.y,c.d,c.u,c.v,d.x,d.y,d.d,d.u,d.v,mat,cls,sx,sy);};
+      fb.tri(a.x,a.y,a.d,a.u,a.v,b.x,b.y,b.d,b.u,b.v,c.x,c.y,c.d,c.u,c.v,mat,cls,sx,sy,N&&[N[0],N[1],N[2]]);fb.tri(a.x,a.y,a.d,a.u,a.v,c.x,c.y,c.d,c.u,c.v,d.x,d.y,d.d,d.u,d.v,mat,cls,sx,sy,N&&[N[0],N[2],N[3]]);};
+    // the way the sheet faces at a grid point, from its neighbours, so the light rolls over a bending wing instead of flicking panel by panel
+    const face=(Q,j,i,up)=>{const a=Q[Math.max(0,j-1)][i].p,b=Q[Math.min(NC-1,j+1)][i].p,c=Q[j][Math.max(0,i-1)].p,d=Q[j][Math.min(NV-1,i+1)].p,ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=d[0]-c[0],by=d[1]-c[1],bz=d[2]-c[2];
+      let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const L=(Math.hypot(nx,ny,nz)||1)*((nx*ref[0]+ny*ref[1]+nz*ref[2])*up<0?-1:1);nx/=L;ny/=L;const f=Math.min(1.7,0.94/Math.max(1e-3,Math.hypot(nx,ny)));return[nx*f,ny*f];};
     // the whip tail and the little dorsal fin at its root
     {const tw=Math.sin(ph*0.5)*0.6;let[px,py]=this.P(-8.4,0,0.4);for(let k=1;k<=5;k++){const u=-8.4-k*2.5,[qx,qy]=this.P(u,Math.sin(ph*0.6-k*0.7)*k*0.22+tw*k*0.1,0.4-k*0.08);fb.cap(px,py,0.85-k*0.1,qx,qy,0.8-k*0.11,M.TOE,2,0,0,0.5);px=qx;py=qy;}}
     // the two wings, top and underside: the wingbeat is a wave running out to the tips and back across the wing, and the
@@ -9512,8 +9517,8 @@ class Manta extends Pet{
           if(i>0){const dv=v-pv,dz=z-pz;ve+=Math.sqrt(Math.max(dv*dv*0.35,dv*dv-dz*dz));}pv=v;pz=z;
           const th=(3.4*Math.exp(-v*v/12)+0.5*(1-v/16))*Math.sqrt(Math.max(0,4*c*(1-c)));col.push([u,sd*ve,z,th,v]);}
         G.push(col);}
-      for(const[up,mat]of[[1,M.BODY],[-1,M.LIMB]]){const Q=G.map(col=>col.map(([u,vv,z,th,v])=>{const r=V(u,vv,up>0?z+th:z-th*0.45);r.v=sd*v;return r;}));
-        for(let j=0;j<NC-1;j++)for(let i=0;i<NV-1;i++)quad(Q[j][i],Q[j][i+1],Q[j+1][i+1],Q[j+1][i],mat,3,up);}}
+      for(const[up,mat]of[[1,M.BODY],[-1,M.LIMB]]){const Q=G.map(col=>col.map(([u,vv,z,th,v])=>{const r=V(u,vv,up>0?z+th:z-th*0.45);r.v=sd*v;return r;})),F=Q.map((col,j)=>col.map((_,i)=>face(Q,j,i,up)));
+        for(let j=0;j<NC-1;j++)for(let i=0;i<NV-1;i++)quad(Q[j][i],Q[j][i+1],Q[j+1][i+1],Q[j+1][i],mat,3,up,[F[j][i],F[j][i+1],F[j+1][i+1],F[j+1][i]]);}}
     // cephalic fins: rolled into horns, or unrolled into scoops that funnel food to the mouth
     {const k=this.ceph;for(const sd of[-1,1]){const st=[[5.0,0],[6.7,0.5],[8.2,1]].map(([u,t])=>{const vc=sd*lerp(lerp(3.0,2.5,t),lerp(3.2,3.6,t),k),wd=lerp(0.75,1.6,k)*(1-t*0.2),z=lerp(0.6+t*0.7,0.2-t*0.8,k),a=V(u,vc-wd,z),b=V(u,vc+wd,z);
         a.v=sd>0?0:1;b.v=sd>0?1:0;return[a,b,t];});
