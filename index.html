@@ -8765,19 +8765,29 @@ class Chick extends Pet{
     return Pet.prototype.statusText.call(this);}
 }
 // =====================================================================
-//  Cockatiel: a little grey parrot with a sunny yellow face, orange cheek spots and a crest that shows how it feels
+//  Cockatiel: a round, chibi grey parrot with a sunny yellow face, orange cheeks and a crest that shows how it feels
 //  (straight up when it's startled or curious, swept back when it's content, laid flat when it's sleepy or being scratched).
 //  Waddles about, flutters up and flies off when spooked, bobs its head in time to the music, whistles little tunes,
 //  bows its head for scritches, spreads its wings under a misting shower, preens, stretches a wing and sleeps fluffed up
-//  on one foot with its head tucked into its back. Parts are 3D: everything sits at a height (z) above the ground, and
-//  spread wings swing up and down about the body, so from above they foreshorten and catch the light as they flap.
+//  on one foot with its head tucked into its back. It's one connected shape: head, body, tail and wings share an outline
+//  with no lines between them, the face, cheeks and folded wings are painted onto the round surface, and spread wings grow
+//  out of its sides. Everything sits at a height (z) above the ground, seen from 45 degrees up.
 // =====================================================================
+const TIEL={piv:1.4,hr:4.3,sc:1.45,// neck pivot, head radius, size
+  fold:{phi:0.5,bar:0.36,u0:1.6,u1:-6.2},// the folded wing painted on its side: how far round the back it starts, the white bar's width, front and back ends
+  wing:{v0:2.6,u0:-0.2,z0:2.4,span:7.0,st:[[0,1.4,-2.6],[0.3,1.9,-3.2],[0.6,1.7,-3.4],[0.82,1.0,-3.1],[0.94,0.1,-2.5],[1,-0.9,-1.6]]},// a spread wing: [how far out, leading edge, trailing edge]
+  // where the eyes sit, set by hand for each heading: [degrees turned away from facing you, right, down] in pixels from the middle of the head (for a bird turning right; mirrored for left)
+  near:[[0,-3.3,1.6],[15,-2.1,1.9],[30,-1.2,1.7],[45,-0.5,1.2],[60,0.8,1.2],[75,2.0,0.8],[108,2.0,0.8],[120,1.3,0.6],[124,2.2,0.5],[128,3.4,0.6]],
+  far:[[0,3.3,1.6],[15,3.6,1.2],[30,4.3,0.6],[45,4.7,0.0]],
+  thin:39,gone:50,back:122,hide:127};// the far eye tucks behind the edge of the face, then is gone; so does the near one as the bird turns its back
+const tielSm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},
+  tielKey=(K,t)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],Z=K[i+1],k=clamp((t-A[0])/(Z[0]-A[0]),0,1);return[lerp(A[1],Z[1],k),lerp(A[2],Z[2],k)];};
 PAL.tiel={body:ramp('#444a54','#5e646e','#7a808a','#989ea8'),dark:ramp('#2c3039','#3e434d','#555b65','#6e747e'),white:ramp('#a8acb2','#cdd0d4','#e8eaec','#f8f9fa'),
   face:ramp('#c8960e','#f0c626','#ffe262','#fff6b4'),cheek:ramp('#b84408','#e86c16','#ff9636','#ffc484'),beak:ramp('#6a6464','#969090','#c2bcba','#e6e2de'),
   foot:ramp('#786668','#a49296','#c8b6ba','#eadadc'),eye:ramp('#140a06','#2a180e','#4a2c18','#7a5636'),outline:'#30343c'};
 class Cockatiel extends Pet{
   constructor(world,x,y){super();this.initCommon(world,'tiel');
-    this.x=x;this.y=y;this.ang=rand(TAU);this.h=0;this.vh=0;this.speed=0;this.sc=1.3;this.outline=hex(PAL.tiel.outline);this.n=1;this.pts=[{x,y}];this.gt=0;this.seam=3;
+    this.x=x;this.y=y;this.ang=rand(TAU);this.h=0;this.vh=0;this.speed=0;this.sc=TIEL.sc;this.outline=hex(PAL.tiel.outline);this.n=1;this.pts=[{x,y}];this.gt=0;this.seam=0;
     this.step=0;this.peck=0;this.pk=0;this.peckT=rand(1,3);this.beak=0;this.callT=rand(3,7);this.whT=rand(14,26);this.sing=0;this.crest=0.3;this.crestW=0.3;
     this.wo=[0,0];this.flapPh=0;this.stretch=0;this.stretchT=rand(14,26);this.stSide=1;this.preen=0;this.preenT=rand(8,16);this.preenSide=1;this.fluffK=0;this.wet=0;this.shake=0;this.tuck=0;
     this.bob=0;this.sway=0;this.swayS=1;this.hA=0;this.hAT=0;this.glT=rand(0.5,2);this.bow=0;this.fly=null;this.beatI=-1;this.bph=0;this.danceT=rand(15,30);this.startleT=0;this.grindT=rand(3,6);}
@@ -8785,12 +8795,15 @@ class Cockatiel extends Pet{
   // body space (u forward, v to the right, z up) to the screen; height shows as a lift up the screen
   W(u,v,z=0){const S=this.sc,c=Math.cos(this.ang)*S,s=Math.sin(this.ang)*S;return[this.x+c*u-s*v,this.y-this.h+s*u+c*v-z*S];}
   // the head turns on its neck (snappy, like a real bird): head-space points rotate about a pivot just in front of the body
-  HW(u,v,z=0){const S=this.sc,[nx,ny]=this.W(1.6,0),a=this.ang+this.hA,c=Math.cos(a)*S,s=Math.sin(a)*S,uu=u-1.6;return[nx+c*uu-s*v,ny+s*uu+c*v-z*S];}
-  hu(){return lerp(4.6+this.peck*1.4+this.bob*0.9+this.bow*0.7,0.6,this.tuck);}
-  hz(){return 1.7-this.peck*1.9-this.bob*0.6-this.bow*0.9+this.tuck*0.6;}
+  HW(u,v,z=0){const S=this.sc,[nx,ny]=this.W(TIEL.piv,0),a=this.faceYaw(),c=Math.cos(a)*S,s=Math.sin(a)*S,uu=u-TIEL.piv;return[nx+c*uu-s*v,ny+s*uu+c*v-z*S];}
+  // side-on, the face is drawn turned a little toward you, so the eye and cheek still show
+  faceYaw(){const a=this.ang+this.hA,s=Math.sin(a),c=Math.cos(a),s0=0.2474;if(s>=s0)return a;const k=lerp(s0,s,tielSm(-0.35,-0.7,s));return Math.atan2(k,(c>=0?1:-1)*Math.sqrt(1-k*k));}
+  faceAway(){return tielSm(0.45,0.8,-Math.sin(this.ang+this.hA));}// 0 showing its face, 1 facing away: no eyes, beak behind the head
+  hu(){return lerp(2.2+this.peck*1.1+this.bob*0.7+this.bow*0.5,1.2,this.tuck);}
+  hz(){return 2.4-this.peck*1.8-this.bob*0.5-this.bow*0.9-this.tuck*0.6;}
   headPos(){const[x,y]=this.HW(this.hu()+1,0);return{x,y:y+this.h};}
-  mouthScreen(){const[x,y]=this.HW(this.hu()+4.0,0,this.hz()-0.6);return{x,y};}
-  hatAnchor(){const[x,y]=this.HW(this.hu()-0.3,0,this.hz()+1.2);return{x,y:y-1.6,a:this.ang+this.hA,s:0.9};}
+  mouthScreen(){const[x,y]=this.HW(this.hu()+TIEL.hr+0.9,0,this.hz()-0.9);return{x,y};}
+  hatAnchor(){const[x,y]=this.HW(this.hu()-0.3,0,this.hz()+TIEL.hr*0.95);return{x,y:y-1,a:this.ang+this.hA,s:1.05};}
   noise(){return clamp(this.speed/20,0,0.6);}
   headAim(dt){const P=game.pointer,T=(this.state==='hunt'||this.state==='notice'||this.state==='strike')?(this.prey||this.att?.t):null;let want=null;
     if(this.tuck>0.3){this.hAT=Math.PI*0.92;}
@@ -8827,7 +8840,7 @@ class Cockatiel extends Pet{
     this.takeOff(this.x+Math.cos(a)*rand(45,70),this.y+Math.sin(a)*rand(30,50));if(this.state!=='flying'){this.state='flee';this.timer=1.5;this.tx=this.x+Math.cos(a)*30;this.ty=this.y+Math.sin(a)*30;}}
   feathers(n){const w=this.world;for(let i=0;i<n;i++)spawn(w,'down',this.x+rand(-4,4),this.y+rand(-3,3),{h:this.h+rand(3,8),vx:rand(-6,6),vy:rand(-4,4),ph:rand(TAU),life:rand(1.2,2),c:Math.random()<0.6?hex('#e4e6ea'):hex('#a8aeb6')});}
   petMe(){if(this.state==='flying')return false;const r=super.petMe();if(r&&!this.preview){this.pT=(this.pT||0)-1/60;if(this.pT<=0){this.pT=rand(1.6,2.8);SFX.play(Math.random()<0.5?'tielGrind':'tielChirp');}}return r;}
-  hitTest(x,y){const[cx,cy]=this.W(-0.5,0,0.5);return Math.hypot(x-cx,y-cy)<10?0:-1;}
+  hitTest(x,y){const[cx,cy]=this.W(0,0,1.5);return Math.hypot(x-cx,y-cy)<11?0:-1;}
   tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.fly=null;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;this.crestW=1;if(!this.preview)SFX.play('tielSquawk');return true;}
   dragTo(x,y){this.grabX=x;this.grabY=y;}
   release(){if(this.state!=='grabbed')return;this.state='fall';this.vh=0;}
@@ -8891,63 +8904,67 @@ class Cockatiel extends Pet{
     if(s==='flying')c=0.08;else if(s==='grabbed'||this.startleT>0||s==='notice'||s==='hunt'||s==='strike')c=1;else if(s==='dance'||this.wet>0.2)c=0.85;else if(this.sing>0)c=0.7;
     else if(s==='petted'||s==='sleeping'||this.tuck>0.3)c=0.04;else if(mood==='grumpy')c=0.08;else if(mood==='thriving')c=0.4;
     this.crestW=Math.max(c,this.crestW-dt*1.6);this.crest+=(this.crestW-this.crest)*Math.min(1,dt*(this.crestW>this.crest?14:4));}
-  // body space and head space coordinates of a pixel, for painting the face, cheeks and wing patches
-  loc(x,y){const F=this._bf;if(!F)return[0,0];const dx=x+0.5-F[0],dy=y+0.5-F[1],c=Math.cos(F[2]),s=Math.sin(F[2]);return[(dx*c+dy*s)/F[3],(-dx*s+dy*c)/F[3]];}
-  hloc(x,y){const F=this._hf;if(!F)return[0,0];const dx=x+0.5-F[0],dy=y+0.5-F[1],c=Math.cos(F[2]),s=Math.sin(F[2]);return[(dx*c+dy*s)/F[3],(-dx*s+dy*c)/F[3]];}
-  color(m,q,s,l,x,y){const P=PAL.tiel,wt=this.wet>0.3&&hash(x*3,y*5)>0.6;
+  // which way the surface faces at a pixel, in the frame of a part heading along a (forward, right, up), from the lit disc the layer stores
+  norm(x,y,a){const fb=this._fb,i=y*fb.w+x,k=Math.SQRT1_2,nx=fb.nx[i],ny=fb.ny[i],nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny)),wy=k*(ny+nz),c=Math.cos(a),s=Math.sin(a);return[nx*c+wy*s,-nx*s+wy*c,k*(nz-ny)];}
+  color(m,q,s,l,x,y){const P=PAL.tiel,wt=this.wet>0.3&&hash(x*3,y*5)>0.6,qq=d=>clamp(q+d,0,3);
     switch(m){
-      case M.BODY:if(s>=2){const[u,v]=this.hloc(x,y),ck=Math.hypot(u+0.7,Math.abs(v)-2.3);
-          if(ck<1.3)return P.cheek[Math.min(3,q+(ck<0.55?1:0))];// the orange cheek spots
-          if(u>-2.3)return P.face[wt?Math.max(0,q-1):q];if(u>-3.0)return mixc(P.face[q],P.body[q],0.55);return P.body[q];}// a sunny yellow face fading to a grey nape
-        if(wt)return P.body[Math.max(0,q-1)];return P.body[q];
-      case M.LIMB:{if(s>=10)return s>10.75?P.dark[Math.max(0,q-1)]:P.dark[q];// the long tail
-        const[u,v]=this.loc(x,y),k=clamp((u+10.2)/9.6,0,1),vc=lerp(0.8,2.8,k),r=lerp(0.9,2.1,k),e=(Math.abs(v)-vc)/r;
-        if(u<-6.6)return P.dark[q];if(e>0.4&&u>-5.6&&u<-0.4)return P.white[q];return P.body[q];}// folded wings: white shoulder patches, dark wingtips
-      case M.LID:case M.TONGUE:case M.PUPIL:{const[,v]=this.loc(x,y),d=this._wq?this._wq[v<0?0:1]:0,qq=clamp(q+d,0,3);// spread wings, lit by how they're tilted
-        return m===M.LID?P.white[qq]:m===M.TONGUE?P.body[qq]:P.dark[Math.max(0,qq-1)];}
-      case M.CLAW:return s>0.7?P.body[Math.min(3,q+1)]:P.face[Math.min(3,q+(s<0.3?1:0))];// the crest, yellow with grey tips
-      case M.CLAW2:return P.beak[q];
+      case M.BODY:{const id=Math.round(s/100),u=s-id*100;// 1 body, 2 head, 3 tail
+        if(id===3)return u<-9.5?P.dark[qq(-1)]:P.dark[q];
+        if(id===2){const[f,v,z]=this.norm(x,y,this._fy),ck=(f*0.32+Math.abs(v)*0.92+z*0.2)/0.994384;
+          if(ck>0.913089&&this.faceAway()<0.95)return P.cheek[qq(ck>0.978031?1:0)];// round orange cheeks
+          const e=f+0.15+0.35*z;if(e>0.12)return P.face[wt?qq(-1):q];if(e>-0.02)return hash(x*7,y*3)>0.5?P.face[q]:P.body[qq(1)];return P.body[q];}// a sunny face and crown, grey at the back of the head
+        const F=TIEL.fold,B=this._bd,[f,v,z]=this.norm(x,y,this.ang);
+        if(!this._spread[v<0?0:1]){const U=u+lerp(B[1],B[3],clamp((u-B[0])/(B[2]-B[0]),0,1))*f,k=(F.u0-U)/(F.u0-F.u1),phi=Math.atan2(Math.abs(v),z),p0=F.phi+0.14*k,p1=1.95-1.05*Math.pow(clamp(k,0,1),1.5)-0.7*Math.max(0,0.16-k)/0.16;
+          if(k>0&&k<1&&phi>p0&&phi<p1){if(phi-p0<0.1||p1-phi<0.1||k<0.035)return P.body[qq(-1)];// a soft fold line round the folded wing
+            if(k>0.6)return P.dark[q];if(phi-p0<F.bar&&k<0.56)return P.white[q];return P.body[qq(1)];}}// a white bar along its top, dark wingtips at the back
+        return P.body[wt?qq(-1):q];}
+      case M.LIMB:{const under=l>=2,c=under?l-2:l;// spread wings: white shoulders, grey behind, dark wingtips, paler underneath
+        if(s>0.55&&c>0.3)return P.dark[under?qq(1):q];if(c<0.42&&s<0.55)return P.white[q];return P.body[under?qq(1):q];}
+      case M.CLAW:return s>0.72?P.body[qq(1)]:P.face[qq(s<0.3?1:0)];// the crest, yellow with grey tips
+      case M.CLAW2:return P.beak[qq(-1)];
       case M.TOE:return P.foot[q];
     }return INK;}
-  // one spread wing (sd: -1 left, 1 right): coverts with the white patch, the grey secondaries and the long dark primaries, each a separate layer.
+  // one spread wing (sd: -1 left, 1 right): a strip of flat pieces growing out of the shoulder, each lit by how it's tilted.
   // o: how open (folding back along the body as it closes), ph/amp: the beat, which swings the wing up and down about the body
-  wingSpread(fb,sd,o,ph,amp,lift,sweep=0){const bt=fr=>amp*Math.sin(ph-fr*1.1)*(0.55+0.45*fr)+lift;
-    const T=(u,v)=>{const fu=u-(v-2.2)*0.75,fv=2.2+(v-2.2)*0.12,r0=v-2.2,uu=lerp(fu,u,o)-r0*sweep*o,vv=lerp(fv,v,o),r=vv-2.2,b=bt(clamp(r/13,0,1));return this.W(uu,sd*(2.2+r*Math.cos(b)),1.2+r*Math.sin(b)*0.5);};
-    // a long pointed wing: the white covert patch along the inner leading edge, grey secondaries, dark primaries with a ragged trailing edge
-    const WG=[[1.0,2.2],[1.8,5],[2.0,8],[0.8,11],[-1.0,14],[-2.8,15.8],[-3.6,14.8],[-3.3,14.0],[-4.1,13.0],[-3.8,12.2],[-4.5,11.2],[-4.2,10.4],[-4.7,9.4],[-4.2,8.4],[-4.6,7.4],[-4.1,6.2],[-4.4,5.0],[-3.7,3.6],[-3.2,2.2]],
-      PR=[[2.0,8],[0.8,11],[-1.0,14],[-2.8,15.8],[-3.6,14.8],[-3.3,14.0],[-4.1,13.0],[-3.8,12.2],[-4.5,11.2],[-4.2,10.4],[-4.6,9.6],[-1.4,8.8]],
-      CV=[[1.0,2.2],[1.8,5],[2.0,8],[-0.2,8.5],[-1.1,6.2],[-1.6,3.8],[-1.4,2.2]];
-    const pt=L=>L.map(([u,v])=>T(u,v)),[ax,ay]=T(0,2.2),[bx,by]=T(-2,15);
-    fb.poly(pt(WG),M.TONGUE,3,ax,ay,bx,by,0.8,1.1);fb.poly(pt(PR),M.PUPIL,3,ax,ay,bx,by,0.9,1.0);fb.poly(pt(CV),M.LID,3,ax,ay,bx,by,1.0,1.0);
-    // how much the wing's tilt turns it toward or away from the light
-    const b=bt(0.6),sa=Math.sin(this.ang),ca=Math.cos(this.ang),nx=sd*Math.sin(b)*sa,ny=-sd*Math.sin(b)*ca;return Math.round((nx*LX+ny*LY+(Math.cos(b)-1)*LZ)*3.4);}
-  draw(fb){const P=PAL.tiel,t=this.t,S=this.sc,W=(u,v,z=0)=>this.W(u,v,z),HW=(u,v,z=0)=>this.HW(u,v,z),air=this.h>1.5||this.state==='flying'||this.state==='grabbed'||this.state==='fall',
-      fl=this.fluffK*0.55,sh=Math.sin(t*40)*this.shake*1.0,sw=this.sway*0.6+sh;
-    this._bf=[this.W(0,0)[0],this.W(0,0)[1],this.ang,S];
-    // feet: zygodactyl, two toes forward and two back; tucked up in flight, one foot when it sleeps
+  wingSpread(fb,sd,o,ph,amp,lift,sweep){const G=TIEL.wing,k=Math.SQRT1_2,ca=Math.cos(this.ang),sa=Math.sin(this.ang);
+    const pts=G.st.map(([f,le,te])=>{const r=f*G.span,b=amp*Math.sin(ph-f*1.1)*(0.55+0.45*f)+lift,cb=Math.cos(b),sb=Math.sin(b),
+      at=du=>[lerp(G.u0+du*0.45-r*0.8,G.u0+du-r*sweep,o),sd*lerp(G.v0+0.3,G.v0+r*cb,o),lerp(G.z0,G.z0+r*sb*0.8,o)];return[at(le),at(te),f];});
+    for(let i=0;i<pts.length-1;i++){const[a,b,f0]=pts[i],[c,d,f1]=pts[i+1],e=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],g=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+      let n=[e[1]*g[2]-e[2]*g[1],e[2]*g[0]-e[0]*g[2],e[0]*g[1]-e[1]*g[0]];const L=sd*(Math.hypot(...n)||1);n=n.map(q=>q/L);
+      let wx=n[0]*ca-n[1]*sa,wy=n[0]*sa+n[1]*ca,wz=n[2];const under=k*(wy+wz)<0;if(under){wx=-wx;wy=-wy;wz=-wz;}
+      let nx=wx,ny=k*(wy-wz);const h=Math.hypot(nx,ny);if(h>0.98){nx*=0.98/h;ny*=0.98/h;}
+      const ul=under?2:0,bi=(p,f)=>clamp(0.35+(p[2]-G.z0)*0.3+f*0.9,0,3.9),[ax,ay]=this.W(...a),[bx,by]=this.W(...b),[cx,cy]=this.W(...c),[dx,dy]=this.W(...d);
+      fb.tri(ax,ay,bi(a,f0),f0,ul,cx,cy,bi(c,f1),f1,ul,dx,dy,bi(d,f1),f1,ul+1,M.LIMB,2,nx,ny);
+      fb.tri(ax,ay,bi(a,f0),f0,ul,dx,dy,bi(d,f1),f1,ul+1,bx,by,bi(b,f0),f0,ul+1,M.LIMB,2,nx,ny);}}
+  draw(fb){const t=this.t,S=this.sc,air=this.h>1.5||this.state==='flying'||this.state==='grabbed'||this.state==='fall',
+      fl=this.fluffK*0.45,sh=Math.sin(t*40)*this.shake,sw=this.sway*0.6+sh;this._fb=fb;this._fy=this.faceYaw();
+    const cap=(id,ua,va,za,ra,ub,vb,zb,rb,bias)=>{const[a0,a1]=this.W(ua,va,za),[b0,b1]=this.W(ub,vb,zb);fb.cap(a0,a1,ra*S,b0,b1,rb*S,M.BODY,2,ua+100*id,ub+100*id,bias);};
+    // feet: little toes peeking out in front; tucked up in flight, one foot when it sleeps
     if(!air)for(const sd of[-1,1]){if(this.tuck>0.6&&sd<0)continue;const st=Math.sin(this.step*2+(sd>0?0:Math.PI))*Math.min(1,this.speed/6)+(this.state==='dance'&&this.swayS===sd?0.6*this.bob:0);
-      const[fx,fy]=W(0.6+st*1.8,sd*1.9);fb.cap(fx,fy,0.6,fx,fy,0.6,M.TOE,1);for(const a of[-0.4,0.4,Math.PI-0.45,Math.PI+0.45]){const aa=this.ang+a;fb.cap(fx,fy,0.4,fx+Math.cos(aa)*1.8*S,fy+Math.sin(aa)*1.8*S,0.32,M.TOE,1);}}
-    // the long tail, fanned a little in flight
-    {const fan=air?0.5:0.12,wag=Math.sin(t*1.7)*0.12+sw*0.2;for(const k of[-1,1]){const[a0,a1]=W(-5.2,k*0.5+sw*0.5,0.2),[b0,b1]=W(-14.8,k*fan*2.2+wag*4,air?0.6:-0.3);fb.cap(a0,a1,1.7,b0,b1,0.55,M.LIMB,2,10,11,0.3);}}
-    // the body: a soft teardrop, fluffing up when it's cosy, wet or cross
-    {const[b0,b1]=W(-4.8,sw*0.4,0.2),[b2,b3]=W(-0.3,sw*0.4,0.5);fb.cap(b0,b1,3.8+fl,b2,b3,4.4+fl,M.BODY,2,0,1,0.6);}
-    // wings: folded along its back, or spread
-    const wq=[0,0];for(const[i,sd]of[[0,-1],[1,1]]){const o=this.wo[i];
-      if(o<0.14){const[a0,a1]=W(-0.6,sd*(2.8+fl*0.6)+sw*0.4,1.0),[b0,b1]=W(-10.2,sd*(0.8+fl*0.3)+sw*0.3,0.5);fb.cap(a0,a1,2.1+fl*0.3,b0,b1,0.9,M.LIMB,3,0,1,1.0);}
-      else wq[i]=this.wingSpread(fb,sd,o,this.flapPh+(sd>0?0:0.05),this.amp||0,this.stretch>0?-0.3:this.wet>0.2?0.45:0.12,this.stretch>0?0.55:0);}
-    this._wq=wq;
-    // the head: round, with the face and cheeks painted on; it bows for a scratch, tucks into its back to sleep
-    const hu=this.hu(),hz=this.hz(),[hx,hy]=HW(hu,sh*0.5,hz),hr=3.6+this.fluffK*0.25;this._hf=[hx,hy,this.ang+this.hA,S];
-    fb.cap(hx,hy,hr,hx,hy,hr,M.BODY,3,2,2,2.4);
-    // the crest: long feathers springing from the forehead, raised and curled forward when it's alert, swept back when it's calm
-    {const cr=this.crest,base=lerp(-0.12,1.5,cr);for(const o of[-1,1,0]){const L=(o?5.0:6.6)*(1-this.tuck*0.4),a=base+o*0.12,curl=0.5*cr+0.1,
-        u0=hu+0.9-Math.abs(o)*0.5,z0=hz+2.4,u1=u0-Math.cos(a)*L*0.55,z1=z0+Math.sin(a)*L*0.55,u2=u1-Math.cos(a+curl)*L*0.45,z2=z1+Math.sin(a+curl)*L*0.45,v=o*0.7;
-        const[p0,p1]=HW(u0,v,z0),[m0,m1]=HW(u1,v*1.4,z1),[q0,q1]=HW(u2,v*1.8,z2),b=o?3.4:3.5;fb.cap(p0,p1,0.75,m0,m1,0.6,M.CLAW,3,0,0.55,b);fb.cap(m0,m1,0.6,q0,q1,0.4,M.CLAW,3,0.55,1,b);}}
-    // the hooked beak (it opens to call and whistle)
-    if(this.tuck<0.7){const op=this.beak*0.6;for(const k of(op>0.1?[-1,1]:[0])){const[b0,b1]=HW(hu+2.9,k*op,hz-0.1),[b2,b3]=HW(hu+4.2,k*op*1.4,hz-0.9);fb.cap(b0,b1,1.0,b2,b3,0.42,M.CLAW2,3,0,1,3.6);}}
-    this.eyes=this.tuck>0.6?null:[-1,1].map(sd=>HW(hu+0.7,sd*2.0,hz+0.7));}
-  drawExtras(fb){if(!this.eyes)return;const P=PAL.tiel,K=P.eye[0],shut=this.blink>0||this.tuck>0.5||this.state==='petted'||this.eyesClosed;
-    for(const[ex,ey]of this.eyes){const ix=Math.round(ex-0.5),iy=Math.round(ey-0.5);if(shut){pset(fb,ix,iy+1,P.eye[1]);pset(fb,ix+1,iy+1,P.eye[1]);continue;}pset(fb,ix+1,iy,P.eye[1]);pset(fb,ix,iy+1,P.eye[1]);pset(fb,ix+1,iy+1,P.eye[2]);pset(fb,ix,iy,hex('#ffffff'));}}
+      const[fx,fy]=this.W(1.0+st*1.4,sd*2.0);for(const a of[-0.35,0.35]){const aa=this.ang+a;fb.cap(fx,fy,0.55*S,fx+Math.cos(aa)*1.7*S,fy+Math.sin(aa)*1.7*S,0.42*S,M.TOE,1);}}
+    // a short tail of three feathers, fanned in flight
+    {const fan=air?1.8:1,wag=Math.sin(t*1.7)*0.15+sw*0.25;for(const[u1,r1,v0,v1]of[[-7.8,1.25,0.55,1.5],[-8.3,1.25,0,0],[-7.8,1.25,-0.55,-1.5]])cap(3,-4.6,v0*0.6+sw*0.3,0.8,v0?1.6:1.7,u1,v1*fan+wag*3,air?0.9:0.3,r1,0.1);}
+    // the body: one round egg, fluffing up when it's cosy, wet or cross
+    this._bd=[-1.6,4.9+fl,-0.2,4.8+fl];cap(1,-1.6,sw*0.4,0.9,4.9+fl,-0.2,sw*0.4,1.2,4.8+fl,0.5);
+    // wings: painted on its sides while they're folded, or spread
+    this._spread=[0,0];for(const[i,sd]of[[0,-1],[1,1]]){const o=this.wo[i];if(o<0.14)continue;
+      this._spread[i]=1;this.wingSpread(fb,sd,o,this.flapPh+(sd>0?0:0.05),this.amp||0,this.stretch>0?-0.3:this.wet>0.2?0.45:0.12,this.stretch>0?0.5:0);}
+    // the head: the round front of the egg; it bows for a scratch, tucks into its back to sleep
+    const hu=this.hu(),hz=this.hz(),hr=TIEL.hr+this.fluffK*0.2,[hx,hy]=this.HW(hu,sh*0.5,hz);fb.cap(hx,hy,hr*S,hx,hy,hr*S,M.BODY,2,hu+200,hu+200,1.2);
+    // the crest: chunky feathers from the forehead, straight up and curled forward when it's alert, swept back when it's calm
+    {const cr=this.crest,base=lerp(-0.1,1.45,cr),curl=0.55*(0.6+cr*0.6);for(const o of[-1,1,0]){const l=(o?5.4*0.78:5.4)*(1-this.tuck*0.4)/2;let u=hu+hr*0.35-Math.abs(o)*0.4,z=hz+hr*0.9,v=o*0.8,a=base+o*0.12,p=this.HW(u,v,z);
+        for(let j=0;j<2;j++){u-=Math.cos(a)*l;z+=Math.sin(a)*l;v*=1.25;const n=this.HW(u,v,z);fb.cap(p[0],p[1],(j?0.95:1.3)*S*0.85,n[0],n[1],(j?0.6:0.95)*S*0.85,M.CLAW,2,j/2,(j+1)/2,3.2+(o?0:0.1));p=n;a+=curl;}}}
+    // the hooked beak (it opens to call and whistle), behind the head when it faces away
+    if(this.tuck<0.7){const op=this.beak*0.5,away=this.faceAway()>0.5,dep=Math.SQRT1_2*(hr*0.84*Math.sin(this.ang+this.hA)-0.9)/hr;
+      for(const k of(op>0.1?[-1,1]:[0])){const[b0,b1]=this.HW(hu+hr*0.84,k*op,hz-0.9),[b2,b3]=this.HW(hu+hr+0.45,k*op*1.3,hz-1.9);fb.cap(b0,b1,0.95*S,b2,b3,0.4*S,M.CLAW2,away?2:3,0,1,away?clamp(1.2+dep,0,3.9):3.6);}}}
+  // the eyes: a small dark oval with a white shine, always on the left because the light comes from the upper left; shut they're little arcs
+  drawExtras(fb){if(this.tuck>=0.6||this.faceAway()>0.5)return;const E=PAL.tiel.eye,D=E[0],Wh=hex('#ffffff'),a=this.ang+this.hA,turn=Math.acos(clamp(Math.sin(a),-1,1))*180/Math.PI,dir=Math.cos(a)>=0?1:-1,
+      [cx,cy]=this.HW(this.hu(),0,this.hz()),g=this.sc/TIEL.sc,happy=this.state==='petted',shut=this.blink>0||this.tuck>0.5||this.eyesClosed;
+    for(const far of[1,0]){if(turn>(far?TIEL.gone:TIEL.hide))continue;const[ox,oy]=tielKey(far?TIEL.far:TIEL.near,turn),thin=turn>(far?TIEL.thin:TIEL.back),w=thin?1:2,
+        px=cx+dir*ox*g-w/2,ix=dir>0?Math.round(px):-Math.round(-px-w)-w,iy=Math.round(cy+oy*g-1.5),left=(far?-1:1)*dir>0,p=(x,y)=>pset(fb,left?ix+x:ix+w-1-x,iy+y,D);// p counts x from the outer side of the face
+      if(thin){if(happy||shut)p(0,happy?1:2);else{p(0,0);p(0,1);pset(fb,ix,iy+2,E[2]);}continue;}
+      if(happy){p(-1,2);p(0,1);p(1,2);continue;}if(shut){p(-1,1);p(0,2);p(1,1);continue;}
+      pset(fb,ix,iy,Wh);pset(fb,ix,iy+1,Wh);pset(fb,ix,iy+2,D);pset(fb,ix+1,iy,D);pset(fb,ix+1,iy+1,D);pset(fb,ix+1,iy+2,E[2]);}}
   statusText(){const s=this.state;if(this.shake>0.3)return 'is shaking off the water';if(this.wet>0.2)return 'is holding its wings up for a shower';
     if(s==='grabbed')return 'is flapping and squawking, crest straight up';if(s==='flying')return 'is flying across the tank';if(this.tuck>0.5)return 'is asleep on one foot with its head tucked into its back';
     if(s==='petted')return 'is bowing its head for scritches, crest laid flat';if(s==='dance')return this.musicOn()?'is bobbing its head in time to the music':'is bobbing its head to the tune';
