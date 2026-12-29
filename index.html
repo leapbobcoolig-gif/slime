@@ -1875,6 +1875,12 @@ const SFX=(()=>{
     mantaWhoosh:()=>{noise(0.8,{filter:'bandpass',freq:260,to:900,q:0.8,gain:0.06,attack:0.2});noise(0.5,{filter:'lowpass',freq:500,to:200,gain:0.04,delay:0.35,attack:0.1});},
     mantaSplash:()=>{noise(0.7,{filter:'bandpass',freq:1400,to:250,q:0.6,gain:0.09});tone(140,0.35,{type:'sine',to:55,gain:0.06});noise(0.4,{filter:'highpass',freq:3500,gain:0.025,delay:0.15});for(let k=0;k<4;k++)noise(0.06,{filter:'bandpass',freq:2400+k*300,q:2,gain:0.02,delay:0.25+k*0.09});},
     mantaGulp:()=>{tone(220,0.09,{type:'sine',to:120,gain:0.04});tone(330,0.07,{type:'sine',to:520,gain:0.02,delay:0.08});noise(0.15,{filter:'lowpass',freq:700,gain:0.02});},
+    nugStep:()=>{noise(0.035,{filter:'bandpass',freq:2600+Math.random()*900,q:1.4,gain:0.022});noise(0.02,{filter:'bandpass',freq:4200,q:2,gain:0.012,delay:0.025});},
+    nugCrunch:()=>{for(let k=0;k<4;k++)noise(0.03,{filter:'bandpass',freq:1900+Math.random()*2200,q:1.6,gain:0.045,delay:k*0.032+Math.random()*0.01});},
+    nugRoar:()=>{tone(520,0.34,{type:'sawtooth',to:300,gain:0.03,vib:[26,60]});tone(780,0.3,{type:'triangle',to:430,gain:0.03,vib:[24,50]});noise(0.26,{filter:'bandpass',freq:1100,q:0.9,gain:0.018});},
+    nugSqueak:()=>{tone(700,0.09,{type:'triangle',to:1250,gain:0.05});tone(1250,0.1,{type:'triangle',to:820,gain:0.04,delay:0.08});},
+    nugDip:()=>{tone(300,0.16,{type:'sine',to:110,gain:0.09});noise(0.16,{filter:'lowpass',freq:900,to:300,gain:0.05});tone(180,0.12,{type:'sine',to:340,gain:0.05,delay:0.13});},
+    nugThud:()=>{tone(150,0.12,{type:'sine',to:70,gain:0.12});noise(0.07,{filter:'lowpass',freq:700,gain:0.06});noise(0.05,{filter:'bandpass',freq:3000,q:1.4,gain:0.025,delay:0.04});},
     tielChirp:()=>{tone(2500,0.09,{to:3500,gain:0.032,vib:[32,70]});tone(3400,0.13,{delay:0.12,to:2600,gain:0.032,vib:[32,70]});},
     tielWhistle:()=>{const k=Math.floor(Math.random()*3);if(k===2){tone(1150,0.22,{to:2700,gain:0.03,attack:0.03});tone(2700,0.4,{delay:0.34,to:1050,gain:0.03,attack:0.03});return;}
       const N=k?[1319,1568,1760,2093,1760]:[1568,1760,1976,1760,1568,1319];N.forEach((f,i)=>tone(f,0.15,{delay:i*0.16,gain:0.028,vib:[6,16],attack:0.025,to:f*1.012}));},
@@ -2026,7 +2032,7 @@ const SFX=(()=>{
   const BUS_OF={};
   'tick ui tap sparkle levelup coin coinburst whoosh close beep nope bloop achieve yay reveal0 reveal1 reveal2 reveal3 insert ratchet clunk pop rattle chest ask place scoop unhook hang clack pluck tink2'.split(' ').forEach(n=>BUS_OF[n]='ui');
   'plip bpop drip splash ocean burble rumble wind whirr toot tune musicbox flutter boing bell boop blow zap squeak2 lightsOn lightsOff tink'.split(' ').forEach(n=>BUS_OF[n]='world');
-  const GAP={mantaWhoosh:1.2,mantaSplash:0.5,mantaGulp:0.3,tielChirp:0.5,tielWhistle:3,tielSquawk:0.4,tielFlap:0.3,tielGrind:2,spoutWhoosh:1,spoutSplash:0.3,spoutBurble:3,spoutThunder:6,boatRev:0.8,boatSplash:0.3,neonZap:0.4,lanternFlash:0.8,anglerPing:6,anglerBloop:0.15,anglerChomp:0.3,swampBellow:4,swampSquelch:0.2,swampBurble:5,coinClink:0.06,coinShower:1,lotusBloom:0.4,petalSwirl:1,popCrackle:0.08,popBurst:1,hydraRoar:1.5,hydraHiss:1,hydraSnap:0.2,hydraGurgle:5,solarFlare:1.5,sunCharged:4,foxYelp:0.6,foxfireCrackle:0.4,foxHiss:1.2,basiliskHiss:1,frillRattle:1,basiliskGrowl:6,suitHiss:1,moonStep:0.12,jetPuff:0.5,radioBeep:4,bubbleBlow:0.15,bubblePop:0.06,bubbleBurst:1,boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
+  const GAP={nugStep:0.12,nugCrunch:0.2,nugRoar:0.8,nugSqueak:0.4,nugDip:0.3,nugThud:0.15,mantaWhoosh:1.2,mantaSplash:0.5,mantaGulp:0.3,tielChirp:0.5,tielWhistle:3,tielSquawk:0.4,tielFlap:0.3,tielGrind:2,spoutWhoosh:1,spoutSplash:0.3,spoutBurble:3,spoutThunder:6,boatRev:0.8,boatSplash:0.3,neonZap:0.4,lanternFlash:0.8,anglerPing:6,anglerBloop:0.15,anglerChomp:0.3,swampBellow:4,swampSquelch:0.2,swampBurble:5,coinClink:0.06,coinShower:1,lotusBloom:0.4,petalSwirl:1,popCrackle:0.08,popBurst:1,hydraRoar:1.5,hydraHiss:1,hydraSnap:0.2,hydraGurgle:5,solarFlare:1.5,sunCharged:4,foxYelp:0.6,foxfireCrackle:0.4,foxHiss:1.2,basiliskHiss:1,frillRattle:1,basiliskGrowl:6,suitHiss:1,moonStep:0.12,jetPuff:0.5,radioBeep:4,bubbleBlow:0.15,bubblePop:0.06,bubbleBurst:1,boneStep:0.07,boneRattle:0.8,jawClack:0.3,crackPop:0.04,fuseHiss:3,cometChime:1,cometWhoosh:3,lanternWhoof:1,shipBell:3,sailSnap:1,timberCreak:1.2,cannonBoom:1,lavaErupt:1,lavaSizzle:0.8,lavaRumble:4,magicPoof:1,cardFlutter:0.8,pinataCrinkle:0.5,partyBlower:1.5,candyBurst:0.8,ammoClack:0.4,ammoBubble:0.3,ammoScrape:1,ufoWarble:1.5,ufoBeam:0.6,ufoWarp:0.8,shuriken:0.35,bombPop:0.5,logThunk:0.4,ninjaShing:0.4,chainThrow:0.2,glitchBlip:0.3,glitchCrash:0.8,honeyPlip:0.15,droneBeep:0.4,droneScan:1,droneShow:2,hiveAngry:2,hiveHome:1,hiveThud:0.5,teaClink:0.5,teaWhistle:2,teaPour:1,emberStep:0.12,emberGrind:2,emberCrack:1,subAlarm:2,subLaunch:0.2,subPop:0.15,frostCrackle:1,iceShatter:1,subPing:3,subHiss:1,subVent:1,subClank:0.3,stoneStep:0.12,stoneGrind:2,stoneCrack:1,seaClick:0.08,paddleSwish:0.5,bubblePop:0.35,seaSplash:1,duckSqueak:0.12,duckWobble:0.8,duckBonk:0.3,dragonRumble:2,thunderCrack:4,whiskerSwish:0.8,springBoing:0.4,coilClatter:0.6,springStretch:1.2,burnerWhoosh:1,basketCreak:0.35,balloonFlap:1,clockTick:0.2,clockTock:0.2,gearStep:0.15,steamPuff:1,windRatchet:0.16,windDown:3,windBell:3,foxYip:0.6,foxChime:1,foxWhoosh:0.8,gummyBoing:0.25,gummySquelch:0.4,sugarCrunch:0.6,reefBloom:3,fishScatter:1,fishNibble:0.25,gingerLand:0.25,chimneyPuff:2,musicBox:5,shutterClack:1,doorCreak:1.5,cubeLand:0.3,fireCrackle:0.9,fireStep:0.25,emberPop:0.5,eyeBlink:0.6,phantomEye:1,whispers:8,gasPuff:1.2,toxBubble:3,orbChime:1.5,spiritSwirl:1,spiritHum:6,spiritSplash:1,step:0.03,drip:0.03,chew:0.08,heart:0.1,catch:0.1,tap:0.05,cstep:0.018,suck:0.05,tick:0.05,hiss:0.8,snap:0.08,squelch:0.4,sss:0.45,tstep:0.1,stomp:0.12,chomp:0.1,coin:0.04,ratchet:0.05,blow:0.08,bpop:0.04,zap:0.3};
   function play(name,arg){
     if(!ac||muted||!S[name])return;const now=ac.currentTime;
     if(last[name]!==undefined&&now-last[name]<(GAP[name]??0.03))return;last[name]=now;
@@ -2567,6 +2573,9 @@ const SPECIES={
   manta:{label:'Manta ray',latin:'Mobula birostris',
     blurb:'A great dark diamond of a fish with white shoulder patches. Glides on slow wingbeats, banks into its turns, turns somersaults while it feeds and leaps clean out of the water when spooked.',
     names:['Kite','Domino','Oreo','Glider','Velvet','Comet','Wave','Batty'],outline:'#0e1828'},
+  nugget:{label:'Dino nugget',latin:'Gallus rex crispus',
+    blurb:'A chicken nugget shaped like a dinosaur, and very much alive. Waddles about dropping crumbs, steams when it\'s happy, dunks itself in sauce and plays nugget when it\'s spooked.',
+    names:['Nugget','Crispy','Dipper','Crumb','Tender','Ranch','Biscuit','Rexy'],outline:'#2e1408'},
   tiel:{label:'Cockatiel',latin:'Nymphicus hollandicus',
     blurb:'A little grey parrot with a sunny face and orange cheeks. Its crest shows how it feels. Whistles tunes, bobs its head to music, loves a shower and bows its head for scritches.',
     names:['Kiwi','Mango','Tiki','Biscuit','Pickles','Sunny','Peaches','Cheddar'],outline:'#30343c'},
@@ -2598,6 +2607,7 @@ const DIET={
   fuzzworm:{gummy:10,fruit:8,grape:8,honey:7,stars:7,moonberry:6,flower:5,butter:4,seeds:3},
   wisp:{firefly:10,moonberry:9,stars:9,geode:5,flower:3,honey:3,gummy:4},
   manta:{shrimp:10,bloodworm:10,stars:8,minnow:4,egg:3,worm:3,moonberry:3,waxworm:2,gummy:2},
+  nugget:{greens:10,fruit:8,butter:8,honey:8,seeds:6,egg:5,grape:5,gummy:5,flower:4,stars:4,moonberry:4},
   tiel:{seeds:10,greens:8,fruit:7,grape:6,moonberry:6,flower:5,egg:4,stars:4,worm:3,gummy:2},
   chick:{seeds:10,worm:9,waxworm:9,cricket:7,greens:6,grape:5,fruit:5,flower:3,gummy:3,fly:3,roach:2},
   dart:{fly:10,cricket:6,waxworm:5,worm:3,roach:3,snail:0,fruit:0,egg:0,greens:0,bloodworm:6,shrimp:2,minnow:0,moonberry:0,geode:0},
@@ -2627,10 +2637,10 @@ const FOOD_CATS=[{id:'bugs',name:'Bugs',foods:['cricket','roach','worm','waxworm
 const CRUMB={cricket:hex('#6a4a2a'),worm:hex('#c89a4a'),waxworm:hex('#f0e0c0'),snail:hex('#8a7a6a'),fruit:hex('#d83040'),egg:hex('#f0e8d0'),fly:hex('#303030'),greens:hex('#6ab038'),roach:hex('#5a3418'),bloodworm:hex('#a01a1a'),shrimp:hex('#e89a86'),minnow:hex('#a8c0d0'),moonberry:hex('#4a8ae8'),geode:hex('#a45ae0'),flower:hex('#f6f0e0'),grape:hex('#b860dc'),stars:hex('#ffe070'),butter:hex('#f6dc80'),honey:hex('#e09020')};
 Object.assign(CRUMB,{seeds:hex('#d8b870'),firefly:hex('#c8e860'),gummy:hex('#ff5a6a')});
 // Hunting styles: how long they stalk, how close before they commit, and how they rush.
-const HUNT={shark:{st:[0.6,1.5],near:30,rush:'run'},nudi:{st:[0,0.2],near:80,rush:'slow'},mush:{st:[0.4,1.2],near:20,rush:'walk'},puffer:{st:[0.3,1.0],near:26,rush:'walk'},bee:{st:[0.1,0.5],near:40,rush:'walk'},lizard:{st:[0.3,1.4],near:42,rush:'run'},salamander:{st:[0.6,2.0],near:28,rush:'run'},snake:{st:[0.8,2.2],near:32,rush:'run'},
+const HUNT={nugget:{st:[0.1,0.7],near:26,rush:'run'},shark:{st:[0.6,1.5],near:30,rush:'run'},nudi:{st:[0,0.2],near:80,rush:'slow'},mush:{st:[0.4,1.2],near:20,rush:'walk'},puffer:{st:[0.3,1.0],near:26,rush:'walk'},bee:{st:[0.1,0.5],near:40,rush:'walk'},lizard:{st:[0.3,1.4],near:42,rush:'run'},salamander:{st:[0.6,2.0],near:28,rush:'run'},snake:{st:[0.8,2.2],near:32,rush:'run'},
   chameleon:{st:[1.0,2.4],near:40,rush:'run'},dragon:{st:[0.5,1.6],near:36,rush:'run'},gecko:{st:[0.8,2.0],near:30,rush:'run'},slime:{st:[0.2,0.8],near:40,rush:'run'},axolotl:{st:[0.3,1.0],near:26,rush:'run'},millipede:{st:[0,0],near:0,rush:'walk'},frog:{st:[0.2,1.0],near:40,rush:'run'},dart:{st:[0.1,0.6],near:30,rush:'run'},tiel:{st:[0.1,0.6],near:28,rush:'run'},manta:{st:[0,0.4],near:34,rush:'run'},chick:{st:[0.1,0.5],near:28,rush:'run'},wisp:{st:[0.2,0.6],near:40,rush:'walk'},fuzzworm:{st:[0.1,0.5],near:30,rush:'run'},tarantula:{st:[0.6,1.8],near:40,rush:'pounce',ambush:true},scorpion:{st:[0.5,1.6],near:36,rush:'pounce',ambush:true},kraken:{st:[0.2,0.7],near:44,rush:'run'},cuttle:{st:[0.9,2.0],near:32,rush:'run'},golem:{st:[0,0.3],near:60,rush:'walk'},
   crab:{st:[0,0.5],near:30,rush:'run'},turtle:{st:[0,0],near:0,rush:'walk'},gsnail:{st:[0,0],near:0,rush:'walk'}};
-const BITER={manta:{iv:.45,snd:'mantaGulp',t:1.7},fuzzworm:{iv:.35,snd:'slurp',t:1.2},tiel:{iv:.3,snd:'peck',t:1.4},wisp:{iv:.5,snd:'tink2',t:1.6},chick:{iv:.28,snd:'peck',t:1.0},shark:{iv:.35,snd:'chomp',t:1.4},nudi:{iv:.8,snd:'plip',t:3},mush:{iv:.5,snd:'chew',t:2.4},puffer:{iv:.4,snd:'crunch',t:2.2},bee:{iv:.55,snd:'plip',t:2.4},crab:{iv:.62,snd:'snap',t:2.6},turtle:{iv:.6,snd:'chomp',t:2.4},gsnail:{iv:.9,snd:'squelch',t:3.2},tarantula:{iv:.35,snd:'chew',t:2.2},scorpion:{iv:.42,snd:'snap',t:2.4},kraken:{iv:.4,snd:'chew',t:2.2},cuttle:{iv:.45,snd:'chew',t:2},golem:{iv:.55,snd:'chomp',t:2.6}};
+const BITER={nugget:{iv:.35,snd:'nugCrunch',t:1.6},manta:{iv:.45,snd:'mantaGulp',t:1.7},fuzzworm:{iv:.35,snd:'slurp',t:1.2},tiel:{iv:.3,snd:'peck',t:1.4},wisp:{iv:.5,snd:'tink2',t:1.6},chick:{iv:.28,snd:'peck',t:1.0},shark:{iv:.35,snd:'chomp',t:1.4},nudi:{iv:.8,snd:'plip',t:3},mush:{iv:.5,snd:'chew',t:2.4},puffer:{iv:.4,snd:'crunch',t:2.2},bee:{iv:.55,snd:'plip',t:2.4},crab:{iv:.62,snd:'snap',t:2.6},turtle:{iv:.6,snd:'chomp',t:2.4},gsnail:{iv:.9,snd:'squelch',t:3.2},tarantula:{iv:.35,snd:'chew',t:2.2},scorpion:{iv:.42,snd:'snap',t:2.4},kraken:{iv:.4,snd:'chew',t:2.2},cuttle:{iv:.45,snd:'chew',t:2},golem:{iv:.55,snd:'chomp',t:2.6}};
 const PREY_NAME=Object.fromEntries(Object.entries(FOODS).map(([k,v])=>[k,v.name]));
 
 // =====================================================================
@@ -2968,6 +2978,7 @@ const MIND={
   wisp:{sight:[160,3.4,1.0],smell:0,vib:0,think:0.7,cur:0.9,bold:0.6,smart:0.7,focus:0.6,energy:0.6,patience:0.7},
   manta:{sight:[150,3.0,1.4],smell:25,vib:30,think:0.6,cur:0.95,bold:0.6,smart:0.85,focus:0.5,energy:0.6,patience:0.6},
   tiel:{sight:[140,2.8,1.4],smell:8,vib:20,think:0.5,cur:0.9,bold:0.55,smart:0.75,focus:0.5,energy:0.7,patience:0.5},
+  nugget:{sight:[120,4.4,1.4],smell:26,vib:20,think:0.5,cur:0.85,bold:0.45,smart:0.25,focus:0.5,energy:0.65,patience:0.5},
   chick:{sight:[140,2.8,1.4],smell:10,vib:20,think:0.4,cur:0.85,bold:0.35,smart:0.3,focus:0.5,energy:0.85,patience:0.4},
   dart:{sight:[100,3.0,1.0],motionOnly:true,smell:10,vib:0,think:0.25,cur:0.7,bold:0.7,smart:0.4,focus:0.8,energy:0.8,patience:0.6},
   tarantula:{sight:[30,3.0,1.3],smell:14,vib:85,think:0.6,cur:0.35,bold:0.7,smart:0.65,focus:0.85,energy:0.35,patience:0.9},
@@ -4688,6 +4699,11 @@ const SWATCHES={
   {id:'black',name:'Black',price:40,dot:['#2a2a30','#f0e6c0'],outline:'#060608',pal:{chick:{down:ramp('#0e0e12','#1c1c22','#2e2e36','#4a4a54'),beak:ramp('#5a4a2a','#8a7448','#bca46e','#e4d4a8')}}},
   {id:'lavender',name:'Lavender',price:40,dot:['#b4aac4','#ffa83a'],outline:'#2a2434',pal:{chick:{down:ramp('#6e6480','#958aa8','#bcb2cc','#e6e0f0')}}},
   {id:'silkie',name:'Silkie white',price:60,dot:['#f6f2ea','#4a4a5a'],outline:'#3a3630',pal:{chick:{down:ramp('#b4aea2','#dcd6ca','#f6f2ea','#ffffff'),beak:ramp('#3a3a4a','#5a5a6e','#7e7e94','#a8a8bc')}}}],
+ // the dino nugget's natural skins are its shapes (real nuggets come in shapes): each one sets which dino it is, and other skins go on whichever dino was picked last
+ nugget:[
+  {id:'rex',name:'T-rex',shape:'rex',price:40,dot:['#ffc85c','#bc6a1c']},
+  {id:'stego',name:'Stego',shape:'stego',price:40,dot:['#ffe08a','#dc8c28']},
+  {id:'trike',name:'Trike',shape:'trike',price:40,dot:['#f8b844','#a85c18']}],
  tiel:[
   {id:'lutino',name:'Lutino',price:40,dot:['#f8f0d4','#ffe262'],outline:'#4a3c1c',pal:{tiel:{body:ramp('#bcae86','#e0d4ac','#f6eed0','#fffcee'),dark:ramp('#b8a46e','#d8c48c','#eedcac','#fff2d4'),white:ramp('#ccc4a4','#ece6cc','#fcf8e8','#ffffff')}}},
   {id:'cinnamon',name:'Cinnamon',price:40,dot:['#a89482','#ffe262'],outline:'#3a2c20',pal:{tiel:{body:ramp('#5c4a3c','#84705e','#a89482','#cebcaa'),dark:ramp('#3c2e24','#584638','#76624e','#98846e')}}},
@@ -5599,7 +5615,7 @@ const SWATCHES={
 const SWATCH_BASE={frog:['#56c23b','#ea3b2b'],dart:['#509cff','#0e1636'],salamander:['#2e2b38','#f1b81f'],axolotl:['#f6a8b6','#ff5c84'],
   lizard:['#46a049','#35a37f'],snake:['#3e4d2b','#e0d072'],turtle:['#664222','#dcae3c'],chameleon:['#4ea03a','#34a07a'],dragon:['#bb8a4c','#e08c3c'],gecko:['#e8c246','#2c2620'],
   slime:['#5fe08a','#c8f8d8'],bun:['#a85816','#f0dcb6'],golem:['#6e675d','#44802e'],mush:['#dc3a2e','#f6eedc'],kraken:['#7a3c80','#bc80ac'],wisp:['#38c8ff','#56f0c0'],fuzzworm:['#ff6eae','#ffb6d8'],
-  chick:['#ffe050','#ffa83a'],tiel:['#aab0b8','#ffe262'],manta:['#2e3846','#f6f9fb'],puffer:['#8cb832','#243616'],shark:['#6088a6','#f4f8fa'],
+  nugget:['#f8b844','#dcb888'],chick:['#ffe050','#ffa83a'],tiel:['#aab0b8','#ffe262'],manta:['#2e3846','#f6f9fb'],puffer:['#8cb832','#243616'],shark:['#6088a6','#f4f8fa'],
   gsnail:['#bca890','#d49a48'],cuttle:['#a07a5a','#e6dccc'],nudi:['#5470f0','#ffa22e'],
   tarantula:['#2c2624','#f06a1a'],scorpion:['#e0bc5c','#5a4e2a'],crab:['#cc5a26','#d4bc94'],millipede:['#361c10','#c6621c'],bee:['#f0c030','#4a4034']};
 // Higher tiers. Vivid: a themed look with its own pattern (paint() colours the body from body coordinates, so the
@@ -9532,6 +9548,131 @@ class Manta extends Pet{
     if(this.glide>0&&s!=='flee')return 'is gliding on still wings';if(s==='idle')return 'is gliding in lazy circles';return Pet.prototype.statusText.call(this);}
 }
 // =====================================================================
+//  Dino nugget: a chicken nugget that came alive. A flat, solid slab seen from the side (one outline, four shapes: Bronto,
+//  T-rex, Stego, Trike), with a plain white eye that always faces you. Waddles stiffly shedding crumbs, steams when it's happy,
+//  tips face first into a puddle of sauce and leaves saucy footprints, and when it's spooked it flops over with its legs in the
+//  air and pretends to be an ordinary nugget, peeking now and then to see if you've gone. Naps on a paper napkin.
+// =====================================================================
+PAL.nugget={top:ramp('#8a4410','#bc6a1c','#e4962e','#ffc85c'),gold:ramp('#a85c18','#dc8c28','#f8b844','#ffe08a'),leg:ramp('#9a7a56','#dcb888','#f6dfb4','#fff6e2'),
+  sauce:ramp('#7a1408','#b8240e','#e2401c','#ff8a5a'),eye:ramp('#0c0806','#a85c18','#e4d8c8','#ffffff'),outline:'#2e1408'};
+// each shape: b its outline (u forward, z up, feet at 0), sm rounded corners, g its scale to pixels, e the eye, n the tip of the snout, H its height, top where the
+// toasted band is measured from, dip how far it tips over to reach the ground with its face (radians), hat where a hat sits (pixels)
+const NUG={
+  bronto:{sm:1,g:0.68,b:[[-14.4,5.2],[-13.2,2],[-9.6,2],[-6.2,2.8],[-5.6,0.3],[-0.4,0.3],[0.4,2.8],[2.2,2.8],[2.9,0.3],[7.7,0.3],[8.2,3],[9.8,6.4],[10.4,10.4],[10,13.2],[12.8,14.4],[14.4,17.4],[13,21],[8.6,22.8],[4,21.4],[1.8,17.4],[1.2,13],[-1.4,10.6],[-5,10.6],[-8.6,10.8],[-12,8.6]],e:[9.2,17.8],n:[9.4,11.2],H:15.6,top:15.6,dip:1.0,hat:[6,15]},
+  rex:{sm:1,g:0.68,b:[[-14.6,7.4],[-13.8,4.4],[-9.8,3.8],[-6.6,3.2],[-6,0.3],[-0.8,0.3],[0,2.8],[1.8,2.8],[2.5,0.3],[7.5,0.3],[8,4],[8,7],[10.8,7.4],[11,9.8],[8.6,10.8],[12.6,11.8],[14.8,14.6],[14,18.8],[10.6,22],[4.8,23],[-0.2,21],[-2.6,16.4],[-4.4,12],[-8.4,10.4],[-12,10]],e:[7.6,16.8],n:[9.6,9.4],H:15.7,top:15.6,dip:0.86,hat:[4,15.2]},
+  stego:{sm:1,g:0.68,b:[[-14.4,5.2],[-13.2,2],[-9.6,2],[-6.2,2.8],[-5.6,0.3],[-0.4,0.3],[0.4,2.8],[2.2,2.8],[2.9,0.3],[7.7,0.3],[8.2,3],[10,5.6],[13.2,5.8],[15.4,8.4],[15,12.2],[12,14.2],[8.6,13.6],[7.2,13.4],[6,17.2],[3.4,17.4],[1.8,14.4],[0.6,20],[-2.6,20.2],[-4,14.2],[-5.6,16.4],[-8,16],[-9,10.8],[-12,8.6]],e:[11,10],n:[10.2,5.6],H:13.8,top:13.6,dip:0.62,hat:[8.4,9.2]},
+  trike:{g:1,b:[[-11,1],[-11,2.8],[-8.4,5.6],[-5.9,8.8],[-3.4,10.2],[-1.2,10],[0.2,8.8],[0.8,11.6],[2,13.4],[3.4,14.1],[5.6,14.1],[7,12.6],[7.6,9.6],[8.6,9.4],[9,11.6],[11,11.6],[10.8,9],[11.6,7.2],[11.6,5],[10.4,3.8],[5.6,3.6],[5,3],[5,0],[1,0],[1,2.8],[0.4,3.6],[-0.4,3.6],[-1,2.8],[-1,0],[-5,0],[-5,2.8],[-6.4,2.4],[-8.6,1]],e:[7.6,7.2],n:[11.4,5.2],H:14.2,top:10,dip:0.44,hat:[4.4,13.6]}};
+for(const k in NUG){const N=NUG[k];if(N.sm){const P=N.b,L=P.length,o=[];for(let i=0;i<L;i++){const a=P[(i+L-1)%L],b=P[i],c=P[(i+1)%L],d=P[(i+2)%L];for(let j=0;j<5;j++){const t=j/5,f=q=>0.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);o.push([f(0),f(1)]);}}N.b=o;}
+  N.b=N.b.map(([u,z])=>[u*N.g,z*N.g]);N.e=[N.e[0]*N.g,N.e[1]*N.g];}
+class Nugget extends Pet{
+  constructor(world,x,y){super();this.initCommon(world,'nugget');this.x=x;this.y=y;this.ang=Math.random()<0.5?0:Math.PI;this.dir=this.ang?-1:1;this.sx=this.dir;this.h=0;this.vh=0;this.vx=0;this.vy=0;this.speed=0;
+    this.outline=hex(PAL.nugget.outline);this.n=1;this.pts=[{x,y}];this.gt=0;this.seam=0;this.step=0;this.lastStep=0;this.lean=0;this.tip=0;this.tipT=0;this.flop=0;this.steam=0;this.sit=0;this.nap=0;
+    this.sauce=0;this.feet=0;this.prints=[];this.pud=null;this.dunkT=rand(14,26);this.roarT=rand(8,18);this.peek=0;this.nt=0;this.shed=0;this.rear=0;}
+  isActive(){return this.preview||this.world.dayness>0.3;}
+  // which dino it is. The natural skins are the shapes; any other skin goes on whichever dino was picked last
+  shape(){const sw=swatchOf(this);return NUG[sw&&sw.shape||(sw?save.pets.nugget?.dino:'')]||NUG.bronto;}
+  // a point of the slab (u forward, z up) to the screen. It tips over its front foot, leans as it waddles, flops upside down and sits
+  M(u,z,o={}){const N=this.shape(),tip=o.tip??this.tip,L=this.lean,f=this.flop,q=this.sx;
+    if(f>0){const m=N.H/2;z=m+(z-m)*Math.cos(Math.PI*f);}else if(this.sit>0)z=Math.max(0,z-this.sit*2.2);
+    if(this.state==='grabbed'&&z<1.6&&f<=0)u+=Math.sin(this.t*16+(u>0?1.5:0))*1.2;
+    if(tip){const p=3.4,c=Math.cos(tip),s=Math.sin(tip),a=u-p;u=p+a*c+z*s;z=z*c-a*s;}
+    if(L){const c=Math.cos(L),s=Math.sin(L),a=u;u=a*c+z*s;z=z*c-a*s*0.6;}
+    return[Math.round(this.x)+q*u,Math.round(this.y-this.h)+6-z];}
+  // where its face lands when it tips over: that's the bit it eats and dips with
+  bite(){const N=this.shape(),[u,z]=N.n,c=Math.cos(N.dip),s=Math.sin(N.dip),a=u-3.4;return{x:this.x+this.dir*(3.4+a*c+z*s),y:this.y+6-Math.max(0,z*c-a*s)};}
+  headPos(){return this.bite();}
+  mouthScreen(){const[u,z]=this.shape().n,p=this.M(u,z);return{x:p[0],y:p[1]};}
+  hatAnchor(){const N=this.shape(),p=this.M(N.hat[0],N.hat[1]),e=this.M(N.e[0],N.e[1]);return{x:p[0],y:this.flop>0.5?this.y-this.h+6-N.H:p[1],a:Math.PI/2,s:0.8,fy:0.5,eye:{x:e[0],y:e[1],sp:2}};}
+  noise(){return clamp(this.speed/20,0,0.6);}
+  face(d){if(d!==this.dir){this.dir=d;}}
+  goTo(tx,ty,dt,mode,arrive=3){const m=this.bite();if(Math.abs(tx-this.x)>4&&Math.sign(tx-this.x)!==this.dir)this.face(Math.sign(tx-this.x));
+    const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy),max=mode==='run'||mode==='lunge'?26:mode==='slow'||mode==='stalk'?8:14,w=d>arrive?max*clamp(d/8,0.4,1):0,k=Math.min(1,dt*6);
+    this.vx+=(dx/(d||1)*w-this.vx)*k;this.vy+=(dy/(d||1)*w-this.vy)*k;this.ang=this.dir>0?0:Math.PI;return d<=arrive;}
+  stop(dt){const k=1-Math.min(1,dt*8);this.vx*=k;this.vy*=k;}
+  faceToward(x){if(Math.abs(x-this.x)>4)this.face(Math.sign(x-this.x));this.ang=this.dir>0?0:Math.PI;}
+  randomSpot(m=20){return super.randomSpot(m);}
+  decide(){const P=game.pointer;
+    if(!this.isActive()&&!this.preview&&!(this.sleepCD>0)&&Math.random()<0.5){this.state='sleeping';this.timer=rand(10,18);return;}
+    if(!this.preview&&P.inside&&Math.random()<0.12){this.tx=P.x;this.ty=P.y;this.pace='walk';this.state='wander';this.timer=4;return;}
+    if(Math.random()<0.35){this.state='idle';this.timer=rand(2,4.5);return;}super.decide();}
+  canStrike(p){const m=this.bite(),up=this.mouthScreen(),fy=p.y-p.h;if(p.inHand)return p.h<14&&Math.abs(p.x-(m.x+up.x)/2)<8&&fy<m.y+3&&fy>up.y-10;return Math.hypot(p.x-m.x,p.y-m.y)<7&&p.h<4;}
+  startStrike(p){this.tg={t:0,p};if(p.inHand&&this.h<0.5&&this.mouthScreen().y-(p.y-p.h)>3){this.vh=Math.sqrt(400*(this.mouthScreen().y-(p.y-p.h)));this.h=0.1;}}
+  updateStrike(dt){const T=this.tg;if(!T)return'miss';const p=T.p;T.t+=dt;if(p.dead||p.caught){this.tg=null;return'miss';}this.stop(dt);
+    const up=p.y-p.h<this.bite().y-6;this.tipT=up?0:this.shape().dip;const m=this.mouthScreen();
+    if(T.t>0.06&&Math.hypot(p.x-m.x,(p.y-p.h)-m.y)<7.5){p.caught=true;this.held=p;this.tg=null;catchFx(this,p);if(!this.preview)SFX.play('nugCrunch');return'caught';}
+    if(T.t>0.6){this.tg=null;return'miss';}return null;}
+  syncHeld(){if(this.held){const m=this.mouthScreen();this.held.sx=m.x;this.held.sy=m.y;}}
+  finishEating(){super.finishEating();if(!this.preview)this.roar();}
+  roar(){this.rear=0.7;SFX.play('nugRoar');}
+  crumbs(n,w0=8){const w=this.world;if(this.preview)return;for(let i=0;i<n;i++)spawn(w,'crumb',this.x+rand(-w0,w0),this.y+rand(4,7),{h:rand(2,8),vh:rand(0,16),vx:rand(-9,9),vy:rand(-3,4),life:rand(1.6,3.2),c:PAL.nugget[Math.random()<0.4?'top':'gold'][1+Math.floor(rand(3))]});}
+  // spooked: it drops where it stands, legs in the air. Just a nugget. It peeks now and then, and gets up once you've left it alone
+  startle(x,y){if(this.state==='grabbed'||this.state==='fall')return;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.pud=null;
+    if(this.state!=='nugget'){this.vh=48;this.h=0.1;this.crumbs(6);if(!this.preview){SFX.play('nugSqueak');think(this,'!');}}
+    this.state='nugget';this.nt=0;this.peek=0;this.peekAt=rand(1.4,2.2);this.timer=rand(3.2,5);this.vx=this.vy=0;}
+  reactTap(x,y,d){if(this.state==='nugget'){this.nt=0;this.peek=0;this.timer=rand(3,4.5);this.peekAt=rand(1.4,2.2);return;}super.reactTap(x,y,d);}
+  petMe(){if(this.state==='nugget'||this.state==='dunk')return false;const r=super.petMe();if(r&&!this.preview){this.pT=(this.pT||0)-1/60;if(this.pT<=0){this.pT=rand(0.7,1.4);this.crumbs(2);SFX.play(Math.random()<0.3?'nugRoar':'nugCrunch');}}return r;}
+  hitTest(x,y){const dy=this.y-this.h+6-y;return Math.abs(x-this.x)<13&&dy>-3&&dy<this.shape().H+3?0:-1;}
+  tryGrab(x,y){if(this.hitTest(x,y)<0)return false;if(this.held)this.finishEating();this.tg=null;this.prey=null;this.pud=null;this.state='grabbed';this.grabX=x;this.grabY=y;this.gt=0;this.crumbs(3);if(!this.preview)SFX.play('nugSqueak');return true;}
+  dragTo(x,y){this.grabX=x;this.grabY=y;}
+  release(){if(this.state!=='grabbed')return;this.state='fall';this.vh=0;}
+  // a puddle of sauce turns up in front of it, and in goes its face. Twice
+  startDunk(){const m=this.bite(),B=this.world.bounds,py=this.y+7;if(m.x<B.x0+4||m.x>B.x1-4||py>B.y1+4)return false;this.state='dunk';this.nt=0;this.vx=this.vy=0;this.pud={x:Math.round(m.x+this.dir*2),y:Math.round(py),k:0};return true;}
+  dunk(dt){const T=this.nt+=dt,D=this.shape().dip;this.stop(dt);if(!this.pud){this.state='idle';this.timer=1;this.tipT=0;return;}
+    this.pud.k=clamp(T/0.7,0,1);const down=(T>0.9&&T<1.7)||(T>2.1&&T<2.9);this.tipT=down?D+0.06:T>1.7&&T<=2.1?D*0.55:0;
+    if(down&&!this.dipd&&this.tip>D*0.85){this.dipd=true;this.sauce=1;if(!this.preview){SFX.play('nugDip');this.world.stats.happy=Math.min(100,this.world.stats.happy+2);}}if(!down)this.dipd=false;
+    if(T>3.3){this.feet=7;this.state='wander';this.pace='walk';[this.tx,this.ty]=this.randomSpot();this.timer=8;this.pud.out=1;this.sauceT=9;}}
+  update(dt){const w=this.world;this.t+=dt;this.blinkT-=dt;if(this.blinkT<0){this.blink=0.13;this.blinkT=rand(2,5);}if(this.blink>0)this.blink-=dt;
+    // it turns round with a quick flip, like a paper cut-out; the sauce and its footprints dry up after a while
+    this.sx+=clamp(this.dir-this.sx,-dt*11,dt*11);this.rear=Math.max(0,this.rear-dt);
+    for(const p of this.prints)p.t-=dt;if(this.prints.length&&this.prints[0].t<=0)this.prints.shift();this.feet=Math.max(0,this.feet-dt);
+    if(this.sauce>0&&this.state!=='dunk'){this.sauceT-=dt;if(this.sauceT<=0)this.sauce=0;}if(this.pud&&this.pud.out){this.pud.k-=dt/2.5;if(this.pud.k<=0)this.pud=null;}
+    const hot=!this.preview&&w.stats.happy>62&&w.mood!=='grumpy'&&w.mood!=='sad'||this.preview;this.steam+=((hot?0.8:0)-this.steam)*Math.min(1,dt*0.8);// warm and steamy when it's happy, gone cold when it's not
+    const sl=this.state==='sleeping'?1:0;this.sit+=(sl-this.sit)*Math.min(1,dt*5);if(this.sit<0.02)this.sit=0;this.nap+=(sl-this.nap)*Math.min(1,dt*4);
+    this.pts[0].x=this.x;this.pts[0].y=this.y;const S0=this.state;
+    if(S0==='grabbed'){this.gt+=dt;this.h+=(10-this.h)*Math.min(1,dt*8);const px=this.x;this.x=this.grabX;this.y=this.grabY+this.h;this.flop=0;this.tip+=(0-this.tip)*Math.min(1,dt*10);this.lean+=(clamp((this.x-px)*0.06*this.dir,-0.4,0.4)+Math.sin(this.t*5)*0.1-0.12-this.lean)*Math.min(1,dt*8);this.speed=0;this.vx=this.vy=0;
+      this.sqT=(this.sqT||1)-dt;if(this.sqT<=0){this.sqT=rand(1,2);if(!this.preview)SFX.play('nugSqueak');}return;}
+    if(S0==='fall'){this.vh-=240*dt;this.h+=this.vh*dt;if(this.h<=0){this.h=0;this.vh=0;this.state='idle';this.timer=1;this.crumbs(5);if(!this.preview){SFX.play('nugThud');dust(w,this.x,this.y+5,4);}}return;}
+    const air=this.h>0;if(this.h>0||this.vh>0){this.vh-=260*dt;this.h+=this.vh*dt;if(this.h<=0){this.h=0;this.vh=0;if(air&&!this.preview&&(S0==='nugget')){SFX.play('nugThud');dust(w,this.x,this.y+5,4);this.crumbs(4);}}}
+    this.tipT=0;
+    if(S0==='nugget'){this.nt+=dt;this.stop(dt);this.flop=Math.min(1,this.flop+dt*4);const P=game.pointer,near=!this.preview&&P.inside&&Math.hypot(P.x-this.x,P.y-this.y)<34;
+      this.peek=this.nt>this.peekAt&&this.nt<this.peekAt+0.9?1:0;if(this.nt>this.peekAt+0.9)this.peekAt=near?this.nt+rand(1,2):99;
+      if(this.nt>this.timer&&(!near||this.nt>9)&&!this.peek){this.state='rise';this.vh=52;this.h=0.1;if(!this.preview)SFX.play('nugCrunch');}}
+    else if(S0==='rise'){this.flop=Math.max(0,this.flop-dt*4);if(this.flop<=0&&this.h<=0){this.state='idle';this.timer=rand(1,2);}}
+    else if(S0==='dunk')this.dunk(dt);
+    else{this.flop=0;this.brain(dt);
+      if(this.state==='chew')this.tipT=0.16+0.14*Math.max(0,Math.sin(this.t*13));
+      if(this.state==='idle'&&this.isActive()&&!this.preview){this.dunkT-=dt;if(this.dunkT<=0){this.dunkT=rand(35,60);if(w.stats.happy>35&&!this.startDunk())this.dunkT=6;}
+        this.roarT-=dt;if(this.roarT<=0){this.roarT=rand(14,28);this.roar();}}}
+    this.speed=Math.hypot(this.vx,this.vy);this.tip+=(this.tipT-this.tip)*Math.min(1,dt*(this.tipT>this.tip?13:9));if(Math.abs(this.tip)<0.004&&!this.tipT)this.tip=0;
+    // a stiff little waddle, tipping from foot to foot; it wiggles when it's petted, bobs when it dances and rears back to roar
+    this.step+=this.speed*dt*0.42;const mv=this.speed>1.5&&this.h<=0,st=this.state;let L=mv?Math.sin(this.step*Math.PI)*0.12:st==='petted'?Math.sin(this.t*13)*0.09:st==='dance'?Math.sin(this.t*9)*0.16:0;if(this.rear>0)L=-0.24*Math.sin(Math.min(1,(0.7-this.rear)/0.2)*Math.PI/2);
+    this.lean+=(L-this.lean)*Math.min(1,dt*14);if(Math.abs(this.lean)<0.004&&!L)this.lean=0;
+    const k=Math.floor(this.step);if(mv&&k!==this.lastStep){this.lastStep=k;if(this.feet>0&&!this.preview)this.prints.push({x:Math.round(this.x-this.dir*4),y:Math.round(this.y+(k&1?6:4)),t:6,a:clamp(this.feet/6,0.3,1)});
+      if(!this.preview){if((k&1)===0&&Math.random()<0.7)SFX.play('nugStep');if(Math.random()<0.22)this.crumbs(1,4);}}
+    const B=w.bounds;this.x=clamp(this.x+this.vx*dt,B.x0+11,B.x1-11);this.y=clamp(this.y+this.vy*dt,B.y0+9,B.y1-6);this.pts[0].x=this.x;this.pts[0].y=this.y;this.syncHeld();}
+  color(m,q,s,l,x,y){const P=PAL.nugget,N=this._N,i=(y-N.y0)*N.w+x-N.x0,A=N.a,d=this.dir,X=N.X,Y=N.Y;
+    if(this.sauce&&Math.hypot(x+.5-N.mx,y+.5-N.my)<3.5)return P.sauce[hash(x-X,y-Y)>0.85?3:y>N.my+1?1:2];
+    // lit as a puffy pillow (the blurred silhouette's slope is its curve), toasted on top fading through gold to pale feet, with crumbs that stay put
+    const u=(x-X)*d,z0=Y-y,z=this.flop>0.5?this.shape().H-z0:this.sit>0?z0+this.sit*2.2:z0,b=BAYER[(y&3)*4+(x&3)],nx=(A[i-1]-A[i+1])*5.4,ny=(A[i-N.w]-A[i+N.w])*5.4,L=(-nx*0.5-ny*0.62+0.75)/Math.sqrt(1+nx*nx+ny*ny);
+    const k=0.55+L*2.5+(hash(u*7+90,z0*5+40)>0.93?0.8:0)+(b-0.5)*0.55,e=z/this.shape().top+(b-0.5)*0.12;return(e>0.74?P.top:e>0.3?P.gold:P.leg)[clamp(Math.floor(k),0,3)];}
+  draw(fb){const N=this.shape(),X=Math.round(this.x),Y=Math.round(this.y-this.h)+6,q=this.sx;if(Math.abs(q)<0.25)this.sx=q<0?-0.25:0.25;const p=N.b.map(([u,z])=>this.M(u,z));this.sx=q;fb.poly(p,M.BODY,2,X,Y,X,Y-1,0.5,1.1);
+    const w=60,h=52,x0=X-30,y0=Y-40;let a=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const xx=x0+x,yy=y0+y;if(xx>=0&&yy>=0&&xx<fb.w&&yy<fb.h&&fb.mat[yy*fb.w+xx]===M.BODY)a[y*w+x]=1;}
+    for(let k=0;k<2;k++)for(const st of[1,w]){const b=new Float32Array(w*h);for(let i=2*w+2;i<w*h-2*w-2;i++)b[i]=(a[i-2*st]+a[i-st]+a[i]+a[i+st]+a[i+2*st])/5;a=b;}
+    const m=this.mouthScreen();this._N={x0,y0,w,a,X,Y,mx:m.x,my:m.y};}
+  // under its feet: the napkin it naps on, the puddle of sauce and its footprints
+  drawUnder(fb){const S=PAL.nugget.sauce,X=Math.round(this.x),Y=Math.round(this.y)+6;for(const p of this.prints)for(let a=0;a<3;a++)for(let b=0;b<2;b++)pmix(fb,p.x+a,p.y+b,S[2],clamp(p.t/3,0,1)*0.85*p.a);
+    if(this.nap>0.05){const k=this.nap,rx=Math.round(17*k),C=[hex('#f6eee4'),hex('#eda79a'),hex('#d9503e'),hex('#8a4a40')];for(let b=-10;b<=6;b++)for(let a=-rx;a<=rx;a++){const e=Math.abs(a)===rx||b===-10||b===6;pset(fb,X+a,Y+b,e?C[3]:C[((a+17)>>2&1)+((b+10)>>2&1)]);}}
+    const D=this.pud;if(D&&D.k>0.05){const rx=7*D.k,ry=3*D.k;for(let y=-5;y<=5;y++)for(let x=-9;x<=9;x++){const o=Math.hypot(x/(rx+1.4),y/(ry+1.4)),i=Math.hypot(x/(rx+0.5),y/(ry+0.5));if(i<=1)pset(fb,D.x+x,D.y+y,y>=ry-1?S[1]:y===-Math.round(ry)+1&&x>-rx*0.55&&x<0?S[3]:S[2]);else if(o<=1)pset(fb,D.x+x,D.y+y,S[0]);}}}
+  drawExtras(fb){const N=this.shape(),E=PAL.nugget.eye,p=this.M(N.e[0],N.e[1]),X=Math.round(p[0]-2),Y=Math.round(p[1]-2),thin=Math.abs(this.sx)<0.7;
+    if(this.steam>0.05&&this.flop<0.5&&this.tip<0.3&&this.state!=='sleeping'&&this.state!=='grabbed'){const t=this.M(N.hat[0],N.H);drawSteam(fb,t[0],t[1]-1,this.steam*0.9,this.t,3);}
+    if(thin)return;if(this.state==='nugget'||this.flop>0.3){if(this.peek&&this.flop>=1){for(let a=0;a<4;a++){pset(fb,X+a,Y+2,a===0||a===3?E[3]:E[0]);pset(fb,X+a,Y+1,E[1]);}}return;}
+    if(this.blink>0||this.eyesClosed||this.state==='petted'||this.state==='sleeping'){for(let a=0;a<4;a++)pset(fb,X+a,Y+2,E[0]);return;}
+    for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(!((a===0||a===3)&&(b===0||b===3)))pset(fb,X+a,Y+b,(a===1||a===2)&&(b===1||b===2)?E[0]:E[3]);}
+  statusText(){const s=this.state;if(s==='nugget')return this.peek?'is peeking to see if you\'ve gone':'is just a nugget. Nothing to see here';if(s==='rise')return 'has decided the coast is clear';if(s==='dunk')return 'is dunking itself in sauce';
+    if(s==='grabbed')return 'is kicking its little legs';if(s==='sleeping')return 'is napping on a napkin';if(s==='petted')return 'is wiggling and shedding crumbs';if(s==='chew')return 'is having a snack (a snack having a snack)';
+    if(this.rear>0)return 'is roaring, as loudly as a nugget can';if(s==='wander'&&this.feet>0)return 'is leaving saucy footprints';if(s==='wander')return 'is waddling about';if(s==='idle')return this.isActive()?(this.steam>0.5?'is warm and steamy':'has gone a bit cold'):'is dozing';return Pet.prototype.statusText.call(this);}
+}
+// =====================================================================
 //  Mushroom sprite: a chubby little toadstool on tiny feet. Waddles with a squashy bounce, puffs
 //  glowing spores when petted, ducks under its cap when spooked, and plants itself for naps,
 //  sprouting baby mushrooms around it. The spots on its cap glow softly after dark.
@@ -11260,7 +11401,7 @@ const TOY_LABEL={ball:'the beach ball',squeaky:'the squeaky duck',bell:'the jing
   yarn:'the yarn ball',dice:'the foam die',plush:'the octopus plush',spinner:'the spinning top',rc:'the RC car',musicbox:'the music box',bubbler:'the bubble machine',butterfly:'the clockwork butterfly'};
 const TOY_TOOLS=['laser','bubbles','feather','remote'];
 const toolOwned=x=>x==='remote'?(save.inv.rc||0)>0:(save.inv[x]||0)>0;
-const ROSTER=['bun','shark','nudi','fuzzworm','wisp','chick','tiel','dart','frog','lizard','salamander','snake','chameleon','dragon','golem','mush','gecko','axolotl','millipede','bee','slime','tarantula','scorpion','kraken','cuttle','puffer','manta','crab','turtle','gsnail'];
+const ROSTER=['bun','nugget','shark','nudi','fuzzworm','wisp','chick','tiel','dart','frog','lizard','salamander','snake','chameleon','dragon','golem','mush','gecko','axolotl','millipede','bee','slime','tarantula','scorpion','kraken','cuttle','puffer','manta','crab','turtle','gsnail'];
 
 // =====================================================================
 //  Save (localStorage, wrapped so the game still works without it)
@@ -11288,7 +11429,7 @@ function writeSave(){if(game.resetting)return;// mid-reset: the reload's pagehid
 function petSave(kind=game.kind){return save.pets[kind]||(save.pets[kind]={name:pick(SPECIES[kind].names),xp:0,lvl:1,hat:null,stats:null});}
 const xpNeed=l=>40+l*25;
 // Frog, lizard and salamander are free; the rest cost coins (anyone adopted before pricing stays owned).
-const FREE_PETS=['frog','lizard','salamander'],PET_PRICE=100,PET_PRICES={tiel:160,manta:220,shark:180,nudi:140,dart:130,chick:110,wisp:160,fuzzworm:130,bun:150,golem:150,kraken:200,cuttle:150,bee:120,puffer:150,mush:150};
+const FREE_PETS=['frog','lizard','salamander'],PET_PRICE=100,PET_PRICES={nugget:150,tiel:160,manta:220,shark:180,nudi:140,dart:130,chick:110,wisp:160,fuzzworm:130,bun:150,golem:150,kraken:200,cuttle:150,bee:120,puffer:150,mush:150};
 const petPrice=k=>PET_PRICES[k]||PET_PRICE;
 const petOwned=k=>FREE_PETS.includes(k)||!!save.pets[k]||save.owned.includes(k);
 
@@ -11802,7 +11943,7 @@ const $=id=>document.getElementById(id);
 const game={mode:'boot',tool:'feed',food:'cricket',toyTool:null,world:null,pointer:{x:-99,y:-99,down:false,inside:false,moved:0,sprayT:0,vx:0,vy:0,lt:0},
   shake:0,flashT:0,flashMsg:'',name:'',kind:'',uiT:0,grabbing:false,chirpT:4,croakT:6,held:null,placing:null,dragObj:null,
   coinT:rand(15,30),thinkT:6,thought:null,hearts:0,bubbleT:0,trayOpen:true,firstRun:false};
-const makePet=(w,kind,x,y)=>kind==='frog'?new Frog(w,x,y):kind==='dart'?new DartFrog(w,x,y):kind==='chick'?new Chick(w,x,y):kind==='tiel'?new Cockatiel(w,x,y):kind==='wisp'?new Wisp(w,x,y):kind==='fuzzworm'?new FuzzWorm(w,x,y):kind==='crab'?new Crab(w,x,y):kind==='turtle'?new Turtle(w,x,y):kind==='gsnail'?new GSnail(w,x,y):
+const makePet=(w,kind,x,y)=>kind==='frog'?new Frog(w,x,y):kind==='dart'?new DartFrog(w,x,y):kind==='chick'?new Chick(w,x,y):kind==='tiel'?new Cockatiel(w,x,y):kind==='nugget'?new Nugget(w,x,y):kind==='wisp'?new Wisp(w,x,y):kind==='fuzzworm'?new FuzzWorm(w,x,y):kind==='crab'?new Crab(w,x,y):kind==='turtle'?new Turtle(w,x,y):kind==='gsnail'?new GSnail(w,x,y):
   kind==='tarantula'?new Spider(w,x,y):kind==='scorpion'?new Scorpion(w,x,y):kind==='kraken'?new Kraken(w,x,y):kind==='cuttle'?new Cuttle(w,x,y):kind==='bun'?new Bun(w,x,y):kind==='shark'?new Shark(w,x,y):kind==='nudi'?new Nudi(w,x,y):kind==='golem'?new Golem(w,x,y):kind==='bee'?new Bee(w,x,y):kind==='mush'?new Mush(w,x,y):kind==='puffer'?new Puffer(w,x,y):kind==='manta'?new Manta(w,x,y):kind==='chameleon'?new Chameleon(w,x,y):kind==='dragon'?new Dragon(w,x,y):kind==='gecko'?new Gecko(w,x,y):kind==='axolotl'?new Axolotl(w,x,y):kind==='millipede'?new Millipede(w,x,y):kind==='slime'?new Slime(w,x,y):kind==='salamander'?new Salamander(w,x,y):kind==='lizard'?new Lizard(w,x,y):kind==='snake'?new Snake(w,x,y):new Walker(w,kind,x,y);
 function createWorld(){
   const w={stats:{fed:72,happy:70,water:68},prey:[],parts:[],ripples:[],glassDrops:[],glassRings:[],fireflies:[],motes:[],
@@ -12046,7 +12187,7 @@ function cuddleHeart(pet){const ps=petSave(),c=cuddleState(ps),w=game.world;
     for(let i=0;i<6;i++)spawn(w,'star',hd.x+rand(-5,5),hd.y-4+rand(-4,4),{life:rand(0.15,0.3)});}
   const pc=$('psCud');if(pc&&!$('petStats').hidden)pc.innerHTML=ui.cuddleHTML();}
 // ---- Mess: droppings a while after meals, and food left lying about going stale. Scoop them up for a coin each ----
-const NO_POOP=['slime','mush','bee','bun','wisp','fuzzworm'],LIVE_FOOD=['cricket','roach','fly','firefly','minnow','shrimp','snail','worm','waxworm'];
+const NO_POOP=['nugget','slime','mush','bee','bun','wisp','fuzzworm'],LIVE_FOOD=['cricket','roach','fly','firefly','minnow','shrimp','snail','worm','waxworm'];
 function addMess(w,x,y,k){if(!w.mess)w.mess=[];if(w.mess.length>=12)return null;const B=w.bounds,m={x:clamp(x,B.x0+2,B.x1-2),y:clamp(y,B.y0+2,B.y1-2),k:k||'drop',t:0,s:rand(0.85,1.2),a:rand(TAU),born:1};w.mess.push(m);return m;}
 function messCount(w){let n=w.mess?w.mess.length:0;for(const q of w.prey)if(q.stale&&!q.dead)n++;return n;}
 function messAt(w,x,y){let best=null,bd=8;for(const m of w.mess||[]){const d=Math.hypot(m.x-x,m.y-y);if(d<bd){bd=d;best=m;}}
@@ -13352,7 +13493,7 @@ const SPR={
   speech:['.kkkkkkkkkk.','kwwwwwwwwwwk','kwkkwkkwkkwk','kwwwwwwwwwwk','kwkkkkwkkkwk','kwwwwwwwwwwk','.kkkwwkkkkk.','...kwk......','...kk.......','............','............','............'],
 };
 // which little icon goes with each task / achievement (by the stat it counts)
-const PET_GROUPS=[['Amphibians',['frog','dart','salamander','axolotl']],['Reptiles',['lizard','gecko','chameleon','dragon','snake','turtle']],['Bugs',['tarantula','scorpion','crab','millipede','bee']],['Molluscs',['gsnail','cuttle','nudi']],['Birds',['chick','tiel']],['Fish',['puffer','shark','manta']],['Fantasy',['slime','golem','mush','kraken','bun','wisp','fuzzworm']]];
+const PET_GROUPS=[['Amphibians',['frog','dart','salamander','axolotl']],['Reptiles',['lizard','gecko','chameleon','dragon','snake','turtle']],['Bugs',['tarantula','scorpion','crab','millipede','bee']],['Molluscs',['gsnail','cuttle','nudi']],['Birds',['chick','tiel']],['Fish',['puffer','shark','manta']],['Fantasy',['slime','golem','mush','kraken','bun','wisp','fuzzworm','nugget']]];
 const MENU_TIPS={
   firstPets:`Frog, lizard and salamander are free. Pick one to start, the rest can be adopted with coins later.`,
   mPets:'Visiting another critter is free. Everyone keeps their name, bond and hat while you are away.',
@@ -13797,7 +13938,7 @@ const ui={
     const list=document.createElement('div');list.className='pinfo pcols';det.appendChild(list);
     const tier=(cls,label)=>{const h=document.createElement('div');h.className='tierh '+cls;h.textContent=label;list.appendChild(h);const g=document.createElement('div');g.className='sgrid';list.appendChild(g);return g;};
     // one row per tier, cheapest first; tiers this critter doesn't have yet show as 'coming later'
-    const all=[{id:'',name:'Original',dot:SWATCH_BASE[kind],tier:'natural'},...SW];
+    const all=[{id:'',name:kind==='nugget'?'Bronto':'Original',dot:SWATCH_BASE[kind],tier:'natural'},...SW];
     for(const[tr,cls,label,ghosts]of[['natural','','Natural',0],['vivid','v','Vivid',3],['special','s','Special',1],['mythic','m','Mythic',1]]){
       const ws=all.filter(w=>w.tier===tr),g=tier(cls,ws.length?label:label+' · coming later');
       if(!ws.length)for(let i=0;i<ghosts;i++)g.insertAdjacentHTML('beforeend','<div class="scard ghost"><span class="dot"></span><span class="n">???</span></div>');
@@ -13813,7 +13954,7 @@ const ui={
     a.addEventListener('click',()=>{if(!ps){if(!petOwned(kind))return;ps=petSave(kind);}
       if(!owned(tryId)){if(save.coins<o.price){SFX.play('nope');a.textContent=`Need ${o.price-save.coins} more coins`;setTimeout(()=>{if(a.isConnected)a.innerHTML=`Buy · <img class="px" src="${iconURL('coin')}" alt="">${o.price}`;},1600);return;}
         save.coins-=o.price;(ps.skins||(ps.skins=[])).push(tryId);this.bumpCoins();SFX.play('coin');}else SFX.play('ui');
-      if(tryId)ps.skin=tryId;else delete ps.skin;markDirty();writeSave();
+      if(tryId)ps.skin=tryId;else delete ps.skin;if(kind==='nugget'&&(!o||o.shape))ps.dino=o?o.shape:'bronto';// skins that aren't a shape keep the dino it wasmarkDirty();writeSave();
       if(kind===game.kind&&game.world.pet)game.world.pet.skinTry=undefined;
       const st=list.scrollTop;this.petColours(det,tryId);det.querySelector('.pcols').scrollTop=st;
       // the strip's little picture shows the new colour too
@@ -13876,7 +14017,7 @@ function drawPreview(p){{p.pw.parts.length=0;p.pw.ripples.length=0;
 }
 // small still thumbnails for the critter list, cached until the critter's hat changes
 const SNAP={};
-function petSnap(kind){const hat=save.pets[kind]?.hat||'',k=kind+'|'+hat+'|'+(save.pets[kind]?.skin||'');let url=SNAP[k];
+function petSnap(kind){const hat=save.pets[kind]?.hat||'',k=kind+'|'+hat+'|'+(save.pets[kind]?.skin||'')+'|'+(save.pets[kind]?.dino||'');let url=SNAP[k];
   if(!url){// render the critter standing still in a roomy window, find where its pixels are, then frame that (3:2) so long critters fit
     const BW=128,BH=86,big=document.createElement('canvas');big.width=BW;big.height=BH;const p=petPreview(kind,big);p.pet.brain=function(dt){if(this.stop)this.stop(dt);};p.pet.speed=0;
     for(let i=0;i<40;i++){p.pw.t+=1/60;p.pet.update(1/60);}
